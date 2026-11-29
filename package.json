@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "viva",
   "version": "0.1.0",
   "private": true,
@@ -6,8 +6,8 @@
   "type": "module",
   "engines": { "node": ">=22.13" },
   "scripts": {
-    "start": "node server/index.js",
-    "test": "node --test test/"
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "test": "node --test"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",

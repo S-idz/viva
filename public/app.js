@@ -23,11 +23,9 @@ async function init() {
     return;
   }
   for (const c of health.chapters) $('chapter').append(new Option(c.title, c.id));
-  const missing = [];
-  if (!health.keys.sarvam) missing.push('SARVAM_API_KEY');
-  if (!health.keys.anthropic) missing.push('ANTHROPIC_API_KEY');
-  if (missing.length) {
-    banner(`Key not set: ${missing.join(', ')}. ${health.keys.anthropic ? '' : 'Demo mode: answers scored by keywords. '}${health.keys.sarvam ? '' : 'Voice off: type your answers.'}`);
+  const k = health.keys;
+  if (!k.stt || !k.judge) {
+    banner(`Key not set: ${k.stt ? '' : 'speech-to-text (GROQ_API_KEY). Type your answers. '}${k.judge ? '' : 'Judge (GROQ_API_KEY). Demo mode: answers scored by keywords.'}`);
   }
   $('begin').onclick = begin;
   $('again').onclick = () => location.reload();
@@ -64,7 +62,8 @@ async function begin() {
   $('begin').disabled = true;
   player.src = silentWav();
   player.play().catch(() => {});
-  if (health.keys.sarvam) {
+  if ('speechSynthesis' in window) speechSynthesis.speak(new SpeechSynthesisUtterance('')); // unlock on iOS
+  if (health.keys.stt) {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } });
       setupRecorder(stream);
@@ -107,6 +106,7 @@ function setupTalk() {
     e.preventDefault();
     if (!recorder || busy || recorder.state === 'recording') return;
     player.pause();
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
     clearTimeout(nudgeTimer);
     chunks = [];
     recorder.start(250);
@@ -171,11 +171,11 @@ function examinerSays(text, audioB64, node, onEnd) {
     if (onEnd) onEnd();
     else armNudge();
   };
+  status('Examiner bol raha hai...');
   if (!audioB64) {
-    done();
+    speakOnDevice(text, done);
     return;
   }
-  status('Examiner bol raha hai...');
   player.src = `data:audio/mpeg;base64,${audioB64}`;
   player.onended = done;
   player.onerror = done;
@@ -185,6 +185,40 @@ function examinerSays(text, audioB64, node, onEnd) {
       releasedAt = 0;
     }
   }).catch(done);
+}
+
+// Free voice: the phone's own text-to-speech, Hindi voice if the device has one.
+function pickVoice() {
+  const voices = speechSynthesis.getVoices();
+  return voices.find((v) => v.lang === 'hi-IN') || voices.find((v) => v.lang.startsWith('hi')) || voices.find((v) => v.lang === 'en-IN') || null;
+}
+
+function speakOnDevice(text, done) {
+  if (!('speechSynthesis' in window)) return done();
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  const voice = pickVoice();
+  if (voice) u.voice = voice;
+  u.lang = voice?.lang || 'hi-IN';
+  u.rate = 0.95;
+  let finished = false;
+  const end = () => {
+    if (finished) return;
+    finished = true;
+    clearTimeout(guard);
+    done();
+  };
+  u.onend = end;
+  u.onerror = end;
+  // Some Android builds never fire onend; release the button after a length-based guess.
+  const guard = setTimeout(end, 2000 + text.length * 90);
+  u.onstart = () => {
+    if (releasedAt) {
+      $('timing').textContent += ` · mic-release to voice ${Math.round(performance.now() - releasedAt)} ms`;
+      releasedAt = 0;
+    }
+  };
+  speechSynthesis.speak(u);
 }
 
 // After a long silence, nudge once on screen (no extra API cost).

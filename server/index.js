@@ -7,8 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 
 import { createSession, getSession, saveState, addTurn, getTurns } from './db.js';
-import { transcribe, speak, hasSarvam } from './speech.js';
-import { judge, debriefLine, hasAnthropic } from './examiner.js';
+import { transcribe, speak, sttProvider, hasSarvam } from './speech.js';
+import { judge, debriefLine, judgeProvider } from './examiner.js';
 import { newState, step, currentQuestion, examinerLine, report } from './viva.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -26,7 +26,7 @@ await app.register(fastifyStatic, { root: join(root, 'public') });
 
 app.get('/api/health', async () => ({
   ok: true,
-  keys: { sarvam: hasSarvam(), anthropic: hasAnthropic() },
+  keys: { stt: sttProvider(), judge: judgeProvider(), tts: hasSarvam() ? 'sarvam' : 'device' },
   chapters: Object.values(CHAPTERS).map((c) => ({ id: c.id, title: c.title })),
 }));
 
@@ -73,7 +73,7 @@ app.post('/api/turn', async (req, reply) => {
 
   let stt = null;
   if (audio) {
-    if (!hasSarvam()) return reply.code(503).send({ error: 'SARVAM_API_KEY not set', keyMissing: 'sarvam' });
+    if (!sttProvider()) return reply.code(503).send({ error: 'No speech-to-text key set (GROQ_API_KEY or SARVAM_API_KEY)' });
     try {
       stt = await transcribe(audio.buf, audio.mime, audio.name);
     } catch (err) {
