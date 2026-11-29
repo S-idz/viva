@@ -42,10 +42,17 @@ export async function transcribe(buffer, mimetype, filename = 'clip.webm') {
   }
 
   const res = await fetch(url, { method: 'POST', headers, body: fd, signal: AbortSignal.timeout(20_000) });
-  const body = await res.json().catch(() => ({}));
-  if (!res.ok) throw new SpeechError(`STT ${provider} ${res.status}: ${JSON.stringify(body).slice(0, 300)}`, 502);
+  const raw = await res.text();
+  if (!res.ok) throw new SpeechError(`STT ${provider} ${res.status}: ${raw.slice(0, 300)}`, 502);
+  let body;
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    throw new SpeechError(`STT ${provider} returned non-JSON: ${raw.slice(0, 100)}`, 502);
+  }
+  const text = body?.transcript ?? body?.text;
   return {
-    transcript: (body.transcript ?? body.text ?? '').trim(),
+    transcript: typeof text === 'string' ? text.trim() : '',
     language: body.language_code ?? body.language ?? null,
     confidence: body.language_probability ?? null,
     provider,
@@ -63,7 +70,10 @@ export async function speak(text) {
 
   let res = await sarvamTts(payload);
   if (res.status === 400 && payload.speaker) {
-    speakerRejected = true; // speaker names are model-specific; use the model default from now on
+    // Speaker names are model-specific. Retry once with the model default, but only stop sending the
+    // speaker for good when the error is actually about the speaker (not, say, empty text).
+    const err = await res.text();
+    if (/speaker/i.test(err)) speakerRejected = true;
     delete payload.speaker;
     res = await sarvamTts(payload);
   }

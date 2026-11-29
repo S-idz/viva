@@ -48,7 +48,7 @@ describe('routes, no keys (demo mode)', () => {
     }
   });
 
-  test('POST /api/session: inherited object keys are not chapters', { todo: 'index.js CHAPTERS[...] lookup hits Object.prototype: "__proto__"/"toString" give a 500' }, async () => {
+  test('POST /api/session: inherited object keys are not chapters', async () => {
     for (const chapter of ['__proto__', 'toString', 'constructor']) {
       const r = await call(s.base, '/api/session', { json: { chapter } });
       assert.equal(r.status, 404, `chapter ${chapter} -> ${r.status} ${r.text}`);
@@ -85,7 +85,7 @@ describe('routes, no keys (demo mode)', () => {
     assert.ok(r.body.transcript.length <= 2000, String(r.body.transcript.length));
   });
 
-  test('POST /api/turn: non-string text is a 400, not a 500', { todo: 'index.js /api/turn calls (text || "").trim() on numbers/objects -> TypeError 500' }, async () => {
+  test('POST /api/turn: non-string text is a 400, not a 500', async () => {
     const id = (await call(s.base, '/api/session', { json: {} })).body.id;
     for (const text of [123, { a: 1 }, ['x']]) {
       const r = await call(s.base, '/api/turn', { json: { session: id, text } });
@@ -239,7 +239,7 @@ describe('routes, slow judge (mocked fetch)', () => {
   });
   after(() => s?.stop());
 
-  test('two turns sent at once on one session are both counted', { todo: 'index.js /api/turn reads state, awaits judge, then writes: concurrent turns race and one answer is lost' }, async () => {
+  test('two turns sent at once on one session are both counted', async () => {
     const id = (await call(s.base, '/api/session', { json: {} })).body.id;
     const rs = await Promise.all([1, 2].map(() => call(s.base, '/api/turn', { json: { session: id, text: GOOD } })));
     const got = await call(s.base, `/api/session/${id}`);

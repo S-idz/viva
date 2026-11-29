@@ -119,7 +119,7 @@ test('transcribe: 200 with malformed JSON does not throw a SyntaxError', async (
   if (!(out instanceof Error)) assert.equal(out.transcript, '');
 });
 
-test('transcribe: 200 with a non-string transcript does not crash', { todo: 'speech.js:47 calls .trim() on body.transcript/text without checking it is a string' }, async () => {
+test('transcribe: 200 with a non-string transcript does not crash', async () => {
   const s = await fresh();
   process.env.GROQ_API_KEY = 'g';
   mockFetch({ status: 200, json: { text: 42 } });
@@ -175,7 +175,7 @@ test('speak: a speaker the model rejects is retried once without it, then droppe
   assert.equal(calls[2].json.speaker, undefined, 'not sent again after the rejection');
 });
 
-test('speak: a 400 unrelated to the speaker does not drop the speaker for good', { todo: 'speech.js:66 treats any 400 as a speaker rejection; one bad request (e.g. empty text) disables TTS_SPEAKER for the life of the process' }, async () => {
+test('speak: a 400 unrelated to the speaker does not drop the speaker for good', async () => {
   const s = await fresh();
   process.env.SARVAM_API_KEY = 'sv';
   process.env.TTS_SPEAKER = 'anushka';
