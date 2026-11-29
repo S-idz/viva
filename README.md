@@ -20,6 +20,7 @@ Open http://localhost:3000. No `.env` is needed to boot: the screen says **key n
 For the full voice loop, copy `.env.example` to `.env` and set `GROQ_API_KEY` (free, no card), then run `docker compose up` again. Groq Whisper hears the answer, Groq gpt-oss-120b judges it, and the phone's own voice reads the examiner's lines.
 Optional paid upgrades, each overriding the free path when set: `SARVAM_API_KEY` (Indian-language speech in and out) and `ANTHROPIC_API_KEY` (Claude judge).
 On a phone, the mic needs HTTPS: `cloudflared tunnel --url http://localhost:3000` and open the printed link.
+Behind a tunnel or proxy, set `TRUST_PROXY=1` so per-IP rate limits see the real client. Use another host port with `VIVA_PORT=8080 docker compose up`.
 
 ## How a turn works
 

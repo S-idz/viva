@@ -39,7 +39,7 @@ CI runs the tests on Node 22.13 and 24, builds the Docker image, boots it keyles
 
 ## Environment variables
 
-See `.env.example`. The main ones are `GROQ_API_KEY`, `SARVAM_API_KEY` and `ANTHROPIC_API_KEY`. Optional: `GROQ_MODEL`, `GROQ_STT_MODEL`, `GROQ_STT_LANGUAGE`, `CLAUDE_MODEL`, `TTS_SPEAKER`, `STT_LANGUAGE`, `STT_MODE`, `PORT`, `DB_PATH`, `LOG_LEVEL`, `RETENTION_DAYS` (default 30), `JUDGE_TIMEOUT_MS` (default 4000).
+See `.env.example`. The main ones are `GROQ_API_KEY`, `SARVAM_API_KEY` and `ANTHROPIC_API_KEY`. Optional: `GROQ_MODEL`, `GROQ_STT_MODEL`, `GROQ_STT_LANGUAGE`, `CLAUDE_MODEL`, `TTS_SPEAKER`, `STT_LANGUAGE`, `STT_MODE`, `PORT`, `DB_PATH`, `LOG_LEVEL`, `RETENTION_DAYS` (default 30), `JUDGE_TIMEOUT_MS` (default 4000), `VIVA_PORT` (compose host port, default 3000), `TRUST_PROXY=1` (behind cloudflared/Fly/Railway), `RATE_LIMIT_SESSIONS_PER_10MIN` (60) and `RATE_LIMIT_TURNS_PER_MIN` (120) per IP, `0` disables.
 
 ## Troubleshooting
 
@@ -50,4 +50,6 @@ See `.env.example`. The main ones are `GROQ_API_KEY`, `SARVAM_API_KEY` and `ANTH
 | Examiner keeps asking "say it again" | Groq 429 (8,000 tokens/min on the free plan). Slow down or use a paid key |
 | Mic doesn't work on the phone | The page isn't on HTTPS. Use the cloudflared link |
 | No voice on iPhone | Tap once first; iOS needs a gesture to unlock speech |
+| 429 "too many requests" from Viva itself | Per-IP rate limit. A whole class behind one NAT fits the defaults; raise `RATE_LIMIT_*` or set `TRUST_PROXY=1` behind a tunnel |
+| 415 on a turn | The upload is not an audio type (webm, ogg, mp4, m4a, aac, mpeg, wav, flac) |
 | `npm test` finds nothing | Run from the repo root; it uses the glob `test/**/*.test.js` |

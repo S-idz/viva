@@ -58,3 +58,11 @@ SQLite on the container volume (`/data/viva.db`):
 - `metrics`: latency samples.
 
 Audio is never stored. See [Privacy and safety](Privacy-and-safety.md).
+
+## Hardening
+
+- Per-IP rate limits: 60 sessions per 10 minutes and 120 turns per minute (sized for a classroom behind one NAT). Over the limit you get a 429 with `retry-after`. Set `TRUST_PROXY=1` behind a tunnel.
+- Uploads: audio types only (415 otherwise), 2 MiB cap (413), and an empty file is a 400. One turn in flight per session (409).
+- Headers: CSP that allows only this site (media may use `data:` and `blob:`), `nosniff`, `no-referrer`, `Permissions-Policy: microphone=(self)`, COOP. The API also sends `cache-control: no-store`.
+- Container: read-only root filesystem, `cap_drop: ALL`, `no-new-privileges`, an init process, graceful SIGTERM (closes the DB), log rotation.
+- 5xx errors return a generic message; details go only to the log.

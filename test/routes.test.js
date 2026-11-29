@@ -362,3 +362,43 @@ describe('db.js', () => {
     assert.ok(db.getSession('new'));
   });
 });
+
+describe('hardening: audio type, rate limits, security headers', () => {
+  let s;
+  before(async () => (s = await startServer({ env: { GROQ_API_KEY: 'gsk_fake', RATE_LIMIT_SESSIONS_PER_10MIN: '3' }, mock: [] })));
+  after(() => s?.stop());
+
+  test('a non-audio upload gets 415', async () => {
+    const { body } = await call(s.base, '/api/session', { json: {} });
+    const r = await call(s.base, '/api/turn', { form: audioForm(body.id, 4000, 'text/plain') });
+    assert.equal(r.status, 415);
+  });
+
+  test('sessions over the per-IP limit get 429 with retry-after', async () => {
+    let last;
+    for (let i = 0; i < 4; i++) last = await fetch(s.base + '/api/session', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+    assert.equal(last.status, 429);
+    assert.ok(last.headers.get('retry-after'));
+  });
+
+  test('security headers on pages and no-store on the API', async () => {
+    const page = await fetch(s.base + '/');
+    assert.match(page.headers.get('content-security-policy') || '', /default-src 'self'/);
+    assert.equal(page.headers.get('x-content-type-options'), 'nosniff');
+    const api = await fetch(s.base + '/api/health');
+    assert.match(api.headers.get('cache-control') || '', /no-store/);
+  });
+});
+
+describe('rate limits can be disabled with 0', () => {
+  let s;
+  before(async () => (s = await startServer({ env: { RATE_LIMIT_SESSIONS_PER_10MIN: '0' } })));
+  after(() => s?.stop());
+
+  test('many sessions in a row are all accepted', async () => {
+    for (let i = 0; i < 70; i++) {
+      const r = await call(s.base, '/api/session', { json: {} });
+      assert.equal(r.status, 200, `session ${i}`);
+    }
+  });
+});
