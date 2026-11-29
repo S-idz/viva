@@ -65,8 +65,11 @@ npm run eval:judge                # judge vs 40 hand-labelled answers (needs GRO
 
 | Metric | Value |
 |---|---|
-| Mic release → examiner audio, phone, p50 | _to measure_ |
-| Cost per 10-minute session (estimate) | ≈ ₹12 (speech is 95%) |
+| Server time per spoken turn, p50 (Groq Whisper + Groq judge, 29 Nov) | ≈ 2.1 s (speech-to-text ≈ 1.4 s, judge ≈ 0.7 s) |
+| Mic release → examiner voice, phone, p50 | _to measure_ (`node scripts/stats.mjs` or `GET /api/stats`, kind `phone_release_to_voice`) |
+| Judge agreement with hand labels, 40-answer eval (Groq gpt-oss-120b) | 90% (keyword fallback: 77.5%) |
+| Judge prompt size per turn | ≈ 930 tokens (Groq free plan: 8,000 tokens/min) |
+| Cost per 10-minute session | ₹0 on the Groq free plan; ≈ ₹12 with Sarvam speech + Claude judge (speech is 95% of it) |
 
 ## Limitations (v0)
 

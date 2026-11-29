@@ -133,18 +133,13 @@ async function runTurn(req, reply, session, { text, audio, t0, ms }) {
 
   const node = chapter.nodes.find((n) => n.id === state.cur.id);
   const question = currentQuestion(chapter, state);
-  const recent = getTurns(session.id).slice(-4);
+  const recent = getTurns(session.id).slice(-2); // the judge reads only the last two turns
   addTurn(session.id, 'student', text, node.id, stt && { language: stt.language, confidence: stt.confidence });
 
+  // judge() never throws: on timeout (JUDGE_TIMEOUT_MS) or provider error it returns the keyword
+  // fallback with source 'fallback' and a fallback_reason, which is logged below.
   const t1 = performance.now();
-  let judgement;
-  try {
-    judgement = await judge({ chapter, node, phase: state.cur.phase, question, transcript: text, recent });
-  } catch (err) {
-    req.log.error({ err: err.message }, 'judge failed');
-    const say = 'Ek second, mujhe sochne do. Kya tum apna jawaab ek baar phir bol sakte ho?';
-    return { transcript: text, say, audio: await voice(say), done: false, node: state.cur, ms };
-  }
+  const judgement = await judge({ chapter, node, phase: state.cur.phase, question, transcript: text, recent });
   ms.judge = Math.round(performance.now() - t1);
 
   const result = step(chapter, state, judgement);
@@ -162,6 +157,7 @@ async function runTurn(req, reply, session, { text, audio, t0, ms }) {
     words: judgement.words_score,
     evidence: judgement.evidence,
     source: judgement.source,
+    fallback_reason: judgement.fallback_reason,
     kind: result.kind,
   });
 
@@ -169,7 +165,10 @@ async function runTurn(req, reply, session, { text, audio, t0, ms }) {
   const audioOut = await voice(say);
   ms.tts = Math.round(performance.now() - t2);
   ms.total = Math.round(performance.now() - t0);
-  req.log.info({ ms, kind: result.kind, assessment: judgement.assessment, usage: judgement.usage }, 'turn');
+  req.log.info(
+    { ms, kind: result.kind, assessment: judgement.assessment, source: judgement.source, fallback_reason: judgement.fallback_reason, usage: judgement.usage },
+    'turn',
+  );
   for (const [k, v] of Object.entries(ms)) {
     if (k === 'tts' && !audioOut) continue; // the phone speaks; nothing measured server-side
     addMetric(session.id, `server_${k}`, v);
