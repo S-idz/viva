@@ -53,6 +53,12 @@ jobs:
           exit 1
       - name: Smoke test
         run: node scripts/smoke.mjs
+      - name: Real-browser check (headless Chrome, phone viewport, fails on any console error or CSP violation)
+        run: |
+          # Ubuntu runners restrict unprivileged user namespaces, so Chrome's sandbox can't start there.
+          printf '#!/bin/sh\nexec /usr/bin/google-chrome --no-sandbox "$@"\n' > "$RUNNER_TEMP/chrome"
+          chmod +x "$RUNNER_TEMP/chrome"
+          CHROME="$RUNNER_TEMP/chrome" node scripts/browser-check.mjs http://localhost:3000 "" "$RUNNER_TEMP/browser-check"
       - name: Container logs
         if: always()
         run: docker logs viva || true

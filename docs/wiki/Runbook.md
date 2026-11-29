@@ -33,9 +33,10 @@ npm test                               # all test/**/*.test.js, no keys or netwo
 npm run smoke                          # full HTTP loop against a running server (typed answers)
 node scripts/clip.mjs answer.wav       # send one recorded clip as a turn (needs an STT key)
 node scripts/stats.mjs                 # latency p50/p90
+node scripts/browser-check.mjs         # real headless Chrome: page loads, a turn works, no console or CSP errors
 ```
 
-CI runs the tests on Node 22.13 and 24, builds the Docker image, boots it keyless and runs the smoke test.
+CI runs the tests on Node 22.13 and 24, builds the Docker image, boots it keyless, then runs the smoke test and the real-browser check.
 
 ## Environment variables
 
