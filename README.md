@@ -75,6 +75,8 @@ npm run smoke                     # full HTTP loop against a running server, typ
 
 ## Contributing
 
+Project wiki (architecture, engine, judge, metrics, hackathon checklist, decisions): [docs/wiki](docs/wiki/Home.md).
+
 See [CONTRIBUTING.md](CONTRIBUTING.md). Security issues and student-data concerns: [SECURITY.md](SECURITY.md).
 
 ## License
