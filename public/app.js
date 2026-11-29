@@ -277,7 +277,14 @@ function warmVoices() {
 
 function pickVoice() {
   if (!voices.length) voices = speechSynthesis.getVoices();
-  return voices.find((v) => v.lang === 'hi-IN') || voices.find((v) => v.lang?.startsWith('hi')) || voices.find((v) => v.lang === 'en-IN') || null;
+  // Prefer a Hindi voice, then Indian English; within each, prefer the natural/neural voices
+  // (Edge "Online (Natural)", Chrome "Google …") over old robotic local ones (e.g. Windows Kalpana).
+  const score = (v) => {
+    const lang = (v.lang || '').replace('_', '-');
+    const base = lang === 'hi-IN' ? 30 : lang.startsWith('hi') ? 20 : lang === 'en-IN' ? 10 : 0;
+    return base && base + (/natural|neural|online|google/i.test(v.name) ? 5 : 0);
+  };
+  return voices.filter(score).sort((a, b) => score(b) - score(a))[0] || null;
 }
 
 function speakOnDevice(text, done) {
