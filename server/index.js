@@ -6,7 +6,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 
-import { createSession, getSession, saveState, addTurn, getTurns, pruneSessions } from './db.js';
+import { db, createSession, getSession, saveState, addTurn, getTurns, pruneSessions } from './db.js';
 import { addMetric, metricStats } from './stats.js';
 import { transcribe, speak, sttProvider, hasSarvam } from './speech.js';
 import { judge, debriefLine, judgeProvider } from './examiner.js';
@@ -26,9 +26,71 @@ for (const f of readdirSync(join(root, 'content')).filter((name) => name.endsWit
 
 const MAX_UPLOAD = 2 * 1024 * 1024; // 28 s of opus is ~100 KB; 2 MiB is generous
 const RETENTION_DAYS = Number(process.env.RETENTION_DAYS || 30);
-const app = Fastify({ logger: { level: process.env.LOG_LEVEL || 'info' }, bodyLimit: MAX_UPLOAD });
-await app.register(multipart, { limits: { fileSize: MAX_UPLOAD, files: 1 } });
+const AUDIO_TYPES = /^(audio\/(webm|ogg|mp4|m4a|x-m4a|aac|mpeg|mp3|wav|x-wav|wave|flac)|video\/(webm|mp4))(;|$)/i;
+
+const app = Fastify({
+  logger: { level: process.env.LOG_LEVEL || 'info' },
+  bodyLimit: MAX_UPLOAD,
+  requestTimeout: 60_000, // a turn is at most ~25 s (STT 20 s + judge 4 s); anything longer is a stuck client
+  // Behind cloudflared / Fly / Railway the client IP is in X-Forwarded-For. Off by default so a
+  // direct deployment cannot be fooled by a spoofed header.
+  trustProxy: process.env.TRUST_PROXY === '1',
+});
+await app.register(multipart, { limits: { fileSize: MAX_UPLOAD, files: 1, fields: 4 } });
 await app.register(fastifyStatic, { root: join(root, 'public') });
+
+// Security headers. The page has no inline script; audio arrives as data: (server TTS) or blob: (silent unlock).
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self'",
+  "img-src 'self' data:",
+  "media-src 'self' data: blob:",
+  "connect-src 'self'",
+  "manifest-src 'self'",
+  "frame-ancestors 'none'",
+  "base-uri 'none'",
+  "form-action 'self'",
+].join('; ');
+app.addHook('onSend', async (req, reply, payload) => {
+  reply.header('content-security-policy', CSP);
+  reply.header('x-content-type-options', 'nosniff');
+  reply.header('referrer-policy', 'no-referrer');
+  reply.header('permissions-policy', 'microphone=(self), camera=(), geolocation=()');
+  reply.header('cross-origin-opener-policy', 'same-origin');
+  if (req.url.startsWith('/api/')) reply.header('cache-control', 'no-store');
+  return payload;
+});
+
+// Per-IP fixed-window limits that protect the free Groq quota on a public link. Sized for a classroom
+// behind one NAT IP: 30 students each send a turn every 20-30 s (~90/min) and start one session each.
+// Set either to 0 to disable.
+const LIMITS = {
+  session: { max: Number(process.env.RATE_LIMIT_SESSIONS_PER_10MIN ?? 60), windowMs: 10 * 60_000 },
+  turn: { max: Number(process.env.RATE_LIMIT_TURNS_PER_MIN ?? 120), windowMs: 60_000 },
+};
+const hits = new Map(); // `${bucket}:${ip}` -> { count, resetAt }
+function limited(bucket, ip) {
+  const { max, windowMs } = LIMITS[bucket];
+  if (!max) return 0;
+  const key = `${bucket}:${ip}`;
+  const now = Date.now();
+  const h = hits.get(key);
+  if (!h || h.resetAt <= now) {
+    hits.set(key, { count: 1, resetAt: now + windowMs });
+    return 0;
+  }
+  h.count += 1;
+  return h.count > max ? Math.ceil((h.resetAt - now) / 1000) : 0;
+}
+setInterval(() => {
+  const now = Date.now();
+  for (const [k, h] of hits) if (h.resetAt <= now) hits.delete(k);
+}, 60_000).unref();
+const rateLimit = (bucket) => async (req, reply) => {
+  const retry = limited(bucket, req.ip);
+  if (retry) return reply.code(429).header('retry-after', retry).send({ error: 'Too many requests. Thoda ruk ke try karo.' });
+};
 
 // 4xx keep their message (the client can act on it); 5xx never echo internals such as SQL or provider errors.
 app.setErrorHandler((err, req, reply) => {
@@ -56,7 +118,8 @@ setInterval(prune, 86_400_000).unref();
 // read-judge-write cycle and silently losing an answer.
 const inFlight = new Set();
 
-app.get('/api/health', async () => ({
+// logLevel 'warn': the container healthcheck calls this every 15 s and would otherwise flood the log.
+app.get('/api/health', { logLevel: 'warn' }, async () => ({
   ok: true,
   keys: { stt: sttProvider(), judge: judgeProvider(), tts: hasSarvam() ? 'sarvam' : 'device' },
   chapters: [...CHAPTERS.values()].map((c) => ({ id: c.id, title: c.title })),
@@ -71,7 +134,7 @@ async function voice(text) {
   }
 }
 
-app.post('/api/session', async (req, reply) => {
+app.post('/api/session', { preHandler: rateLimit('session') }, async (req, reply) => {
   const requested = req.body?.chapter ?? 'photosynthesis';
   const chapter = typeof requested === 'string' ? CHAPTERS.get(requested) : undefined;
   if (!chapter) return reply.code(404).send({ error: 'unknown chapter' });
@@ -83,7 +146,7 @@ app.post('/api/session', async (req, reply) => {
 });
 
 // One turn: an audio clip (multipart "file") or, in demo mode, a typed "text" field.
-app.post('/api/turn', async (req, reply) => {
+app.post('/api/turn', { preHandler: rateLimit('turn') }, async (req, reply) => {
   const t0 = performance.now();
   const ms = {};
   let sessionId, text, audio;
@@ -99,6 +162,8 @@ app.post('/api/turn', async (req, reply) => {
   }
 
   if (text !== undefined && typeof text !== 'string') return reply.code(400).send({ error: 'text must be a string' });
+  if (audio && !AUDIO_TYPES.test(audio.mime || '')) return reply.code(415).send({ error: 'unsupported audio type' });
+  if (audio && audio.buf.length === 0) return reply.code(400).send({ error: 'empty audio' });
   if (inFlight.has(sessionId)) return reply.code(409).send({ error: 'turn in progress' });
   const session = getSession(sessionId); // null for non-string ids
   // From here to inFlight.add() is synchronous, so two requests cannot both pass the check.
@@ -206,6 +271,22 @@ app.get('/api/session/:id', async (req, reply) => {
   if (!chapter) return reply.code(410).send({ error: 'chapter no longer available' });
   return { id: s.id, done: s.state.done, report: report(chapter, s.state), turns: getTurns(s.id) };
 });
+
+// Graceful shutdown: `docker compose down` sends SIGTERM. Finish in-flight turns, then close the DB,
+// instead of being killed after the 10 s grace period with a half-written turn.
+for (const signal of ['SIGTERM', 'SIGINT']) {
+  process.once(signal, async () => {
+    app.log.info({ signal }, 'shutting down');
+    const force = setTimeout(() => process.exit(1), 8_000).unref();
+    try {
+      await app.close();
+      db.close();
+    } finally {
+      clearTimeout(force);
+      process.exit(0);
+    }
+  });
+}
 
 const port = Number(process.env.PORT || 3000);
 await app.listen({ port, host: '0.0.0.0' });

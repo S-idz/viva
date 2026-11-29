@@ -1,7 +1,13 @@
+# Only package*.json, server/, public/ and content/ are copied into the image.
 node_modules
 data
 *.log
 .env
+.env.*
 .git
+.github
+docs
 test
 scripts
+coverage
+*.md

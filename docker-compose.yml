@@ -1,14 +1,30 @@
 services:
   viva:
     build: .
+    image: viva:local
     ports:
-      - "3000:3000"
+      - "${VIVA_PORT:-3000}:3000"
+    # Optional: with no .env the app boots in demo mode and the screen says "key not set".
     env_file:
       - path: ./.env
         required: false
     volumes:
       - viva-data:/data
     restart: unless-stopped
+    init: true # tini as PID 1: forwards SIGTERM to node and reaps zombies
+    stop_grace_period: 15s # in-flight turns finish before the container stops
+    read_only: true # only the /data volume and /tmp are writable
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
 
 volumes:
   viva-data:
