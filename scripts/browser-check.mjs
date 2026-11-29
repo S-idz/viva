@@ -103,6 +103,16 @@ try {
   log(`talk enabled after ${ready} ms (device voice duration or guard)`);
   await shot('2-room.png');
 
+  // Keyless demo mode (what judges see first): no talk button, typed answers, keyword judge.
+  if (await evaluate(`document.getElementById('talk').hidden`)) {
+    await evaluate(`(() => { const i = document.getElementById('typedText'); i.value = 'plants sunlight carbon dioxide aur water se glucose banate hain aur oxygen release karte hain'; document.getElementById('typed').requestSubmit(); })()`);
+    const t = await waitFor(`document.getElementById('heard').textContent.length > 0`, 15_000, 'typed turn');
+    log(`demo mode: typed turn answered in ${t} ms; next:`, (await evaluate(`document.getElementById('say').textContent`)).slice(0, 80));
+    log('node/phase:', await evaluate(`document.getElementById('nodeName').textContent + ' / ' + document.getElementById('phase').textContent`));
+    await shot('3-demo-mode.png');
+    throw Object.assign(new Error('done'), { demoDone: true });
+  }
+
   // Hold to talk for 9.5 s (the WAV loops as mic input), drift the pointer off the button midway.
   const talk = await center('#talk');
   await mouse('mousePressed', talk);
@@ -121,7 +131,7 @@ try {
   const voices = await evaluate(`speechSynthesis.getVoices().map(v => v.lang).filter(l => /^(hi|en-IN)/.test(l)).join(',') || '(none in headless)'`);
   log('hi/en-IN voices in this browser:', voices);
 } catch (err) {
-  problems.push(`CHECK FAILED: ${err.message}`);
+  if (!err.demoDone) problems.push(`CHECK FAILED: ${err.message}`);
   await shot('error.png').catch(() => {});
 } finally {
   log(problems.length ? `\nPROBLEMS (${problems.length}):\n- ${problems.join('\n- ')}` : '\nno console errors, exceptions or CSP violations');
