@@ -2,8 +2,10 @@ services:
   viva:
     build: .
     image: viva:local
+    # Literal mapping on purpose: the hackathon brief says judges open the port listed here.
+    # For another host port, add a compose.override.yml with: services: { viva: { ports: !override ["8080:3000"] } }
     ports:
-      - "${VIVA_PORT:-3000}:3000"
+      - "3000:3000"
     # Optional: with no .env the app boots in demo mode and the screen says "key not set".
     env_file:
       - path: ./.env

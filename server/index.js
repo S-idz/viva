@@ -114,6 +114,9 @@ function prune() {
 prune();
 setInterval(prune, 86_400_000).unref();
 
+// Readable name of the current concept, shown as progress on the phone.
+const nodeName = (chapter, cur) => chapter.nodes.find((n) => n.id === cur.id)?.name ?? cur.id;
+
 // One turn at a time per session: a double tap or a client retry gets 409 instead of racing the
 // read-judge-write cycle and silently losing an answer.
 const inFlight = new Set();
@@ -142,7 +145,7 @@ app.post('/api/session', { preHandler: rateLimit('session') }, async (req, reply
   const state = newState(chapter);
   createSession(id, chapter.id, state);
   addTurn(id, 'examiner', chapter.opening, state.cur.id);
-  return { id, say: chapter.opening, audio: await voice(chapter.opening), node: state.cur };
+  return { id, say: chapter.opening, audio: await voice(chapter.opening), node: state.cur, nodeName: nodeName(chapter, state.cur) };
 });
 
 // One turn: an audio clip (multipart "file") or, in demo mode, a typed "text" field.
@@ -245,6 +248,7 @@ async function runTurn(req, reply, session, { text, audio, t0, ms }) {
     audio: audioOut,
     done: state.done,
     node: state.cur,
+    nodeName: nodeName(chapter, state.cur),
     judged: { assessment: judgement.assessment, source: judgement.source },
     report: rep,
     ms,

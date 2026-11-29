@@ -18,6 +18,7 @@ let recStartedAt = 0;
 let releasedAt = 0; // set only for spoken turns, so typed demo answers never skew the phone metric
 let busy = false;
 let wakeLock = null;
+let voices = []; // device TTS voices; declared before init() runs (a later `let` is in the TDZ)
 
 init();
 
@@ -122,7 +123,7 @@ async function begin() {
   }
   keepAwake();
   show('room');
-  examinerSays(session.say, session.audio, session.node);
+  examinerSays(session.say, session.audio, session.node && { ...session.node, name: session.nodeName });
 }
 
 function setupRecorder() {
@@ -213,7 +214,7 @@ async function sendTurn({ blob, text }) {
     const ms = data.ms || {};
     $('timing').textContent = `stt ${ms.stt ?? '-'} · judge ${ms.judge ?? '-'} · server ${ms.total ?? '-'} ms`;
     if (data.done) examinerSays(data.say, data.audio, null, () => showResult(data.report, data.say));
-    else examinerSays(data.say, data.audio, data.node);
+    else examinerSays(data.say, data.audio, data.node && { ...data.node, name: data.nodeName });
   } catch (err) {
     releasedAt = 0;
     if (err.status === 409 && /in progress/.test(err.message)) return; // the first request is still running
@@ -226,7 +227,7 @@ async function sendTurn({ blob, text }) {
 function examinerSays(text, audioB64, node, onEnd) {
   $('say').textContent = text;
   if (node) {
-    $('nodeName').textContent = node.id.replace(/_/g, ' ');
+    $('nodeName').textContent = node.name || node.id.replace(/_/g, ' ');
     $('phase').textContent = node.phase === 'apply' ? 'Use karo' : 'Samjhao';
   }
   const done = () => {
@@ -267,7 +268,6 @@ function reportLatency() {
 // ---- the phone's own voice ----
 // Chrome fills getVoices() asynchronously; without warming, the first line can come out in the
 // default English voice.
-let voices = [];
 function warmVoices() {
   if (!('speechSynthesis' in window)) return;
   const load = () => (voices = speechSynthesis.getVoices());
