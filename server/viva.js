@@ -25,8 +25,34 @@ export function newState(chapter) {
   };
 }
 
-const node = (chapter, id) => chapter.nodes.find((n) => n.id === id);
+function node(chapter, id) {
+  const n = chapter.nodes.find((x) => x.id === id);
+  if (!n) throw new Error(`chapter ${chapter.id}: unknown concept "${id}"`);
+  return n;
+}
 const OK = new Set(['solid', 'shaky']);
+// Answers whose own-words score means something. "pata nahi" or an exhausted read-back is not an answer.
+const WORDED = new Set(['solid', 'shaky', 'missing']);
+
+// Throws on content that would crash the engine mid-viva: unknown root or prerequisite ids,
+// duplicate ids, missing questions. Cycles are allowed (the engine never re-asks a concept).
+export function validateChapter(chapter) {
+  const problems = [];
+  if (!chapter || typeof chapter.id !== 'string' || !Array.isArray(chapter.nodes)) throw new Error('chapter needs an id and a nodes array');
+  const ids = new Set();
+  for (const n of chapter.nodes) {
+    if (typeof n?.id !== 'string') { problems.push('node without an id'); continue; }
+    if (ids.has(n.id)) problems.push(`duplicate concept "${n.id}"`);
+    ids.add(n.id);
+    if (typeof n.explain_q !== 'string' || !n.explain_q) problems.push(`${n.id}: no explain_q`);
+    if (typeof n.apply_probe !== 'string' || !n.apply_probe) problems.push(`${n.id}: no apply_probe`);
+    if (!Array.isArray(n.prereqs)) problems.push(`${n.id}: prereqs is not an array`);
+  }
+  if (!ids.has(chapter.root)) problems.push(`root "${chapter.root}" is not a concept`);
+  for (const n of chapter.nodes) for (const p of Array.isArray(n?.prereqs) ? n.prereqs : []) if (!ids.has(p)) problems.push(`${n.id}: unknown prerequisite "${p}"`);
+  if (problems.length) throw new Error(`chapter ${chapter.id}: ${problems.join('; ')}`);
+  return chapter;
+}
 
 export function currentQuestion(chapter, state) {
   const n = node(chapter, state.cur.id);
@@ -36,7 +62,9 @@ export function currentQuestion(chapter, state) {
 // judgement: { heard_clearly, assessment, words_score, evidence }
 // returns { kind: 'readback'|'redirect'|'next'|'finish', transition }
 export function step(chapter, state, judgement) {
-  const { assessment } = judgement;
+  if (state.done) return { kind: 'finish' }; // a late or duplicate turn must not change a finished viva
+  const { assessment } = judgement || {};
+  judgement ||= {};
 
   if ((!judgement.heard_clearly || assessment === 'unclear' || assessment === 'off_topic') && state.retries < MAX_RETRIES) {
     state.retries += 1;
@@ -50,7 +78,7 @@ export function step(chapter, state, judgement) {
   const a = OK.has(assessment) ? assessment : 'missing'; // dont_know, exhausted retries -> missing
   s[state.cur.phase] = a;
   if (judgement.evidence) s.evidence.push(judgement.evidence);
-  if (state.cur.phase === 'explain' && Number.isFinite(judgement.words_score)) {
+  if (state.cur.phase === 'explain' && WORDED.has(assessment) && Number.isFinite(judgement.words_score)) {
     s.words.push(Math.min(5, Math.max(1, Math.round(judgement.words_score))));
   }
 
@@ -83,6 +111,13 @@ export function step(chapter, state, judgement) {
   }
 
   if (state.answers >= MAX_ANSWERS) {
+    // Out of time halfway through a concept: it was explained but never applied, so it is shaky,
+    // not "not reached" (which would drop the answer from the report).
+    const cur = state.status[state.cur.id];
+    if (cur && !cur.final) {
+      cur.final = finalOf(cur);
+      state.order.push(state.cur.id);
+    }
     state.done = true;
     return { kind: 'finish' };
   }
