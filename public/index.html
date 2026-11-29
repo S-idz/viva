@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14532d">
+  <title>Viva</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="banner" class="banner" hidden></div>
+
+  <main id="start" class="screen">
+    <h1>Viva</h1>
+    <p class="lede">10 minute ka bolne wala viva. Examiner sawaal poochhega, tum apne shabdon mein jawaab doge.</p>
+    <p class="sub">Hindi, English ya dono mix. Koi typing nahi.</p>
+    <label class="chapter">Chapter
+      <select id="chapter"></select>
+    </label>
+    <button id="begin" class="primary">Viva shuru karo</button>
+    <p class="fine">Tumhari awaaz sirf jawaab samajhne ke liye bheji jaati hai aur save nahi hoti.</p>
+  </main>
+
+  <main id="room" class="screen" hidden>
+    <div class="progress"><span id="nodeName"></span><span id="phase"></span></div>
+    <section class="examiner">
+      <div class="label">Examiner</div>
+      <p id="say" aria-live="polite"></p>
+    </section>
+    <section class="student">
+      <div class="label">Tumne kaha</div>
+      <p id="heard"></p>
+    </section>
+    <p id="status" class="status"></p>
+    <button id="talk" class="talk" aria-label="Dabaa ke rakho aur bolo">
+      <span class="ring"></span>
+      <span id="talkLabel">Dabaa ke bolo</span>
+    </button>
+    <form id="typed" class="typed" hidden>
+      <input id="typedText" autocomplete="off" placeholder="Demo mode: jawaab type karo">
+      <button>Bhejo</button>
+    </form>
+    <p id="timing" class="timing"></p>
+  </main>
+
+  <main id="result" class="screen" hidden>
+    <h2>Tumhara result</h2>
+    <div class="dials">
+      <div class="dial"><div class="num" id="concept">-</div><div>Concept samajh</div></div>
+      <div class="dial"><div class="num" id="words">-</div><div>Apne shabdon mein</div></div>
+    </div>
+    <p id="stuck" class="stuck"></p>
+    <p id="debrief" class="debrief"></p>
+    <ol id="chain" class="chain"></ol>
+    <button id="again" class="primary">Phir se karo</button>
+  </main>
+
+  <audio id="player" playsinline></audio>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

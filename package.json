@@ -1,0 +1,18 @@
+{
+  "name": "viva",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Viva: a 10-minute spoken science viva for Class 9-10 students, in Hindi code-mix",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@fastify/multipart": "^10.1.9",
+    "@fastify/static": "^11.0.0",
+    "fastify": "^5.12.8"
+  }
+}

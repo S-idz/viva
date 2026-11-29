@@ -1,0 +1,9 @@
+{
+  "name": "Viva",
+  "short_name": "Viva",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f5ef",
+  "theme_color": "#14532d",
+  "lang": "hi"
+}

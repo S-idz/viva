@@ -1,0 +1,14 @@
+services:
+  viva:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: ./.env
+        required: false
+    volumes:
+      - viva-data:/data
+    restart: unless-stopped
+
+volumes:
+  viva-data:
