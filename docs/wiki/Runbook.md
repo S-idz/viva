@@ -39,7 +39,7 @@ CI runs the tests on Node 22.13 and 24, builds the Docker image, boots it keyles
 
 ## Environment variables
 
-See `.env.example`. The main ones are `GROQ_API_KEY`, `SARVAM_API_KEY` and `ANTHROPIC_API_KEY`. Optional: `GROQ_MODEL`, `GROQ_STT_MODEL`, `GROQ_STT_LANGUAGE`, `CLAUDE_MODEL`, `TTS_SPEAKER`, `STT_LANGUAGE`, `STT_MODE`, `PORT`, `DB_PATH`, `LOG_LEVEL`, `RETENTION_DAYS` (default 30), `JUDGE_TIMEOUT_MS` (default 4000), `VIVA_PORT` (compose host port, default 3000), `TRUST_PROXY=1` (behind cloudflared/Fly/Railway), `RATE_LIMIT_SESSIONS_PER_10MIN` (60) and `RATE_LIMIT_TURNS_PER_MIN` (120) per IP, `0` disables.
+See `.env.example`. The main ones are `GROQ_API_KEY`, `SARVAM_API_KEY` and `ANTHROPIC_API_KEY`. Optional: `GROQ_MODEL`, `GROQ_STT_MODEL`, `GROQ_STT_LANGUAGE`, `CLAUDE_MODEL`, `TTS_SPEAKER`, `STT_LANGUAGE`, `STT_MODE`, `PORT`, `DB_PATH`, `LOG_LEVEL`, `RETENTION_DAYS` (default 30), `JUDGE_TIMEOUT_MS` (default 4000), `TRUST_PROXY=1` (behind cloudflared/Fly/Railway), `RATE_LIMIT_SESSIONS_PER_10MIN` (60) and `RATE_LIMIT_TURNS_PER_MIN` (120) per IP, `0` disables.
 
 ## Troubleshooting
 
