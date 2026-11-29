@@ -1,9 +1,52 @@
-// Judges one spoken answer. Claude Haiku 5.5 when a key is set; a keyword fallback otherwise,
-// so the app and the tests run with no keys (clearly labelled "demo mode" in the UI).
+// Judges one spoken answer. Groq gpt-oss-120b (free plan) or Claude Haiku 5.5, whichever key is set
+// (Claude wins if both). With no key, a keyword fallback, so the app and the tests run with no keys
+// (clearly labelled "demo mode" in the UI).
 import Anthropic from '@anthropic-ai/sdk';
 
 export const hasAnthropic = () => Boolean(process.env.ANTHROPIC_API_KEY);
+export const hasGroqJudge = () => Boolean(process.env.GROQ_API_KEY);
+export const judgeProvider = () => (hasAnthropic() ? 'claude' : hasGroqJudge() ? 'groq' : null);
 const MODEL = process.env.CLAUDE_MODEL || 'claude-haiku-5-5';
+const GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
+const GROQ_CHAT = 'https://api.groq.com/openai/v1/chat/completions';
+
+let groqReasoningParam = true; // dropped once if the model rejects reasoning_effort
+
+async function groqChat({ system, user, schema, maxTokens = 1024 }) {
+  const body = {
+    model: GROQ_MODEL,
+    temperature: 0,
+    max_completion_tokens: maxTokens,
+    messages: [
+      { role: 'system', content: system },
+      { role: 'user', content: user },
+    ],
+  };
+  if (schema) body.response_format = { type: 'json_schema', json_schema: { name: 'judgement', strict: true, schema } };
+  if (groqReasoningParam) body.reasoning_effort = 'low';
+
+  const call = () =>
+    fetch(GROQ_CHAT, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${process.env.GROQ_API_KEY}`, 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(20_000),
+    });
+  let res = await call();
+  if (res.status === 400 && body.reasoning_effort) {
+    const err = await res.text();
+    if (/reasoning/i.test(err)) {
+      groqReasoningParam = false;
+      delete body.reasoning_effort;
+      res = await call();
+    } else {
+      throw new Error(`groq 400: ${err.slice(0, 300)}`);
+    }
+  }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(`groq ${res.status}: ${JSON.stringify(data).slice(0, 300)}`);
+  return { text: data.choices?.[0]?.message?.content ?? '', usage: data.usage };
+}
 
 let client;
 const anthropic = () => (client ||= new Anthropic({ maxRetries: 1, timeout: 15_000 }));
@@ -47,7 +90,8 @@ Concept graph (JSON):
 ${JSON.stringify(chapter.nodes, null, 1)}`;
 
 export async function judge({ chapter, node, phase, question, transcript, recent }) {
-  if (!hasAnthropic()) return mockJudge(node, transcript);
+  const provider = judgeProvider();
+  if (!provider) return mockJudge(node, transcript);
 
   const user = [
     `Concept: ${node.id} (${node.name})`,
@@ -58,6 +102,11 @@ export async function judge({ chapter, node, phase, question, transcript, recent
   ]
     .filter(Boolean)
     .join('\n\n');
+
+  if (provider === 'groq') {
+    const { text, usage } = await groqChat({ system: systemPrompt(chapter), user, schema: JUDGEMENT_SCHEMA });
+    return { ...JSON.parse(text), source: 'groq', usage };
+  }
 
   const res = await anthropic().messages.create({
     model: MODEL,
@@ -102,15 +151,19 @@ export async function debriefLine(chapter, rep) {
   const fallback = rep.stuck
     ? `Viva khatam. Tumhara concept score ${rep.concept} hai aur apne shabdon wala score ${rep.words}. Sabse zyada atke: ${rep.stuck.name}. Wahan se dobara padhna shuru karo.`
     : `Viva khatam. Concept score ${rep.concept}, apne shabdon wala score ${rep.words}. Bahut badhiya, koi bada gap nahi mila.`;
-  if (!hasAnthropic()) return fallback;
+  const provider = judgeProvider();
+  if (!provider) return fallback;
+  const system = 'You give a short spoken debrief to an Indian Class 10 student after a science viva. Hinglish in Latin script, warm and direct, at most 3 sentences and 350 characters. Say the two scores, name the one concept they got stuck at and one concrete thing to revise first. No markdown.';
+  const user = JSON.stringify({ chapter: chapter.title, ...rep });
   try {
+    if (provider === 'groq') return (await groqChat({ system, user, maxTokens: 600 })).text.trim() || fallback;
     const res = await anthropic().messages.create({
       model: MODEL,
       max_tokens: 600,
       thinking: { type: 'disabled' },
       output_config: { effort: 'low' },
-      system: 'You give a short spoken debrief to an Indian Class 10 student after a science viva. Hinglish in Latin script, warm and direct, at most 3 sentences and 350 characters. Say the two scores, name the one concept they got stuck at and one concrete thing to revise first. No markdown.',
-      messages: [{ role: 'user', content: JSON.stringify({ chapter: chapter.title, ...rep }) }],
+      system,
+      messages: [{ role: 'user', content: user }],
     });
     return res.content.find((b) => b.type === 'text')?.text?.trim() || fallback;
   } catch {

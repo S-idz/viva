@@ -17,7 +17,8 @@ docker compose up --build
 
 Open http://localhost:3000. No `.env` is needed to boot: the screen says **key not set**, answers are typed, and a keyword fallback scores them (demo mode).
 
-For the full voice loop, copy `.env.example` to `.env` and set `SARVAM_API_KEY` and `ANTHROPIC_API_KEY`, then run `docker compose up` again.
+For the full voice loop, copy `.env.example` to `.env` and set `GROQ_API_KEY` (free, no card), then run `docker compose up` again. Groq Whisper hears the answer, Groq gpt-oss-120b judges it, and the phone's own voice reads the examiner's lines.
+Optional paid upgrades, each overriding the free path when set: `SARVAM_API_KEY` (Indian-language speech in and out) and `ANTHROPIC_API_KEY` (Claude judge).
 On a phone, the mic needs HTTPS: `cloudflared tunnel --url http://localhost:3000` and open the printed link.
 
 ## How a turn works
@@ -25,19 +26,19 @@ On a phone, the mic needs HTTPS: `cloudflared tunnel --url http://localhost:3000
 ```
 hold-to-talk (browser MediaRecorder, webm/opus or mp4, <= 28 s)
   -> POST /api/turn (multipart)
-  -> Sarvam saaras:v4 speech-to-text (codemix, language auto-detect)
-  -> Claude Haiku 5.5 judges the answer: solid / shaky / missing / don't know / off-topic / unclear,
-     plus an own-words score (1-5). Thinking off, effort low, JSON schema output, cached system prompt.
+  -> speech-to-text: Sarvam saaras:v4 (codemix) if set, else Groq whisper-large-v3
+  -> judge: Claude Haiku 5.5 if set, else Groq gpt-oss-120b, else keyword fallback.
+     Verdict: solid / shaky / missing / don't know / off-topic / unclear, plus an own-words score (1-5)
   -> viva engine (server/viva.js) picks the next question: apply probe, descend to a prerequisite,
      next sibling, read-back on a mishear, or finish
-  -> Sarvam bulbul:v4-flash text-to-speech (mp3) -> one <audio> element on the phone
+  -> voice: Sarvam bulbul:v4-flash (mp3) if set, else the phone's built-in speech synthesis
 ```
 
 The model only judges. The route through the concept graph is deterministic code, so the same answers always give the same path, and it is tested without keys.
 
 ## Privacy
 
-Audio is sent to Sarvam for transcription and never stored by Viva. Only the transcript and the judgement are kept, in SQLite on the container's volume. Before using with students, turn off training on inputs in the Sarvam dashboard (Settings → Organisation → General) and set retention to 0 days; Sarvam trains on inputs by default.
+Audio is sent to the speech-to-text provider (Groq, or Sarvam if set) for transcription and never stored by Viva. Only the transcript and the judgement are kept, in SQLite on the container's volume. Check each provider's data-retention settings before using with students. If you use Sarvam, turn off training on inputs (Settings → Organisation → General) and set retention to 0 days; Sarvam trains on inputs by default.
 
 ## Tests
 
@@ -53,8 +54,8 @@ npm run smoke                     # full HTTP loop against a running server, typ
 |---|---|
 | `server/index.js` | Fastify routes: `/api/health`, `/api/session`, `/api/turn`, `/api/session/:id` |
 | `server/viva.js` | Viva engine: explain → apply, prerequisite descent, stuck point, scores |
-| `server/examiner.js` | Claude judge + keyword fallback + spoken debrief |
-| `server/speech.js` | Sarvam STT and TTS |
+| `server/examiner.js` | Judge (Claude or Groq) + keyword fallback + spoken debrief |
+| `server/speech.js` | Speech-to-text (Sarvam or Groq Whisper) and Sarvam TTS |
 | `server/db.js` | SQLite via built-in `node:sqlite` |
 | `content/photosynthesis.json` | Concept graph: 7 concepts, explain and apply question for each |
 | `public/` | Phone client, no build step |
@@ -69,7 +70,7 @@ npm run smoke                     # full HTTP loop against a running server, typ
 ## Limitations (v0)
 
 - One chapter. No sign-in; a session is an anonymous ID.
-- The keyword fallback in demo mode is crude by design; real judging needs the Anthropic key.
+- The keyword fallback in demo mode is crude by design; real judging needs a Groq or Anthropic key.
 - Not yet tested on Bengali or Marathi speakers.
 
 ## Contributing

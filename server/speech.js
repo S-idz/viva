@@ -1,9 +1,14 @@
-// Sarvam REST: saaras:v4 speech-to-text and bulbul:v4-flash text-to-speech.
-// The key stays on the server. Audio is never written to disk or the database.
+// Speech in and out. The keys stay on the server; audio is never written to disk or the database.
+//
+// Speech-to-text: Groq Whisper (free plan) or Sarvam saaras:v4 (paid, best Hinglish). Sarvam wins if both are set.
+// Text-to-speech: Sarvam bulbul:v4-flash if its key is set; otherwise the phone's own voice (speechSynthesis).
 
-const BASE = 'https://api.sarvam.ai';
-const key = () => process.env.SARVAM_API_KEY;
-export const hasSarvam = () => Boolean(key());
+const SARVAM = 'https://api.sarvam.ai';
+const GROQ_STT = 'https://api.groq.com/openai/v1/audio/transcriptions';
+
+export const hasSarvam = () => Boolean(process.env.SARVAM_API_KEY);
+export const hasGroq = () => Boolean(process.env.GROQ_API_KEY);
+export const sttProvider = () => (hasSarvam() ? 'sarvam' : hasGroq() ? 'groq' : null);
 
 export class SpeechError extends Error {
   constructor(message, status) {
@@ -13,57 +18,64 @@ export class SpeechError extends Error {
 }
 
 export async function transcribe(buffer, mimetype, filename = 'clip.webm') {
-  if (!hasSarvam()) throw new SpeechError('SARVAM_API_KEY not set', 503);
+  const provider = sttProvider();
+  if (!provider) throw new SpeechError('No speech-to-text key set', 503);
   const fd = new FormData();
   fd.append('file', new Blob([buffer], { type: mimetype || 'audio/webm' }), filename);
-  fd.append('model', 'saaras:v4');
-  fd.append('mode', process.env.STT_MODE || 'codemix');
-  fd.append('language_code', process.env.STT_LANGUAGE || 'unknown');
 
-  const res = await fetch(`${BASE}/speech-to-text`, {
-    method: 'POST',
-    headers: { 'api-subscription-key': key() },
-    body: fd,
-    signal: AbortSignal.timeout(20_000),
-  });
+  let url, headers;
+  if (provider === 'sarvam') {
+    url = `${SARVAM}/speech-to-text`;
+    headers = { 'api-subscription-key': process.env.SARVAM_API_KEY };
+    fd.append('model', 'saaras:v4');
+    fd.append('mode', process.env.STT_MODE || 'codemix');
+    fd.append('language_code', process.env.STT_LANGUAGE || 'unknown');
+  } else {
+    url = GROQ_STT;
+    headers = { authorization: `Bearer ${process.env.GROQ_API_KEY}` };
+    fd.append('model', process.env.GROQ_STT_MODEL || 'whisper-large-v3');
+    fd.append('response_format', 'json');
+    fd.append('temperature', '0');
+    // A short science prompt nudges Whisper to keep English terms in Latin script inside Hindi speech.
+    fd.append('prompt', 'Hinglish science viva. Photosynthesis, chlorophyll, carbon dioxide, stomata, diffusion, xylem, glucose, starch, iodine.');
+    if (process.env.GROQ_STT_LANGUAGE) fd.append('language', process.env.GROQ_STT_LANGUAGE);
+  }
+
+  const res = await fetch(url, { method: 'POST', headers, body: fd, signal: AbortSignal.timeout(20_000) });
   const body = await res.json().catch(() => ({}));
-  if (!res.ok) throw new SpeechError(`STT ${res.status}: ${JSON.stringify(body).slice(0, 300)}`, 502);
+  if (!res.ok) throw new SpeechError(`STT ${provider} ${res.status}: ${JSON.stringify(body).slice(0, 300)}`, 502);
   return {
-    transcript: (body.transcript || '').trim(),
-    language: body.language_code ?? null,
+    transcript: (body.transcript ?? body.text ?? '').trim(),
+    language: body.language_code ?? body.language ?? null,
     confidence: body.language_probability ?? null,
+    provider,
   };
 }
 
 let speakerRejected = false;
 
+// Returns base64 mp3, or null so the client speaks the line with the phone's voice.
 export async function speak(text) {
-  if (!hasSarvam()) return null; // UI shows captions only
-  const payload = {
-    text: text.slice(0, 2500),
-    language_code: 'hi-IN',
-    model: 'bulbul:v4-flash',
-    output_audio_codec: 'mp3',
-  };
+  if (!hasSarvam()) return null;
+  const payload = { text: text.slice(0, 2500), language_code: 'hi-IN', model: 'bulbul:v4-flash', output_audio_codec: 'mp3' };
   const speaker = process.env.TTS_SPEAKER;
   if (speaker && !speakerRejected) payload.speaker = speaker;
 
-  let res = await post(payload);
+  let res = await sarvamTts(payload);
   if (res.status === 400 && payload.speaker) {
-    // Speaker names are model-specific; fall back to the model default once and remember.
-    speakerRejected = true;
+    speakerRejected = true; // speaker names are model-specific; use the model default from now on
     delete payload.speaker;
-    res = await post(payload);
+    res = await sarvamTts(payload);
   }
   const body = await res.json().catch(() => ({}));
   if (!res.ok) throw new SpeechError(`TTS ${res.status}: ${JSON.stringify(body).slice(0, 300)}`, 502);
-  return body.audios?.[0] ?? null; // base64 mp3
+  return body.audios?.[0] ?? null;
 }
 
-function post(payload) {
-  return fetch(`${BASE}/text-to-speech`, {
+function sarvamTts(payload) {
+  return fetch(`${SARVAM}/text-to-speech`, {
     method: 'POST',
-    headers: { 'api-subscription-key': key(), 'content-type': 'application/json' },
+    headers: { 'api-subscription-key': process.env.SARVAM_API_KEY, 'content-type': 'application/json' },
     body: JSON.stringify(payload),
     signal: AbortSignal.timeout(15_000),
   });
