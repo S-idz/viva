@@ -123,7 +123,7 @@ app.post('/api/turn', async (req, reply) => {
   const audioOut = await voice(say);
   ms.tts = Math.round(performance.now() - t2);
   ms.total = Math.round(performance.now() - t0);
-  req.log.info({ ms, kind: result.kind, assessment: judgement.assessment }, 'turn');
+  req.log.info({ ms, kind: result.kind, assessment: judgement.assessment, usage: judgement.usage }, 'turn');
 
   return {
     transcript: text,

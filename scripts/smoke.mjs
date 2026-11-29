@@ -28,8 +28,13 @@ const answers = [
 let last;
 for (const text of answers) {
   last = await json('/api/turn', { session: s.id, text });
+  if (!last.judged) {
+    console.log('judge unavailable, examiner asked again:', last.say);
+    continue;
+  }
   console.log(`${last.judged.assessment.padEnd(9)} -> ${last.done ? 'DONE' : `${last.node.id}/${last.node.phase}`} | ${last.say.slice(0, 70)} | ${JSON.stringify(last.ms)}`);
   if (last.done) break;
+  await new Promise((r) => setTimeout(r, Number(process.env.SMOKE_GAP_MS || 0))); // real students pause ~20-30 s
 }
 const r = (await json(`/api/session/${s.id}`)).report;
 console.log('report: concept', r.concept, 'words', r.words, 'stuck', r.stuck?.id);
