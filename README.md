@@ -1,5 +1,9 @@
 # Viva
 
+[![CI](https://github.com/S-idz/viva/actions/workflows/ci.yml/badge.svg)](https://github.com/S-idz/viva/actions/workflows/ci.yml)
+![Node](https://img.shields.io/badge/node-%E2%89%A522.13-339933?logo=node.js&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A 10-minute **spoken** science viva for Indian Class 9–10 students, in Hindi, English or Hinglish code-mix.
 The student holds a button and explains a concept aloud. The examiner asks them to explain it, then to use it in a new situation. When an answer breaks, it walks back down the prerequisites until it finds where understanding actually stops. The student gets two scores (concept understanding, and how much was in their own words), the stuck point, and a spoken debrief.
 
@@ -40,7 +44,7 @@ Audio is sent to Sarvam for transcription and never stored by Viva. Only the tra
 ```bash
 npm install
 npm test                          # engine: strong student, Priya (stuck at diffusion), Rahul (recites, can't apply), mishear, off-topic
-node scripts/smoke.mjs            # full HTTP loop against a running server, typed answers
+npm run smoke                     # full HTTP loop against a running server, typed answers
 ```
 
 ## Layout
@@ -67,3 +71,11 @@ node scripts/smoke.mjs            # full HTTP loop against a running server, typ
 - One chapter. No sign-in; a session is an anonymous ID.
 - The keyword fallback in demo mode is crude by design; real judging needs the Anthropic key.
 - Not yet tested on Bengali or Marathi speakers.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Security issues and student-data concerns: [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE)

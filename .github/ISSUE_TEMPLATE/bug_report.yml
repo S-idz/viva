@@ -1,0 +1,37 @@
+name: Bug report
+description: Something in the viva, the speech loop or the phone client is broken
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you got instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options:
+        - Full voice (Sarvam + Anthropic keys set)
+        - Demo mode (no keys, typed answers)
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: e.g. Redmi Note 12, Chrome 131, via cloudflared tunnel
+  - type: textarea
+    id: transcript
+    attributes:
+      label: Transcript or session ID
+      description: >
+        The session ID from the screen, or the transcript of the turn that went wrong.
+        Do not paste a real student's name or anything that identifies them.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Server logs
+      render: text
