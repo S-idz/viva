@@ -31,6 +31,6 @@ Target: p50 under 3 s. Above 5 s, consider streaming.
 
 | Metric | Value |
 |---|---|
-| Judge agreement with hand labels (eval set) | _pending_ |
+| Judge agreement with hand labels (40-answer eval set, Groq gpt-oss-120b) | **90%** (36/40); keyword fallback 77.5%. See [Judge](Judge.md) |
 | Word error rate on Hinglish clips | _pending_ |
 | Students who finished a session unaided | _pending_ |

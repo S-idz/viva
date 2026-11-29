@@ -44,8 +44,9 @@ Audio is sent to the speech-to-text provider (Groq, or Sarvam if set) for transc
 
 ```bash
 npm install
-npm test                          # engine: strong student, Priya (stuck at diffusion), Rahul (recites, can't apply), mishear, off-topic
+npm test                          # 82 tests, no keys or network: engine paths (Priya, Rahul, mishear...), routes, providers, judge
 npm run smoke                     # full HTTP loop against a running server, typed answers
+npm run eval:judge                # judge vs 40 hand-labelled answers (needs GROQ_API_KEY in .env); 90% agreement on 29 Nov
 ```
 
 ## Layout
