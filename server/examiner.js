@@ -43,6 +43,14 @@ async function groqChat({ system, user, schema, maxTokens = 1024 }) {
       throw new Error(`groq 400: ${err.slice(0, 300)}`);
     }
   }
+  if (res.status === 429) {
+    // Free plan: 8,000 tokens/min. Wait once if Groq says the window frees up soon.
+    const msg = await res.text();
+    const wait = Number(msg.match(/try again in ([\d.]+)s/)?.[1]);
+    if (!(wait > 0 && wait <= 12)) throw new Error(`groq 429: ${msg.slice(0, 200)}`);
+    await new Promise((r) => setTimeout(r, wait * 1000 + 200));
+    res = await call();
+  }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(`groq ${res.status}: ${JSON.stringify(data).slice(0, 300)}`);
   return { text: data.choices?.[0]?.message?.content ?? '', usage: data.usage };
@@ -84,10 +92,9 @@ Judge against the concept's "core" below. Rules:
 - ack: a neutral spoken acknowledgement in simple Hinglish, at most 6 words, e.g. "Theek hai." or "Achha, samjha." Never say whether the answer was right. Never praise or correct.
 - readback_say: only when heard_clearly is false: one Hinglish line that reads back what you heard and asks them to repeat, e.g. "Maine suna: '...'. Kya yahi kehna tha? Ek baar phir bolo." Otherwise "".
 Write Hinglish in Latin script. Keep spoken text short; it is read aloud by a text-to-speech voice.
+The transcript may be in Devanagari, Latin script or both; judge the meaning, not the script.
 
-Chapter: ${chapter.title}
-Concept graph (JSON):
-${JSON.stringify(chapter.nodes, null, 1)}`;
+Chapter: ${chapter.title}`;
 
 export async function judge({ chapter, node, phase, question, transcript, recent }) {
   const provider = judgeProvider();
@@ -95,6 +102,7 @@ export async function judge({ chapter, node, phase, question, transcript, recent
 
   const user = [
     `Concept: ${node.id} (${node.name})`,
+    `Core idea to judge against: ${node.core}`,
     `Question type: ${phase}`,
     `Question asked: ${question}`,
     recent.length ? `Recent turns:\n${recent.map((t) => `${t.role}: ${t.text}`).join('\n')}` : '',
@@ -151,21 +159,30 @@ export async function debriefLine(chapter, rep) {
   const fallback = rep.stuck
     ? `Viva khatam. Tumhara concept score ${rep.concept} hai aur apne shabdon wala score ${rep.words}. Sabse zyada atke: ${rep.stuck.name}. Wahan se dobara padhna shuru karo.`
     : `Viva khatam. Concept score ${rep.concept}, apne shabdon wala score ${rep.words}. Bahut badhiya, koi bada gap nahi mila.`;
+  // Scores and the stuck point are spoken from code, so the model can never misstate them.
+  // The model only adds one revision tip about the stuck concept.
   const provider = judgeProvider();
-  if (!provider) return fallback;
-  const system = 'You give a short spoken debrief to an Indian Class 10 student after a science viva. Hinglish in Latin script, warm and direct, at most 3 sentences and 350 characters. Say the two scores, name the one concept they got stuck at and one concrete thing to revise first. No markdown.';
-  const user = JSON.stringify({ chapter: chapter.title, ...rep });
+  if (!provider || !rep.stuck) return fallback;
+  const stuck = chapter.nodes.find((n) => n.id === rep.stuck.id);
+  const system = 'You help an Indian Class 10 student revise after a science viva. Reply with ONE sentence of simple Hinglish in Latin script, at most 160 characters, no markdown, no scores: one concrete thing to do or picture first to understand the concept. Address the student as "tum".';
+  const user = `Concept they got stuck at: ${stuck.name}. Core idea: ${stuck.core}`;
   try {
-    if (provider === 'groq') return (await groqChat({ system, user, maxTokens: 600 })).text.trim() || fallback;
-    const res = await anthropic().messages.create({
-      model: MODEL,
-      max_tokens: 600,
-      thinking: { type: 'disabled' },
-      output_config: { effort: 'low' },
-      system,
-      messages: [{ role: 'user', content: user }],
-    });
-    return res.content.find((b) => b.type === 'text')?.text?.trim() || fallback;
+    let tip;
+    if (provider === 'groq') {
+      tip = (await groqChat({ system, user, maxTokens: 400 })).text;
+    } else {
+      const res = await anthropic().messages.create({
+        model: MODEL,
+        max_tokens: 400,
+        thinking: { type: 'disabled' },
+        output_config: { effort: 'low' },
+        system,
+        messages: [{ role: 'user', content: user }],
+      });
+      tip = res.content.find((b) => b.type === 'text')?.text;
+    }
+    tip = (tip || '').trim().replace(/\s+/g, ' ').slice(0, 220);
+    return tip ? `${fallback.replace(/ Wahan se dobara padhna shuru karo\.$/, '')} ${tip}` : fallback;
   } catch {
     return fallback;
   }
