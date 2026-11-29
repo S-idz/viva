@@ -7,7 +7,7 @@ Viva's users are minors, and their voice is personal data.
 | Data | Where it goes | Kept? |
 |---|---|---|
 | Audio | Sent to the STT provider (Groq, or Sarvam if set) for transcription | **Never stored by Viva** |
-| Transcript, judgement | SQLite on the container volume | Yes, per anonymous session ID |
+| Transcript, judgement | SQLite on the container volume | Per anonymous session ID; deleted after 30 days (`RETENTION_DAYS`, pruned daily) |
 | Transcript text | Sent to the judge provider (Groq or Anthropic) | Subject to the provider's policy |
 | Identity | None. No sign-in, no names | — |
 

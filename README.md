@@ -38,7 +38,7 @@ The model only judges. The route through the concept graph is deterministic code
 
 ## Privacy
 
-Audio is sent to the speech-to-text provider (Groq, or Sarvam if set) for transcription and never stored by Viva. Only the transcript and the judgement are kept, in SQLite on the container's volume. Check each provider's data-retention settings before using with students. If you use Sarvam, turn off training on inputs (Settings → Organisation → General) and set retention to 0 days; Sarvam trains on inputs by default.
+Audio is sent to the speech-to-text provider (Groq, or Sarvam if set) for transcription and never stored by Viva. Only the transcript and the judgement are kept, in SQLite on the container's volume, and they are deleted after 30 days (`RETENTION_DAYS`). Check each provider's data-retention settings before using with students. If you use Sarvam, turn off training on inputs (Settings → Organisation → General) and set retention to 0 days; Sarvam trains on inputs by default.
 
 ## Tests
 
