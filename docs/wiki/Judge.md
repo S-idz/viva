@@ -59,5 +59,5 @@ Run it: `npm run eval:judge` (uses `.env`). `node scripts/eval-judge.mjs --mock`
 ## Known issues / next
 
 - Add a `revise` line to each concept in `content/*.json` (e.g. "NCERT Activity 6.1: destarched leaf aur iodine test dobara padho"). The debrief then uses it word for word, with no model call. Until then the tip prompt must name the concept and give one NCERT step, with a 6 s budget.
-- Consider treating a fallback `missing` as a read-back rather than a descent, since the keyword judge is less reliable.
+- When the keyword judge stands in for the model (`source: fallback`), a `missing` or `shaky` verdict becomes a read-back, within the same retry budget, instead of a descent. A fallback `solid` stands.
 - Not yet evaluated on real Hinglish **audio** (the eval above is transcript text).

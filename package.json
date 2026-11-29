@@ -16,7 +16,8 @@
     "start": "node --env-file-if-exists=.env server/index.js",
     "test": "node --test \"test/**/*.test.js\"",
     "smoke": "node scripts/smoke.mjs",
-    "eval:judge": "node --env-file=.env scripts/eval-judge.mjs"
+    "eval:judge": "node --env-file=.env scripts/eval-judge.mjs",
+    "stats": "node scripts/stats.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",

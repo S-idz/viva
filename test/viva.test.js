@@ -254,3 +254,21 @@ test('state survives a JSON round trip (as stored in SQLite) mid-viva', () => {
   assert.equal(step(chapter, state, j('solid')).kind, 'next');
   assert.deepEqual(state.cur, { id: 'light_chlorophyll', phase: 'apply' });
 });
+
+test('keyword-fallback "missing" asks again instead of descending, within the retry budget', () => {
+  const state = newState(chapter);
+  const fb = (a) => ({ ...j(a), source: 'fallback' });
+  assert.equal(step(chapter, state, fb('missing')).kind, 'readback');
+  assert.equal(step(chapter, state, fb('shaky')).kind, 'readback');
+  assert.deepEqual(state.cur, { id: 'photosynthesis', phase: 'explain' }); // no descent yet
+  const third = step(chapter, state, fb('missing')); // budget spent: now it counts
+  assert.notEqual(third.kind, 'readback');
+  assert.notDeepEqual(state.cur, { id: 'photosynthesis', phase: 'explain' });
+});
+
+test('keyword-fallback "solid" and a real model "missing" are taken as given', () => {
+  const s1 = newState(chapter);
+  assert.equal(step(chapter, s1, { ...j('solid'), source: 'fallback' }).kind, 'next');
+  const s2 = newState(chapter);
+  assert.notEqual(step(chapter, s2, { ...j('missing'), source: 'groq' }).kind, 'readback');
+});

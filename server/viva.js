@@ -66,6 +66,14 @@ export function step(chapter, state, judgement) {
   const { assessment } = judgement || {};
   judgement ||= {};
 
+  // The model judge was down, so the keyword judge answered. Don't descend or mark shaky on its word;
+  // ask again within the same retry budget. A keyword "solid" stands: wrongly passing costs less than wrongly failing.
+  const unreliable = judgement.source === 'fallback' && (assessment === 'missing' || assessment === 'shaky');
+  if (unreliable && state.retries < MAX_RETRIES) {
+    state.retries += 1;
+    return { kind: 'readback' };
+  }
+
   if ((!judgement.heard_clearly || assessment === 'unclear' || assessment === 'off_topic') && state.retries < MAX_RETRIES) {
     state.retries += 1;
     return { kind: !judgement.heard_clearly || assessment === 'unclear' ? 'readback' : 'redirect' };
