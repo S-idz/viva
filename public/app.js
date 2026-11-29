@@ -179,12 +179,20 @@ function examinerSays(text, audioB64, node, onEnd) {
   player.src = `data:audio/mpeg;base64,${audioB64}`;
   player.onended = done;
   player.onerror = done;
-  player.play().then(() => {
-    if (releasedAt) {
-      $('timing').textContent += ` · mic-release to audio ${Math.round(performance.now() - releasedAt)} ms`;
-      releasedAt = 0;
-    }
-  }).catch(done);
+  player.play().then(reportLatency).catch(done);
+}
+
+// Mic release -> first examiner sound: shown on screen and sent to /api/stats.
+function reportLatency() {
+  if (!releasedAt || !session) return;
+  const ms = Math.round(performance.now() - releasedAt);
+  releasedAt = 0;
+  $('timing').textContent += ` · release to voice ${ms} ms`;
+  fetch('/api/metric', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ session: session.id, kind: 'phone_release_to_voice', ms }),
+  }).catch(() => {});
 }
 
 // Free voice: the phone's own text-to-speech, Hindi voice if the device has one.
@@ -212,12 +220,7 @@ function speakOnDevice(text, done) {
   u.onerror = end;
   // Some Android builds never fire onend; release the button after a length-based guess.
   const guard = setTimeout(end, 2000 + text.length * 90);
-  u.onstart = () => {
-    if (releasedAt) {
-      $('timing').textContent += ` · mic-release to voice ${Math.round(performance.now() - releasedAt)} ms`;
-      releasedAt = 0;
-    }
-  };
+  u.onstart = reportLatency;
   speechSynthesis.speak(u);
 }
 

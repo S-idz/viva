@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 
 import { createSession, getSession, saveState, addTurn, getTurns } from './db.js';
+import { addMetric, metricStats } from './stats.js';
 import { transcribe, speak, sttProvider, hasSarvam } from './speech.js';
 import { judge, debriefLine, judgeProvider } from './examiner.js';
 import { newState, step, currentQuestion, examinerLine, report } from './viva.js';
@@ -124,6 +125,10 @@ app.post('/api/turn', async (req, reply) => {
   ms.tts = Math.round(performance.now() - t2);
   ms.total = Math.round(performance.now() - t0);
   req.log.info({ ms, kind: result.kind, assessment: judgement.assessment, usage: judgement.usage }, 'turn');
+  for (const [k, v] of Object.entries(ms)) {
+    if (k === 'tts' && !audioOut) continue; // the phone speaks; nothing measured server-side
+    addMetric(session.id, `server_${k}`, v);
+  }
 
   return {
     transcript: text,
@@ -136,6 +141,18 @@ app.post('/api/turn', async (req, reply) => {
     ms,
   };
 });
+
+// The phone reports mic release -> first examiner sound, the number a student actually feels.
+app.post('/api/metric', async (req, reply) => {
+  const { session, kind, ms } = req.body || {};
+  if (!getSession(session) || kind !== 'phone_release_to_voice' || !(ms > 0 && ms < 60_000)) {
+    return reply.code(400).send({ error: 'bad metric' });
+  }
+  addMetric(session, kind, ms);
+  return { ok: true };
+});
+
+app.get('/api/stats', async () => metricStats());
 
 app.get('/api/session/:id', async (req, reply) => {
   const s = getSession(req.params.id);
