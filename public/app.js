@@ -124,6 +124,11 @@ init();
 async function init() {
   $('begin').onclick = begin;
   $('again').onclick = () => location.reload();
+  // Leave mid-viva: stop any voice and go back to the start screen (nothing is kept on the device).
+  $('exit').onclick = () => {
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    location.reload();
+  };
   $('timing').hidden = !DEBUG;
   for (const b of document.querySelectorAll('[data-lang]')) b.onclick = () => applyLang(b.dataset.lang);
   applyLang(lang);

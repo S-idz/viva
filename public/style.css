@@ -224,3 +224,7 @@ select, input {
 
 /* Devanagari: letter-spacing breaks conjuncts, and it has no case. */
 :lang(hi) .label, :lang(hi) .chapter { letter-spacing: 0; text-transform: none; font-size: 13px; }
+
+/* Leave-viva button in the room's top bar */
+.exit { flex: none; margin-right: .75rem; padding: .4rem .8rem; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: .9rem; cursor: pointer; opacity: .85; }
+.exit:hover, .exit:focus-visible { opacity: 1; }
