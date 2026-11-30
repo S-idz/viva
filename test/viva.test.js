@@ -223,13 +223,30 @@ test('words score is clamped to 1-5 and ignores non-numbers', () => {
   assert.deepEqual(s2.status.photosynthesis.words, []);
 });
 
-test('examiner lines: read-back uses the judge line or a default; redirect repeats the question', () => {
+test('examiner lines: read-back quotes the transcript in the session language, never the model; redirect repeats the question', () => {
   const state = newState(chapter);
   const q = currentQuestion(chapter, state);
-  assert.equal(examinerLine(chapter, state, { kind: 'readback' }, { readback_say: 'Maine suna: x.' }), 'Maine suna: x.');
-  assert.match(examinerLine(chapter, state, { kind: 'readback' }, {}), /phir bolo/);
+  const judged = { readback_say: 'Maine suna: x.' }; // model text is ignored
+  assert.equal(examinerLine(chapter, state, { kind: 'readback' }, judged, 'sunlight and water'), 'I heard: "sunlight and water". Could you say that again?');
+  assert.match(examinerLine(chapter, state, { kind: 'readback' }, judged, ''), /couldn't hear/);
   assert.ok(examinerLine(chapter, state, { kind: 'redirect' }, {}).endsWith(q));
   assert.equal(examinerLine(chapter, state, { kind: 'next', transition: 'nope' }, { ack: '  ' }), q);
+  assert.equal(examinerLine(chapter, state, { kind: 'next', transition: 'nope' }, { assessment: 'solid', ack: 'Bilkul sahi!' }), `Okay. ${q}`);
+
+  const hi = newState(chapter, 'hi');
+  const qh = currentQuestion(chapter, hi);
+  assert.match(qh, /^[^A-Za-z]+$/, 'Hindi question has no Latin script');
+  assert.equal(examinerLine(chapter, hi, { kind: 'next', transition: 'apply' }, { assessment: 'dont_know' }), `कोई बात नहीं। अब एक स्थिति के बारे में सोचिए। ${qh}`);
+  assert.match(examinerLine(chapter, hi, { kind: 'readback' }, {}, 'x'), /सुनाई नहीं दिया/);
+});
+
+test('every content line follows the language rules: Hindi has no Latin-script words, no gendered examiner verbs', () => {
+  const hiLines = [chapter.hi.opening, ...chapter.nodes.flatMap((n) => [n.hi.explain_q, n.hi.apply_probe])];
+  for (const l of hiLines) {
+    assert.doesNotMatch(l, /[A-Za-z]{3,}/, l);
+    assert.doesNotMatch(l, /(रहा|रही) (हूँ|हूं)|सकता हूँ|सकती हूँ/, l);
+  }
+  for (const n of chapter.nodes) assert.doesNotMatch(`${n.explain_q} ${n.apply_probe}`, /(batao|karo|kya|hai|mein|kaise)/i, n.id);
 });
 
 test('same answers give the same path (deterministic), via the keyword judge', () => {

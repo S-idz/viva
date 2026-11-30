@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#14532d">
+  <meta name="theme-color" content="#0f3d2e">
   <meta name="description" content="Viva: a 10-minute spoken science viva for Class 9-10 students, in Hindi, English or both.">
   <link rel="icon" href="data:,">
   <title>Viva</title>
@@ -11,51 +11,123 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <div id="banner" class="banner" hidden></div>
+  <div id="banner" class="banner" role="status" hidden></div>
 
-  <main id="start" class="screen">
-    <h1>Viva</h1>
-    <p class="lede">10 minute ka bolne wala viva. Examiner sawaal poochhega, tum apne shabdon mein jawaab doge.</p>
-    <p class="sub">Hindi, English ya dono mix. Koi typing nahi.</p>
-    <label class="chapter">Chapter
+  <main id="start" class="screen start">
+    <header class="brand">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" class="mark-bg"/>
+        <path d="M11 15v10M16 11v18M21 14v12M26 9v22M31 16v8" class="mark-wave"/>
+      </svg>
+      <span class="word">Viva</span>
+      <div class="lang" role="group" aria-label="Language / भाषा">
+        <button type="button" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिंदी</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <span class="pill" data-t="pill"></span>
+      <h1><span data-t="h1a"></span><br><span class="accent" data-t="h1b"></span></h1>
+      <p class="lede" data-t="lede"></p>
+      <ul class="chips">
+        <li data-t="chip1"></li><li data-t="chip2"></li><li data-t="chip3"></li>
+      </ul>
+    </section>
+
+
+    <div class="card chapter-card">
+      <label class="chapter" for="chapter" data-t="chapter"></label>
       <select id="chapter"></select>
-    </label>
-    <button id="begin" class="primary">Viva shuru karo</button>
-    <p class="fine">Tumhari awaaz sirf jawaab samajhne ke liye bheji jaati hai aur save nahi hoti.</p>
+    </div>
+
+    <button id="begin" class="primary">
+      <span data-t="begin"></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+    <section class="how">
+      <h2 class="label" data-t="howTitle"></h2>
+      <ol class="steps">
+        <li><span class="n">1</span><div><b data-t="s1"></b><small data-t="s1d"></small></div></li>
+        <li><span class="n">2</span><div><b data-t="s2"></b><small data-t="s2d"></small></div></li>
+        <li><span class="n">3</span><div><b data-t="s3"></b><small data-t="s3d"></small></div></li>
+      </ol>
+    </section>
+    <p class="fine" data-t="privacy"></p>
   </main>
 
-  <main id="room" class="screen" hidden>
-    <div class="progress"><span id="nodeName"></span><span id="phase"></span></div>
-    <section class="examiner">
-      <div class="label">Examiner</div>
+  <main id="room" class="screen room" hidden>
+    <header class="topbar">
+      <div class="where">
+        <span id="nodeName" class="node"></span>
+        <span id="phase" class="phase"></span>
+      </div>
+      <div class="meta"><span id="turnNo" class="turn"></span><span id="clock" class="clock">0:00</span></div>
+    </header>
+    <div class="track" aria-hidden="true"><div id="trackFill" class="fill"></div></div>
+
+    <section id="examinerCard" class="examiner card">
+      <div class="who">
+        <div class="avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        </div>
+        <div class="label" data-t="examiner"></div>
+        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
       <p id="say" aria-live="polite"></p>
     </section>
+
     <section class="student">
-      <div class="label">Tumne kaha</div>
+      <div class="label" data-t="youSaid"></div>
       <p id="heard"></p>
     </section>
-    <p id="status" class="status"></p>
-    <button id="talk" class="talk" aria-label="Dabaa ke rakho aur bolo" aria-pressed="false">
-      <span class="ring"></span>
-      <span id="talkLabel">Dabaa ke bolo</span>
-    </button>
+
+    <p id="status" class="status" aria-live="polite"></p>
+
+    <div class="talkwrap">
+      <button id="talk" class="talk" aria-pressed="false">
+        <span id="level" class="level" aria-hidden="true"></span>
+        <span class="ring" aria-hidden="true"></span>
+        <svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        <span id="talkLabel"></span>
+      </button>
+    </div>
     <form id="typed" class="typed" hidden>
-      <input id="typedText" autocomplete="off" placeholder="Demo mode: jawaab type karo">
-      <button>Bhejo</button>
+      <input id="typedText" autocomplete="off" data-t-placeholder="typedPh">
+      <button data-t="send"></button>
     </form>
     <p id="timing" class="timing"></p>
   </main>
 
-  <main id="result" class="screen" hidden>
-    <h2>Tumhara result</h2>
+  <main id="result" class="screen result" hidden>
+    <header class="brand small">
+      <span class="word" data-t="result"></span>
+    </header>
     <div class="dials">
-      <div class="dial"><div class="num" id="concept">-</div><div>Concept samajh</div></div>
-      <div class="dial"><div class="num" id="words">-</div><div>Apne shabdon mein</div></div>
+      <div class="dial card">
+        <div id="conceptRing" class="ring-score"><div class="num" id="concept">-</div></div>
+        <div class="cap" data-t="understanding"></div>
+      </div>
+      <div class="dial card">
+        <div id="wordsRing" class="ring-score alt"><div class="num" id="words">-</div></div>
+        <div class="cap" data-t="ownWords"></div>
+      </div>
     </div>
     <p id="stuck" class="stuck"></p>
-    <p id="debrief" class="debrief"></p>
-    <ol id="chain" class="chain"></ol>
-    <button id="again" class="primary">Phir se karo</button>
+    <section class="card debrief-card">
+      <div class="label" data-t="feedback"></div>
+      <p id="debrief" class="debrief"></p>
+    </section>
+    <section class="map">
+      <div class="maphead">
+        <div class="label" data-t="map"></div>
+        <ul class="legend">
+          <li class="solid" data-t="solid"></li><li class="shaky" data-t="shaky"></li><li class="missing" data-t="missing"></li>
+        </ul>
+      </div>
+      <ol id="chain" class="chain"></ol>
+    </section>
+    <button id="again" class="primary"><span data-t="again"></span></button>
   </main>
 
   <audio id="player" playsinline></audio>

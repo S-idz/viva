@@ -41,6 +41,19 @@ describe('routes, no keys (demo mode)', () => {
     assert.deepEqual(r.body.node, { id: 'photosynthesis', phase: 'explain' });
   });
 
+  test('POST /api/session: lang "hi" gives a Hindi (Devanagari) opening and concept name; bad lang falls back to English', async () => {
+    const hi = await call(s.base, '/api/session', { json: { lang: 'hi' } });
+    assert.equal(hi.body.lang, 'hi');
+    assert.match(hi.body.say, /[ऀ-ॿ]/);
+    assert.doesNotMatch(hi.body.say, /[A-Za-z]{4,}/, 'no Latin-script words in the Hindi opening');
+    assert.match(hi.body.nodeName, /प्रकाश संश्लेषण/);
+    const r = await call(s.base, '/api/turn', { json: { session: hi.body.id, text: 'pata nahi' } });
+    assert.match(r.body.say, /^कोई बात नहीं।/);
+    const bad = await call(s.base, '/api/session', { json: { lang: 'fr' } });
+    assert.equal(bad.body.lang, 'en');
+    assert.match(bad.body.say, /^Hello!/);
+  });
+
   test('POST /api/session: unknown chapter is 404', async () => {
     for (const chapter of ['nope', '../content/photosynthesis', 5]) {
       const r = await call(s.base, '/api/session', { json: { chapter } });
@@ -124,7 +137,7 @@ describe('routes, no keys (demo mode)', () => {
     assert.equal(r.status, 200);
     assert.equal(r.body.done, true);
     assert.equal(r.body.report.concept, 10);
-    assert.match(r.body.say, /Viva khatam/);
+    assert.match(r.body.say, /end of your viva/);
 
     const late = await call(s.base, '/api/turn', { json: { session: id, text: GOOD } });
     assert.equal(late.status, 409);

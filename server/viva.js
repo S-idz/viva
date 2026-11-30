@@ -7,12 +7,15 @@
 // both ok                   -> concept solid, prerequisites counted as solid without asking
 // The stuck point is the deepest missing concept.
 
+import { lines, loc, pickLang } from './i18n.js';
+
 export const MAX_ANSWERS = 18;
 const MAX_RETRIES = 2; // read-backs or redirects on one question before we count it as missing
 
-export function newState(chapter) {
+export function newState(chapter, lang = 'en') {
   return {
     chapter: chapter.id,
+    lang: pickLang(lang),
     cur: { id: chapter.root, phase: 'explain' },
     stack: [],
     pending: {},
@@ -47,6 +50,8 @@ export function validateChapter(chapter) {
     if (typeof n.explain_q !== 'string' || !n.explain_q) problems.push(`${n.id}: no explain_q`);
     if (typeof n.apply_probe !== 'string' || !n.apply_probe) problems.push(`${n.id}: no apply_probe`);
     if (!Array.isArray(n.prereqs)) problems.push(`${n.id}: prereqs is not an array`);
+    // A Hindi block, if present, must be complete: a half-translated node would switch language mid-viva.
+    if (n.hi) for (const f of ['name', 'explain_q', 'apply_probe']) if (typeof n.hi[f] !== 'string' || !n.hi[f]) problems.push(`${n.id}: hi.${f} missing`);
   }
   if (!ids.has(chapter.root)) problems.push(`root "${chapter.root}" is not a concept`);
   for (const n of chapter.nodes) for (const p of Array.isArray(n?.prereqs) ? n.prereqs : []) if (!ids.has(p)) problems.push(`${n.id}: unknown prerequisite "${p}"`);
@@ -56,8 +61,11 @@ export function validateChapter(chapter) {
 
 export function currentQuestion(chapter, state) {
   const n = node(chapter, state.cur.id);
-  return state.cur.phase === 'explain' ? n.explain_q : n.apply_probe;
+  return loc(n, state.cur.phase === 'explain' ? 'explain_q' : 'apply_probe', state.lang);
 }
+
+// A concept's display name in the session's language.
+export const conceptName = (chapter, id, lang) => loc(node(chapter, id), 'name', lang);
 
 // judgement: { heard_clearly, assessment, words_score, evidence }
 // returns { kind: 'readback'|'redirect'|'next'|'finish', transition }
@@ -176,10 +184,10 @@ export function report(chapter, state) {
   return {
     concept: Math.round(concept),
     words: Math.round(wordsScore),
-    stuck: stuck ? { id: stuck, name: node(chapter, stuck).name } : null,
+    stuck: stuck ? { id: stuck, name: conceptName(chapter, stuck, state.lang) } : null,
     chain: chapter.nodes.map((n) => ({
       id: n.id,
-      name: n.name,
+      name: loc(n, 'name', state.lang),
       depth: state.depth[n.id] ?? null,
       status: state.status[n.id]?.final ?? 'not_reached',
       evidence: state.status[n.id]?.evidence ?? [],
@@ -187,16 +195,16 @@ export function report(chapter, state) {
   };
 }
 
-const TRANSITIONS = {
-  apply: 'Ab ek situation socho.',
-  descend: 'Chalo, ek chhoti cheez pehle dekhte hain.',
-  sibling: 'Ab agla sawaal.',
-};
-
-export function examinerLine(chapter, state, result, judgement) {
-  if (result.kind === 'readback') return judgement.readback_say || 'Mujhe theek se sunai nahi diya. Ek baar phir bolo?';
-  if (result.kind === 'redirect') return `Chalo wapas sawaal par aate hain. ${currentQuestion(chapter, state)}`;
-  const ack = (judgement.ack || '').trim();
-  const t = TRANSITIONS[result.transition] || '';
+// The examiner's next line. Acknowledgements and read-backs come from code, never from the model,
+// so they are always in the session's language and never hint whether the answer was right.
+export function examinerLine(chapter, state, result, judgement, transcript = '') {
+  const L = lines(state.lang);
+  if (result.kind === 'readback') {
+    const t = String(transcript).trim().replace(/\s+/g, ' ');
+    return t.split(' ').length >= 2 ? L.readbackHeard(t.length > 80 ? `${t.slice(0, 80)}...` : t) : L.readbackNothing;
+  }
+  if (result.kind === 'redirect') return `${L.redirect} ${currentQuestion(chapter, state)}`;
+  const ack = judgement.assessment === 'dont_know' ? L.ackDontKnow : judgement.assessment ? L.ack : '';
+  const t = L.transitions[result.transition] || '';
   return [ack, t, currentQuestion(chapter, state)].filter(Boolean).join(' ');
 }

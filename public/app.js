@@ -6,6 +6,101 @@ const MIN_CLIP_MS = 400; // shorter presses are accidental taps
 const NUDGE_MS = 10_000;
 const DEBUG = new URLSearchParams(location.search).has('debug'); // ?debug shows per-stage timings
 
+// ---- language ----
+// The student picks English or Hindi on the start screen; screen text, the examiner's lines and the
+// device voice all follow it. Rules: one language per string, Hindi in Devanagari (never Latin
+// script), gender-neutral, and Hindi addresses the student as "आप". Answers can be in any mix.
+const STR = {
+  en: {
+    pill: 'Class 9–10 · Science',
+    h1a: 'Explain it out loud.',
+    h1b: 'See what you really understand.',
+    lede: 'A 10-minute spoken science viva. Listen to each question and answer in your own words, in English, Hindi or a mix.',
+    chip1: '10 minutes', chip2: 'Answer by voice', chip3: 'Hindi, English or both',
+    howTitle: 'How it works',
+    s1: 'Hold the button and speak', s1d: 'Explain the topic in your own words. Let go when you finish.',
+    s2: 'Answer the follow-up questions', s2d: 'If an answer is weak, the next questions go back to the basics behind it.',
+    s3: 'See your result', s3d: 'Two scores, the topic you found hardest, and what to revise.',
+    chapter: 'Chapter', begin: 'Start viva',
+    privacy: 'Your voice is used only to understand your answer. It is not saved.',
+    examiner: 'Examiner', youSaid: 'You said',
+    hold: 'Hold to speak', holding: 'Speaking… let go when you finish',
+    typedPh: 'Demo mode: type your answer', send: 'Send',
+    listening: 'Listening', thinking: 'Checking your answer', speaking: 'Listen to the question…',
+    yourTurn: 'Your turn. Hold the button and speak.',
+    tooShort: 'That was too short. Keep holding the button while you speak.',
+    nudge: 'Take your time. It is fine to say "I don’t know".',
+    nothingHeard: '(nothing heard)',
+    error: (m) => `Something went wrong: ${m}. Please try again.`,
+    question: (n) => `Question ${n}`, explain: 'Explain', apply: 'Apply it',
+    noServer: 'Could not reach the server. Please reload the page.',
+    noMic: 'Microphone permission was denied. Allow the mic in your browser settings (it needs an HTTPS link). You can type your answers for now.',
+    startFail: (m) => `Could not start the viva: ${m}. Please try again.`,
+    offline: 'No internet connection',
+    result: 'Your result', understanding: 'Understanding', ownWords: 'In your own words',
+    stuck: (n) => `Hardest topic: ${n}`, noGap: 'No major gaps found.',
+    feedback: 'Examiner’s feedback', map: 'Concept map', badge: 'Hardest',
+    solid: 'Strong', assumed: 'Strong (not asked, follows from above)', shaky: 'Weak', missing: 'Gap', not_reached: 'Not asked',
+    again: 'Try again',
+  },
+  hi: {
+    pill: 'कक्षा 9–10 · विज्ञान',
+    h1a: 'बोलकर समझाइए।',
+    h1b: 'जानिए, असल में कितना समझ आया।',
+    lede: '10 मिनट का बोलकर देने वाला विज्ञान वाइवा। हर सवाल सुनिए और अपने शब्दों में जवाब दीजिए, हिंदी, अंग्रेज़ी या दोनों में।',
+    chip1: '10 मिनट', chip2: 'बोलकर जवाब', chip3: 'हिंदी, अंग्रेज़ी या दोनों',
+    howTitle: 'यह कैसे काम करता है',
+    s1: 'बटन दबाकर रखिए और बोलिए', s1d: 'विषय को अपने शब्दों में समझाइए। बात पूरी होने पर बटन छोड़ दीजिए।',
+    s2: 'आगे के सवालों के जवाब दीजिए', s2d: 'जवाब कमज़ोर हो, तो अगले सवाल उसकी बुनियादी बातों पर आते हैं।',
+    s3: 'अपना नतीजा देखिए', s3d: 'दो स्कोर, सबसे मुश्किल विषय, और क्या दोहराना है।',
+    chapter: 'अध्याय', begin: 'वाइवा शुरू करें',
+    privacy: 'आपकी आवाज़ सिर्फ़ जवाब समझने के लिए इस्तेमाल होती है। यह सेव नहीं होती।',
+    examiner: 'परीक्षक', youSaid: 'आपने कहा',
+    hold: 'दबाकर बोलिए', holding: 'बोलिए… पूरा होने पर छोड़ दीजिए',
+    typedPh: 'डेमो मोड: जवाब टाइप कीजिए', send: 'भेजें',
+    listening: 'सुना जा रहा है', thinking: 'जवाब जाँचा जा रहा है', speaking: 'सवाल सुनिए…',
+    yourTurn: 'अब आपकी बारी। बटन दबाकर रखिए और बोलिए।',
+    tooShort: 'यह बहुत छोटा था। बोलते समय बटन दबाए रखिए।',
+    nudge: 'आराम से सोचिए। "पता नहीं" कहना भी ठीक है।',
+    nothingHeard: '(कुछ सुनाई नहीं दिया)',
+    error: (m) => `कुछ गड़बड़ हुई: ${m}। कृपया फिर से कोशिश कीजिए।`,
+    question: (n) => `सवाल ${n}`, explain: 'समझाइए', apply: 'इस्तेमाल कीजिए',
+    noServer: 'सर्वर से जुड़ नहीं पाए। कृपया पेज दोबारा लोड कीजिए।',
+    noMic: 'माइक की अनुमति नहीं मिली। ब्राउज़र की सेटिंग में माइक की अनुमति दीजिए (इसके लिए HTTPS लिंक चाहिए)। तब तक जवाब टाइप कर सकते हैं।',
+    startFail: (m) => `वाइवा शुरू नहीं हो पाया: ${m}। कृपया फिर से कोशिश कीजिए।`,
+    offline: 'इंटरनेट कनेक्शन नहीं मिला',
+    result: 'आपका नतीजा', understanding: 'समझ', ownWords: 'अपने शब्दों में',
+    stuck: (n) => `सबसे मुश्किल विषय: ${n}`, noGap: 'कोई बड़ी कमी नहीं मिली।',
+    feedback: 'परीक्षक की राय', map: 'विषयों का नक्शा', badge: 'सबसे मुश्किल',
+    solid: 'पक्का', assumed: 'पक्का (पूछा नहीं, ऊपर के जवाब से माना)', shaky: 'कच्चा', missing: 'कमी', not_reached: 'पूछा नहीं',
+    again: 'फिर से करें',
+  },
+};
+const storage = {
+  get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+};
+let lang = storage.get('viva.lang') === 'hi' ? 'hi' : 'en';
+const t = (key, ...args) => {
+  const v = STR[lang][key] ?? STR.en[key];
+  return typeof v === 'function' ? v(...args) : v;
+};
+
+function applyLang(next) {
+  lang = next;
+  storage.set('viva.lang', lang);
+  document.documentElement.lang = lang;
+  for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);
+  for (const el of document.querySelectorAll('[data-t-placeholder]')) el.placeholder = t(el.dataset.tPlaceholder);
+  for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+  $('talk').setAttribute('aria-label', t('hold'));
+  if (!$('talk').classList.contains('rec')) $('talkLabel').textContent = t('hold');
+  for (const o of $('chapter').options) o.textContent = lang === 'hi' ? o.dataset.hi : o.dataset.en;
+}
+
+// "Viva" is the English word (वाइवा); Hindi voices otherwise say "विवाह" (marriage).
+const forSpeech = (text) => String(text).replace(/\bviva\b/gi, lang === 'hi' ? 'वाइवा' : 'vaiva');
+
 const player = $('player');
 let health = { keys: {}, chapters: [] };
 let session = null;
@@ -19,6 +114,10 @@ let releasedAt = 0; // set only for spoken turns, so typed demo answers never sk
 let busy = false;
 let wakeLock = null;
 let voices = []; // device TTS voices; declared before init() runs (a later `let` is in the TDZ)
+let meter = null; // { ctx, analyser, buf, raf } for the live mic level ring
+let turnNo = 0;
+let clockTimer = null;
+const VIVA_MS = 10 * 60_000; // the track fills over the 10-minute viva
 
 init();
 
@@ -26,6 +125,8 @@ async function init() {
   $('begin').onclick = begin;
   $('again').onclick = () => location.reload();
   $('timing').hidden = !DEBUG;
+  for (const b of document.querySelectorAll('[data-lang]')) b.onclick = () => applyLang(b.dataset.lang);
+  applyLang(lang);
   setupTalk();
   $('typed').onsubmit = (e) => {
     e.preventDefault();
@@ -39,11 +140,16 @@ async function init() {
   try {
     health = await api('/api/health');
   } catch {
-    banner('Server se connect nahi ho paaya. Page reload karo.');
+    banner(t('noServer'));
     $('begin').disabled = true;
     return;
   }
-  for (const c of health.chapters) $('chapter').append(new Option(c.title, c.id));
+  for (const c of health.chapters) {
+    const o = new Option(lang === 'hi' ? c.title_hi : c.title, c.id);
+    o.dataset.en = c.title;
+    o.dataset.hi = c.title_hi || c.title;
+    $('chapter').append(o);
+  }
   const k = health.keys;
   if (!k.stt || !k.judge) {
     banner(`Key not set: ${k.stt ? '' : 'speech-to-text (GROQ_API_KEY), so answers are typed. '}${k.judge ? '' : 'Judge (GROQ_API_KEY), so demo mode scores answers by keywords.'}`);
@@ -56,7 +162,7 @@ async function api(path, options) {
   try {
     res = await fetch(path, options);
   } catch {
-    throw new Error('Internet connection nahi mila');
+    throw new Error(t('offline'));
   }
   const data = await res.json().catch(() => null);
   if (!res.ok || !data) {
@@ -76,8 +182,9 @@ function show(id) {
   for (const s of ['start', 'room', 'result']) $(s).hidden = s !== id;
 }
 
-function status(msg) {
+function status(msg, thinking = false) {
   $('status').textContent = msg;
+  $('status').classList.toggle('thinking', thinking);
 }
 
 // A silent WAV played inside the first tap unlocks <audio> for the session on Chrome and iOS.
@@ -101,9 +208,10 @@ async function begin() {
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } });
       setupRecorder();
+      setupMeter();
       voiceInput = true;
     } catch {
-      banner('Mic ki permission nahi mili. Browser settings mein mic allow karo (HTTPS link chahiye). Tab tak jawaab type karo.');
+      banner(t('noMic'));
     }
   }
   $('talk').hidden = !voiceInput;
@@ -113,16 +221,17 @@ async function begin() {
     session = await api('/api/session', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ chapter: $('chapter').value }),
+      body: JSON.stringify({ chapter: $('chapter').value, lang }),
     });
   } catch (err) {
     releaseMic();
-    banner(`Viva shuru nahi ho paaya: ${err.message}. Phir se try karo.`);
+    banner(t('startFail', err.message));
     $('begin').disabled = false;
     return;
   }
   keepAwake();
   show('room');
+  startClock();
   examinerSays(session.say, session.audio, session.node && { ...session.node, name: session.nodeName });
 }
 
@@ -135,7 +244,7 @@ function setupRecorder() {
     chunks = [];
     if (performance.now() - recStartedAt < MIN_CLIP_MS || blob.size < 1500) {
       releasedAt = 0;
-      status('Bahut chhota tha. Button dabaa ke rakho jab tak bol rahe ho.');
+      status(t('tooShort'));
       return;
     }
     sendTurn({ blob });
@@ -146,6 +255,56 @@ function releaseMic() {
   for (const t of stream?.getTracks() ?? []) t.stop();
   stream = null;
   recorder = null;
+  meterStop();
+  meter?.ctx.close().catch(() => {});
+  meter = null;
+}
+
+// Live mic level: an analyser on the same stream drives the --lvl ring while recording.
+function setupMeter() {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx();
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 512;
+    ctx.createMediaStreamSource(stream).connect(analyser);
+    meter = { ctx, analyser, buf: new Uint8Array(analyser.fftSize), raf: 0 };
+  } catch {
+    meter = null; // purely visual; recording works without it
+  }
+}
+
+function meterStart() {
+  if (!meter) return;
+  meter.ctx.resume?.().catch(() => {});
+  const btn = $('talk');
+  const tick = () => {
+    meter.analyser.getByteTimeDomainData(meter.buf);
+    let sum = 0;
+    for (const v of meter.buf) sum += (v - 128) ** 2;
+    const rms = Math.sqrt(sum / meter.buf.length) / 128;
+    btn.style.setProperty('--lvl', Math.min(1, rms * 4).toFixed(3));
+    meter.raf = requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+function meterStop() {
+  if (meter) cancelAnimationFrame(meter.raf);
+  $('talk').style.setProperty('--lvl', '0');
+}
+
+function startClock() {
+  const t0 = Date.now();
+  const draw = () => {
+    const ms = Date.now() - t0;
+    const s = Math.floor(ms / 1000);
+    $('clock').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    $('trackFill').style.width = `${Math.min(100, (ms / VIVA_MS) * 100)}%`;
+  };
+  draw();
+  clockTimer = setInterval(draw, 1000);
 }
 
 function setupTalk() {
@@ -158,9 +317,10 @@ function setupTalk() {
     chunks = [];
     recStartedAt = performance.now();
     recorder.start(250);
+    meterStart();
     btn.classList.add('rec');
     btn.setAttribute('aria-pressed', 'true');
-    $('talkLabel').textContent = 'Bol rahe ho... chhodo jab ho jaaye';
+    $('talkLabel').textContent = t('holding');
     clipTimer = setTimeout(stop, MAX_CLIP_MS);
   };
   const stop = () => {
@@ -168,9 +328,10 @@ function setupTalk() {
     if (!recorder || recorder.state !== 'recording') return;
     releasedAt = performance.now();
     recorder.stop();
+    meterStop();
     btn.classList.remove('rec');
     btn.setAttribute('aria-pressed', 'false');
-    $('talkLabel').textContent = 'Dabaa ke bolo';
+    $('talkLabel').textContent = t('hold');
   };
 
   btn.addEventListener('pointerdown', (e) => {
@@ -203,14 +364,14 @@ function setupTalk() {
 async function sendTurn({ blob, text }) {
   busy = true;
   $('talk').disabled = true;
-  status(blob ? 'Sun raha hoon...' : 'Soch raha hoon...');
+  status(blob ? t('listening') : t('thinking'), true);
   const fd = new FormData();
   fd.append('session', session.id);
   if (blob) fd.append('file', blob, blob.type.includes('mp4') ? 'clip.m4a' : 'clip.webm');
   else fd.append('text', text);
   try {
     const data = await api('/api/turn', { method: 'POST', body: fd });
-    $('heard').textContent = data.transcript || '(kuch sunai nahi diya)';
+    $('heard').textContent = data.transcript || t('nothingHeard');
     const ms = data.ms || {};
     $('timing').textContent = `stt ${ms.stt ?? '-'} · judge ${ms.judge ?? '-'} · server ${ms.total ?? '-'} ms`;
     if (data.done) examinerSays(data.say, data.audio, null, () => showResult(data.report, data.say));
@@ -218,30 +379,38 @@ async function sendTurn({ blob, text }) {
   } catch (err) {
     releasedAt = 0;
     if (err.status === 409 && /in progress/.test(err.message)) return; // the first request is still running
-    status(`Kuch gadbad hui: ${err.message}. Phir se bolo.`);
+    status(t('error', err.message));
     busy = false;
     $('talk').disabled = false;
   }
 }
 
 function examinerSays(text, audioB64, node, onEnd) {
-  $('say').textContent = text;
+  const say = $('say');
+  say.textContent = text;
+  say.classList.remove('fresh');
+  void say.offsetWidth; // restart the fade-in for each new line
+  say.classList.add('fresh');
+  $('examinerCard').classList.add('speaking');
   if (node) {
+    turnNo += 1;
+    $('turnNo').textContent = t('question', turnNo);
     $('nodeName').textContent = node.name || node.id.replace(/_/g, ' ');
-    $('phase').textContent = node.phase === 'apply' ? 'Use karo' : 'Samjhao';
+    $('phase').textContent = node.phase === 'apply' ? t('apply') : t('explain');
   }
   const done = () => {
+    $('examinerCard').classList.remove('speaking');
     busy = false;
     $('talk').disabled = false;
     if (onEnd) {
       status('');
       onEnd();
     } else {
-      status('Ab tumhari baari. Button dabaa ke rakho aur bolo.');
+      status(t('yourTurn'));
       armNudge();
     }
   };
-  status('Examiner bol raha hai...');
+  status(t('speaking'));
   if (!audioB64) {
     speakOnDevice(text, done);
     return;
@@ -277,11 +446,14 @@ function warmVoices() {
 
 function pickVoice() {
   if (!voices.length) voices = speechSynthesis.getVoices();
-  // Prefer a Hindi voice, then Indian English; within each, prefer the natural/neural voices
-  // (Edge "Online (Natural)", Chrome "Google …") over old robotic local ones (e.g. Windows Kalpana).
+  // A voice in the chosen language: Hindi -> hi-IN; English -> Indian English first, then any English.
+  // Within a language, natural/neural voices (Edge "Online (Natural)", Chrome "Google …") beat old
+  // robotic local ones (e.g. Windows Kalpana).
   const score = (v) => {
-    const lang = (v.lang || '').replace('_', '-');
-    const base = lang === 'hi-IN' ? 30 : lang.startsWith('hi') ? 20 : lang === 'en-IN' ? 10 : 0;
+    const l = (v.lang || '').replace('_', '-');
+    const base = lang === 'hi'
+      ? (l === 'hi-IN' ? 30 : l.startsWith('hi') ? 20 : 0)
+      : (l === 'en-IN' ? 30 : l === 'en-GB' || l === 'en-US' ? 20 : l.startsWith('en') ? 10 : 0);
     return base && base + (/natural|neural|online|google/i.test(v.name) ? 5 : 0);
   };
   return voices.filter(score).sort((a, b) => score(b) - score(a))[0] || null;
@@ -290,10 +462,10 @@ function pickVoice() {
 function speakOnDevice(text, done) {
   if (!('speechSynthesis' in window)) return done();
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
+  const u = new SpeechSynthesisUtterance(forSpeech(text));
   const voice = pickVoice();
   if (voice) u.voice = voice;
-  u.lang = voice?.lang || 'hi-IN';
+  u.lang = voice?.lang || (lang === 'hi' ? 'hi-IN' : 'en-IN');
   u.rate = 0.95;
   let finished = false;
   const end = () => {
@@ -313,7 +485,7 @@ function speakOnDevice(text, done) {
 // ---- small comforts ----
 function armNudge() {
   clearTimeout(nudgeTimer);
-  nudgeTimer = setTimeout(() => status('Koi baat nahi, socho aur bolo. "Pata nahi" bolna bhi theek hai.'), NUDGE_MS);
+  nudgeTimer = setTimeout(() => status(t('nudge')), NUDGE_MS);
 }
 
 // Keep the screen on during the viva (a 10-minute session otherwise dims and locks the phone).
@@ -332,24 +504,33 @@ function showResult(rep, debrief) {
   clearTimeout(nudgeTimer);
   releaseMic();
   wakeLock?.release().catch(() => {});
+  clearInterval(clockTimer);
   show('result');
   $('concept').textContent = rep.concept;
   $('words').textContent = rep.words;
-  $('stuck').textContent = rep.stuck ? `Yahan atke: ${rep.stuck.name}` : 'Koi bada gap nahi mila.';
+  // Rings fill after first paint so the transition runs.
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    $('conceptRing').style.setProperty('--pct', String((Number(rep.concept) || 0) * 10));
+    $('wordsRing').style.setProperty('--pct', String((Number(rep.words) || 0) * 10));
+  }));
+  $('stuck').textContent = rep.stuck ? t('stuck', rep.stuck.name) : t('noGap');
+  $('stuck').classList.toggle('clear', !rep.stuck);
   $('debrief').textContent = debrief;
-  const label = { solid: 'Pakka', assumed: 'Pakka (upar se)', shaky: 'Kachcha', missing: 'Gap', not_reached: 'Nahi poochha' };
+  const label = (st) => t(st) ?? st;
   // The server sends the chain in concept-graph order (parent before its prerequisites), so keep
   // that order and indent by depth; sorting by depth would split prerequisites from their parent.
   $('chain').replaceChildren(
     ...rep.chain
       .filter((c) => c.depth !== null)
-      .map((c) => {
+      .map((c, i) => {
         const li = document.createElement('li');
+        li.style.animationDelay = `${i * 70}ms`;
         li.className = c.status + (rep.stuck?.id === c.id ? ' stuckpoint' : '');
+        if (rep.stuck?.id === c.id) li.dataset.badge = t('badge');
         li.style.marginLeft = `${c.depth * 16}px`;
         li.textContent = c.name;
         const s = document.createElement('small');
-        s.textContent = label[c.status] ?? c.status;
+        s.textContent = label(c.status);
         li.append(s);
         return li;
       }),

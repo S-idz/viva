@@ -4,7 +4,7 @@
 ![Node](https://img.shields.io/badge/node-%E2%89%A522.13-339933?logo=node.js&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-A 10-minute **spoken** science viva for Indian Class 9–10 students, in Hindi, English or Hinglish code-mix.
+A 10-minute **spoken** science viva for Indian Class 9–10 students. The student picks **English or हिंदी** on the start screen; the screen, the examiner's voice and the debrief follow that choice, and answers can be in English, Hindi or a mix.
 The student holds a button and explains a concept aloud. The examiner asks them to explain it, then to use it in a new situation. When an answer breaks, it walks back down the prerequisites until it finds where understanding actually stops. The student gets two scores (concept understanding, and how much was in their own words), the stuck point, and a spoken debrief.
 
 Theme: Inclusive education. v0 covers one chapter: Photosynthesis (NCERT Class 10, Life Processes).
@@ -21,6 +21,31 @@ For the full voice loop, copy `.env.example` to `.env` and set `GROQ_API_KEY` (f
 Optional paid upgrades, each overriding the free path when set: `SARVAM_API_KEY` (Indian-language speech in and out) and `ANTHROPIC_API_KEY` (Claude judge).
 On a phone, the mic needs HTTPS: `cloudflared tunnel --url http://localhost:3000` and open the printed link.
 Behind a tunnel or proxy, set `TRUST_PROXY=1` so per-IP rate limits see the real client. For another host port, add a `compose.override.yml` (see the comment in `docker-compose.yml`).
+
+## The examiner is an agent loop
+
+Every turn runs the same four-step loop: **hear → judge → plan → speak**. The LLM handles only the step that needs language understanding (judging an answer). The planning step is deterministic code over a concept graph, so the agent is predictable, testable without keys, and cheap.
+
+```mermaid
+flowchart LR
+  S([Student speaks]) --> H[Hear<br/>speech-to-text]
+  H --> J[Judge<br/>LLM, rubric, JSON verdict]
+  J --> P[Plan<br/>viva engine over concept graph]
+  P --> K[Speak<br/>TTS or device voice]
+  K --> S
+  M[(Session memory<br/>SQLite: path, verdicts, last 2 turns)] <--> J
+  M <--> P
+  P -->|stuck point found or time up| R([Report: 2 scores, stuck point, spoken debrief])
+```
+
+| Step | What it does | Guardrail |
+|---|---|---|
+| Hear | Groq Whisper or Sarvam saaras:v4, Hinglish code-mix | 28 s clip cap; a likely mishear triggers a read-back ("I heard: … Could you say that again?") instead of a wrong judgement |
+| Judge | LLM returns `solid / shaky / missing / don't know / off-topic / unclear` + own-words score | Output schema validated; 4 s budget; keyword fallback on timeout or no key; 90% agreement with a 40-answer hand-labelled eval |
+| Plan | Picks the next action: apply probe, descend to a prerequisite, next sibling, or finish | Pure function of state, so the same answers always give the same path; 90 tests |
+| Speak | Reads the next line aloud | Falls back to the phone's own voice; captions always on screen |
+
+This split is deliberate: an open-ended LLM agent would choose different questions for the same answers, cannot be unit-tested, and costs more tokens per turn. Here, the model's judgement is the only non-deterministic input.
 
 ## How a turn works
 
@@ -45,7 +70,7 @@ Audio is sent to the speech-to-text provider (Groq, or Sarvam if set) for transc
 
 ```bash
 npm install
-npm test                          # 82 tests, no keys or network: engine paths (Priya, Rahul, mishear...), routes, providers, judge
+npm test                          # 90 tests, no keys or network: engine paths (Priya, Rahul, mishear...), routes, providers, judge
 npm run smoke                     # full HTTP loop against a running server, typed answers
 node scripts/browser-check.mjs    # headless Chrome on a phone viewport: start screen, a turn, no console/CSP errors
 npm run eval:judge                # judge vs 40 hand-labelled answers (needs GROQ_API_KEY in .env); 90% agreement on 29 Nov

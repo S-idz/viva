@@ -10,7 +10,8 @@ import { db, createSession, getSession, saveState, addTurn, getTurns, pruneSessi
 import { addMetric, metricStats } from './stats.js';
 import { transcribe, speak, sttProvider, hasSarvam } from './speech.js';
 import { judge, debriefLine, judgeProvider } from './examiner.js';
-import { newState, step, currentQuestion, examinerLine, report, validateChapter } from './viva.js';
+import { newState, step, currentQuestion, examinerLine, report, validateChapter, conceptName } from './viva.js';
+import { loc, pickLang, forSpeech } from './i18n.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -115,7 +116,7 @@ prune();
 setInterval(prune, 86_400_000).unref();
 
 // Readable name of the current concept, shown as progress on the phone.
-const nodeName = (chapter, cur) => chapter.nodes.find((n) => n.id === cur.id)?.name ?? cur.id;
+const nodeName = (chapter, state) => conceptName(chapter, state.cur.id, state.lang);
 
 // One turn at a time per session: a double tap or a client retry gets 409 instead of racing the
 // read-judge-write cycle and silently losing an answer.
@@ -125,12 +126,12 @@ const inFlight = new Set();
 app.get('/api/health', { logLevel: 'warn' }, async () => ({
   ok: true,
   keys: { stt: sttProvider(), judge: judgeProvider(), tts: hasSarvam() ? 'sarvam' : 'device' },
-  chapters: [...CHAPTERS.values()].map((c) => ({ id: c.id, title: c.title })),
+  chapters: [...CHAPTERS.values()].map((c) => ({ id: c.id, title: c.title, title_hi: c.hi?.title ?? c.title })),
 }));
 
-async function voice(text) {
+async function voice(text, lang) {
   try {
-    return await speak(text);
+    return await speak(forSpeech(text, lang), lang);
   } catch (err) {
     app.log.warn({ err: err.message }, 'tts failed; caption only');
     return null;
@@ -142,10 +143,11 @@ app.post('/api/session', { preHandler: rateLimit('session') }, async (req, reply
   const chapter = typeof requested === 'string' ? CHAPTERS.get(requested) : undefined;
   if (!chapter) return reply.code(404).send({ error: 'unknown chapter' });
   const id = randomUUID();
-  const state = newState(chapter);
+  const state = newState(chapter, pickLang(req.body?.lang));
+  const opening = loc(chapter, 'opening', state.lang);
   createSession(id, chapter.id, state);
-  addTurn(id, 'examiner', chapter.opening, state.cur.id);
-  return { id, say: chapter.opening, audio: await voice(chapter.opening), node: state.cur, nodeName: nodeName(chapter, state.cur) };
+  addTurn(id, 'examiner', opening, state.cur.id);
+  return { id, lang: state.lang, say: opening, audio: await voice(opening, state.lang), node: state.cur, nodeName: nodeName(chapter, state) };
 });
 
 // One turn: an audio clip (multipart "file") or, in demo mode, a typed "text" field.
@@ -215,9 +217,9 @@ async function runTurn(req, reply, session, { text, audio, t0, ms }) {
   let rep = null;
   if (result.kind === 'finish') {
     rep = report(chapter, state);
-    say = await debriefLine(chapter, rep);
+    say = await debriefLine(chapter, rep, state.lang);
   } else {
-    say = examinerLine(chapter, state, result, judgement);
+    say = examinerLine(chapter, state, result, judgement, text);
   }
   saveState(session.id, state, state.done);
   addTurn(session.id, 'examiner', say, state.cur.id, {
@@ -230,7 +232,7 @@ async function runTurn(req, reply, session, { text, audio, t0, ms }) {
   });
 
   const t2 = performance.now();
-  const audioOut = await voice(say);
+  const audioOut = await voice(say, state.lang);
   ms.tts = Math.round(performance.now() - t2);
   ms.total = Math.round(performance.now() - t0);
   req.log.info(
@@ -248,7 +250,7 @@ async function runTurn(req, reply, session, { text, audio, t0, ms }) {
     audio: audioOut,
     done: state.done,
     node: state.cur,
-    nodeName: nodeName(chapter, state.cur),
+    nodeName: nodeName(chapter, state),
     judged: { assessment: judgement.assessment, source: judgement.source },
     report: rep,
     ms,

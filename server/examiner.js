@@ -3,6 +3,7 @@
 // (clearly labelled "demo mode" in the UI). A model judge that is slow, fails or returns a malformed
 // verdict also falls back to the keyword judge, so a turn never hangs and judge() never throws.
 import Anthropic from '@anthropic-ai/sdk';
+import { lines, loc } from './i18n.js';
 
 export const hasAnthropic = () => Boolean(process.env.ANTHROPIC_API_KEY);
 export const hasGroqJudge = () => Boolean(process.env.GROQ_API_KEY);
@@ -286,19 +287,24 @@ export function mockJudge(node, transcript) {
   };
 }
 
-export async function debriefLine(chapter, rep) {
-  const fallback = rep.stuck
-    ? `Viva khatam. Tumhara concept score ${rep.concept} hai aur apne shabdon wala score ${rep.words}. Sabse zyada atke: ${rep.stuck.name}. Wahan se dobara padhna shuru karo.`
-    : `Viva khatam. Concept score ${rep.concept}, apne shabdon wala score ${rep.words}. Bahut badhiya, koi bada gap nahi mila.`;
-  // Scores and the stuck point are spoken from code, so the model can never misstate them.
-  // The tip comes from content (node.revise) if present, else one line from the model.
-  if (!rep.stuck) return fallback;
+// Spoken debrief. Scores and the stuck point come from code, so the model can never misstate them;
+// only the one-line revision tip comes from content (node.revise) or, failing that, the model.
+export async function debriefLine(chapter, rep, lang = 'en') {
+  const L = lines(lang);
+  const head = L.scores(rep.concept, rep.words);
+  if (!rep.stuck) return `${head} ${L.noGap}`;
+  const withStuck = `${head} ${L.stuck(rep.stuck.name)}`;
+  const fallback = `${withStuck} ${L.reviseHint}`;
   const stuck = chapter.nodes.find((n) => n.id === rep.stuck.id);
-  const head = fallback.replace(/ Wahan se dobara padhna shuru karo\.$/, '');
-  if (stuck?.revise) return `${head} ${stuck.revise}`;
+  const revise = stuck && loc(stuck, 'revise', lang);
+  if (revise) return `${withStuck} ${revise}`;
   const provider = judgeProvider();
   if (!provider || !stuck) return fallback;
-  const system = `You help an Indian Class 10 student revise after a science viva on the NCERT chapter "${chapter.title}". Reply with ONE sentence of simple Hinglish in Latin script, at most 160 characters, no markdown, no scores. Name the concept, then give one concrete revision step from that NCERT chapter: a specific activity, diagram or experiment to redo or draw, e.g. "Stomata ke liye NCERT ka leaf ke neeche wala diagram banao aur CO2 ka raasta arrow se dikhao." Use only the chapter's own activities, no outside analogies. Address the student as "tum".`;
+  const style =
+    lang === 'hi'
+      ? 'Reply with ONE sentence of simple Hindi in Devanagari script (common English science words may be written in Devanagari), at most 160 characters. Address the student as "आप". Use gender-neutral phrasing: no gendered verb forms for the student or for yourself.'
+      : 'Reply with ONE sentence of simple English, at most 160 characters. Address the student as "you".';
+  const system = `You help an Indian Class 10 student revise after a science viva on the NCERT chapter "${chapter.title}". ${style} No markdown, no scores. Name the concept, then give one concrete revision step from that NCERT chapter: a specific activity, diagram or experiment to redo or draw. Use only the chapter's own activities, no outside analogies.`;
   const user = `Concept they got stuck at: ${stuck.name}. Core idea: ${stuck.core}`;
   try {
     let tip;
@@ -320,7 +326,7 @@ export async function debriefLine(chapter, rep) {
       tip = res.content.find((b) => b.type === 'text')?.text;
     }
     tip = (tip || '').trim().replace(/\s+/g, ' ').slice(0, 220);
-    return tip ? `${head} ${tip}` : fallback;
+    return tip ? `${withStuck} ${tip}` : fallback;
   } catch {
     return fallback;
   }

@@ -2,72 +2,111 @@
   "id": "photosynthesis",
   "title": "Photosynthesis (Class 10, Life Processes)",
   "root": "photosynthesis",
-  "opening": "Namaste! Main tumhara viva examiner hoon. Aaj hum photosynthesis par baat karenge. Button dabaa ke rakho aur bolo, chhod do jab ho jaaye. Pehla sawaal: apne shabdon mein batao, plant apna khaana kaise banata hai?",
+  "opening": "Hello! This is your science viva on photosynthesis. Hold the button while you speak, and let go when you finish. First question: in your own words, how does a plant make its food?",
+  "hi": {
+    "title": "प्रकाश संश्लेषण (कक्षा 10, जैव प्रक्रम)",
+    "opening": "नमस्ते! आज प्रकाश संश्लेषण पर आपका वाइवा है। बोलते समय बटन दबाए रखिए, और बात पूरी होने पर छोड़ दीजिए। पहला सवाल: अपने शब्दों में बताइए, पौधा अपना भोजन कैसे बनाता है?"
+  },
   "nodes": [
     {
       "id": "photosynthesis",
-      "name": "Photosynthesis overall",
-      "explain_q": "Apne shabdon mein batao, plant apna khaana kaise banata hai?",
+      "name": "Photosynthesis (overall)",
+      "explain_q": "In your own words, how does a plant make its food?",
       "core": "Green plants use sunlight, carbon dioxide and water to make glucose and release oxygen. 6CO2 + 6H2O -> C6H12O6 + 6O2, in the presence of light and chlorophyll.",
-      "apply_probe": "Agar ek plant ko ek hafte dark room mein rakh do, to kya hoga aur kyun?",
+      "apply_probe": "If you keep a plant in a dark room for a week, what will happen, and why?",
       "prereqs": [
         "light_chlorophyll",
         "co2_entry",
         "water_transport",
         "food_storage"
-      ]
+      ],
+      "hi": {
+        "name": "प्रकाश संश्लेषण (पूरा)",
+        "explain_q": "अपने शब्दों में बताइए, पौधा अपना भोजन कैसे बनाता है?",
+        "apply_probe": "अगर किसी पौधे को एक हफ़्ते तक अँधेरे कमरे में रख दें, तो क्या होगा और क्यों?"
+      }
     },
     {
       "id": "light_chlorophyll",
       "name": "Light energy and chlorophyll",
-      "explain_q": "Batao, photosynthesis mein sunlight aur chlorophyll ka kya kaam hai?",
+      "explain_q": "What do sunlight and chlorophyll do in photosynthesis?",
       "core": "Chlorophyll in chloroplasts absorbs light energy. Light energy is converted to chemical energy and splits water into hydrogen and oxygen.",
-      "apply_probe": "Variegated leaf ke white hisse mein starch kyun nahi milta?",
+      "apply_probe": "Why is there no starch in the white parts of a variegated leaf?",
       "prereqs": [
         "energy_conversion"
-      ]
+      ],
+      "hi": {
+        "name": "प्रकाश ऊर्जा और क्लोरोफ़िल",
+        "explain_q": "प्रकाश संश्लेषण में सूरज की रोशनी और क्लोरोफ़िल का क्या काम है?",
+        "apply_probe": "चितकबरी पत्ती के सफ़ेद हिस्से में स्टार्च क्यों नहीं मिलता?"
+      }
     },
     {
       "id": "energy_conversion",
       "name": "Energy conversion",
-      "explain_q": "Energy ek roop se doosre roop mein kaise badalti hai? Ek example do.",
+      "explain_q": "How does energy change from one form to another? Give an example.",
       "core": "Energy cannot be created; it changes form. Light energy becomes chemical energy stored in the bonds of glucose.",
-      "apply_probe": "Tum jo roti khaate ho, uski energy originally kahaan se aayi?",
-      "prereqs": []
+      "apply_probe": "Think of the roti you eat. Where did its energy originally come from?",
+      "prereqs": [],
+      "hi": {
+        "name": "ऊर्जा का रूपांतरण",
+        "explain_q": "ऊर्जा एक रूप से दूसरे रूप में कैसे बदलती है? एक उदाहरण दीजिए।",
+        "apply_probe": "आप जो रोटी खाते हैं, उसकी ऊर्जा असल में कहाँ से आई?"
+      }
     },
     {
       "id": "co2_entry",
       "name": "How CO2 enters the leaf (stomata)",
-      "explain_q": "Carbon dioxide leaf ke andar kaise pahunchti hai?",
+      "explain_q": "How does carbon dioxide get inside a leaf?",
       "core": "CO2 enters through stomata, tiny pores mostly on the underside of leaves, opened and closed by guard cells.",
-      "apply_probe": "Agar leaf ke neeche wali side par vaseline laga do, to photosynthesis par kya asar hoga?",
+      "apply_probe": "If you apply Vaseline to the underside of a leaf, how will it affect photosynthesis?",
       "prereqs": [
         "diffusion"
-      ]
+      ],
+      "hi": {
+        "name": "पत्ती में CO2 कैसे जाती है (रंध्र)",
+        "explain_q": "कार्बन डाइऑक्साइड पत्ती के अंदर कैसे पहुँचती है?",
+        "apply_probe": "अगर पत्ती की निचली सतह पर वैसलीन लगा दें, तो प्रकाश संश्लेषण पर क्या असर होगा?"
+      }
     },
     {
       "id": "diffusion",
       "name": "Diffusion",
-      "explain_q": "Diffusion kya hota hai? Apne shabdon mein samjhao.",
+      "explain_q": "What is diffusion? Explain it in your own words.",
       "core": "Molecules move from a region of higher concentration to lower concentration on their own, without energy. CO2 is used up inside the leaf, so more CO2 diffuses in.",
-      "apply_probe": "Kamre ke ek kone mein agarbatti jalao, to khushboo poore kamre mein kaise phailti hai?",
-      "prereqs": []
+      "apply_probe": "If you light an incense stick in one corner of a room, how does the smell spread through the whole room?",
+      "prereqs": [],
+      "hi": {
+        "name": "विसरण",
+        "explain_q": "विसरण क्या होता है? अपने शब्दों में समझाइए।",
+        "apply_probe": "कमरे के एक कोने में अगरबत्ती जलाएँ, तो उसकी खुशबू पूरे कमरे में कैसे फैलती है?"
+      }
     },
     {
       "id": "water_transport",
       "name": "Water transport (xylem)",
-      "explain_q": "Paani root se leaf tak kaise pahunchta hai?",
+      "explain_q": "How does water travel from the roots to the leaves?",
       "core": "Roots absorb water; xylem vessels carry it up to the leaves. Transpiration from leaves pulls the water column upward.",
-      "apply_probe": "Safed phool ko neele paani mein rakho to kya dikhega, aur kyun?",
-      "prereqs": []
+      "apply_probe": "If you put a white flower in blue-coloured water, what will you see, and why?",
+      "prereqs": [],
+      "hi": {
+        "name": "पानी का परिवहन (जाइलम)",
+        "explain_q": "पानी जड़ से पत्ती तक कैसे पहुँचता है?",
+        "apply_probe": "सफ़ेद फूल को नीले रंग वाले पानी में रखें, तो क्या दिखेगा और क्यों?"
+      }
     },
     {
       "id": "food_storage",
       "name": "Glucose to starch, and the iodine test",
-      "explain_q": "Plant jo glucose banata hai, uska kya hota hai? Hum kaise check karte hain ki leaf mein photosynthesis hua?",
+      "explain_q": "What happens to the glucose a plant makes? How do we check that photosynthesis happened in a leaf?",
       "core": "Extra glucose is stored as starch. Iodine turns blue-black where starch is present, which is how we test a leaf for photosynthesis.",
-      "apply_probe": "Ek leaf ka aadha hissa black paper se dhak do, phir iodine test karo. Kya result aayega?",
-      "prereqs": []
+      "apply_probe": "Cover half of a leaf with black paper, then do the iodine test. What result will you get?",
+      "prereqs": [],
+      "hi": {
+        "name": "ग्लूकोज़ से स्टार्च, और आयोडीन टेस्ट",
+        "explain_q": "पौधा जो ग्लूकोज़ बनाता है, उसका क्या होता है? हम कैसे जाँचते हैं कि पत्ती में प्रकाश संश्लेषण हुआ?",
+        "apply_probe": "पत्ती के आधे हिस्से को काले कागज़ से ढक दें, फिर आयोडीन टेस्ट करें। क्या नतीजा आएगा?"
+      }
     }
   ]
 }
