@@ -9,7 +9,7 @@
 
 import { lines, loc, pickLang } from './i18n.js';
 
-export const MAX_ANSWERS = 18;
+export const MAX_ANSWERS = Math.max(3, Number(process.env.VIVA_MAX_ANSWERS) || 18); // viva length: answers before the result screen
 const MAX_RETRIES = 2; // read-backs or redirects on one question before we count it as missing
 
 export function newState(chapter, lang = 'en') {
