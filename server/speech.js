@@ -65,6 +65,7 @@ let speakerRejected = false;
 
 // Returns base64 mp3, or null so the client speaks the line with the phone's voice.
 export async function speak(text, lang = 'hi') {
+  if (hasEleven()) return elevenTts(text);
   if (!hasSarvam()) return null;
   const payload = { text: text.slice(0, 2500), language_code: lang === 'en' ? 'en-IN' : 'hi-IN', model: 'bulbul:v4-flash', output_audio_codec: 'mp3' };
   const speaker = process.env.TTS_SPEAKER;
