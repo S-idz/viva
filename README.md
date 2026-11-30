@@ -7,7 +7,7 @@
 A 10-minute **spoken** science viva for Indian Class 9–10 students. The student picks **English or हिंदी** on the start screen; the screen, the examiner's voice and the debrief follow that choice, and answers can be in English, Hindi or a mix.
 The student holds a button and explains a concept aloud. The examiner asks them to explain it, then to use it in a new situation. When an answer breaks, it walks back down the prerequisites until it finds where understanding actually stops. The student gets two scores (concept understanding, and how much was in their own words), the stuck point, and a spoken debrief.
 
-Theme: Inclusive education. v0 covers one chapter: Photosynthesis (NCERT Class 10, Life Processes).
+Theme: Inclusive education. Two NCERT Class 10 chapters: Photosynthesis (Life Processes) and Electricity (Ohm's law, resistance, series and parallel, heating effect). A Back button leaves a viva at any time; no sign-in, no personal data.
 
 ## Run it
 
@@ -18,7 +18,7 @@ docker compose up --build
 Open http://localhost:3000. No `.env` is needed to boot: the screen says **key not set**, answers are typed, and a keyword fallback scores them (demo mode).
 
 For the full voice loop, copy `.env.example` to `.env` and set `GROQ_API_KEY` (free, no card), then run `docker compose up` again. Groq Whisper hears the answer, Groq gpt-oss-120b judges it, and the phone's own voice reads the examiner's lines.
-Optional paid upgrades, each overriding the free path when set: `SARVAM_API_KEY` (Indian-language speech in and out) and `ANTHROPIC_API_KEY` (Claude judge).
+Optional upgrades, each overriding the free path when set: `ELEVENLABS_API_KEY` (natural examiner voice; pick an Indian voice with `ELEVENLABS_VOICE_ID`), `SARVAM_API_KEY` (Indian-language speech in and out) and `ANTHROPIC_API_KEY` (Claude judge). `VIVA_MAX_ANSWERS` sets the viva length (default 18; 6 for a quick viva).
 On a phone, the mic needs HTTPS: `cloudflared tunnel --url http://localhost:3000` and open the printed link.
 Behind a tunnel or proxy, set `TRUST_PROXY=1` so per-IP rate limits see the real client. For another host port, add a `compose.override.yml` (see the comment in `docker-compose.yml`).
 
