@@ -39,7 +39,7 @@ export async function transcribe(buffer, mimetype, filename = 'clip.webm') {
     fd.append('response_format', 'json');
     fd.append('temperature', '0');
     // A short science prompt nudges Whisper to keep English terms in Latin script inside Hindi speech.
-    fd.append('prompt', 'Hinglish science viva. Photosynthesis, chlorophyll, carbon dioxide, stomata, diffusion, xylem, glucose, starch, iodine.');
+    fd.append('prompt', 'Hinglish Class 10 science viva. Photosynthesis, chlorophyll, carbon dioxide, stomata, diffusion, xylem, glucose. Electricity, current, voltage, potential difference, resistance, Ohm law, series, parallel, ampere, volt, ohm.');
     if (process.env.GROQ_STT_LANGUAGE) fd.append('language', process.env.GROQ_STT_LANGUAGE);
   }
 

@@ -1,0 +1,103 @@
+{
+  "id": "electricity",
+  "title": "Electricity (Class 10)",
+  "root": "circuit",
+  "opening": "Hello! This is your science viva on electricity. Hold the button while you speak, and let go when you finish. First question: when you switch on a bulb, what makes current flow through the circuit, and what decides how much current flows?",
+  "hi": {
+    "title": "विद्युत (कक्षा 10)",
+    "opening": "नमस्ते! आज विद्युत पर आपका वाइवा है। बोलते समय बटन दबाए रखिए, और बात पूरी होने पर छोड़ दीजिए। पहला सवाल: जब आप बल्ब का स्विच ऑन करते हैं, तो परिपथ में धारा क्यों बहती है, और कितनी धारा बहेगी यह किस पर निर्भर करता है?"
+  },
+  "nodes": [
+    {
+      "id": "circuit",
+      "name": "Electric circuit (overall)",
+      "explain_q": "When you switch on a bulb, what makes current flow through the circuit, and what decides how much current flows?",
+      "core": "A cell or battery creates a potential difference across the closed circuit, which pushes charges (electrons) through the wires; the current is the rate of flow of charge. How much current flows depends on the potential difference and the total resistance: I = V / R (Ohm's law). If the circuit is open, no current flows.",
+      "apply_probe": "In your house, why does a fuse or MCB cut off the supply when too many heaters are switched on together?",
+      "prereqs": ["potential_difference", "ohms_law", "series_parallel", "heating_effect"],
+      "hi": {
+        "name": "विद्युत परिपथ (पूरा)",
+        "explain_q": "जब आप बल्ब का स्विच ऑन करते हैं, तो परिपथ में धारा क्यों बहती है, और कितनी धारा बहेगी यह किस पर निर्भर करता है?",
+        "apply_probe": "घर में एक साथ बहुत सारे हीटर चालू करने पर फ़्यूज़ या MCB बिजली क्यों काट देता है?"
+      }
+    },
+    {
+      "id": "charge_current",
+      "name": "Charge and electric current",
+      "explain_q": "What is electric current? Explain it in your own words.",
+      "core": "Electric current is the rate of flow of electric charge through a conductor: I = Q / t. Its unit is the ampere (one coulomb per second). In metal wires the moving charges are electrons; conventional current is taken opposite to electron flow.",
+      "apply_probe": "If 10 coulombs of charge pass through a wire in 2 seconds, how much current flows, and how did you work it out?",
+      "prereqs": [],
+      "hi": {
+        "name": "आवेश और विद्युत धारा",
+        "explain_q": "विद्युत धारा क्या होती है? अपने शब्दों में समझाइए।",
+        "apply_probe": "अगर किसी तार से 2 सेकंड में 10 कूलॉम आवेश गुज़रता है, तो कितनी धारा बहती है, और आपने यह कैसे निकाला?"
+      }
+    },
+    {
+      "id": "potential_difference",
+      "name": "Potential difference",
+      "explain_q": "What is potential difference, and why is it needed for current to flow?",
+      "core": "Potential difference between two points is the work done to move a unit charge from one point to the other: V = W / Q, measured in volts with a voltmeter connected in parallel. A cell maintains this difference; without it, charges do not flow, just as water does not flow without a height difference.",
+      "apply_probe": "Water flows from a tank on the roof to the tap below. How is this like a cell pushing current through a wire?",
+      "prereqs": ["charge_current"],
+      "hi": {
+        "name": "विभवांतर",
+        "explain_q": "विभवांतर क्या होता है, और धारा बहने के लिए इसकी ज़रूरत क्यों होती है?",
+        "apply_probe": "छत की टंकी से पानी नीचे नल तक बहता है। यह सेल द्वारा तार में धारा बहाने जैसा कैसे है?"
+      }
+    },
+    {
+      "id": "ohms_law",
+      "name": "Ohm's law",
+      "explain_q": "State Ohm's law and explain what it means in your own words.",
+      "core": "At constant temperature, the current through a conductor is directly proportional to the potential difference across it: V = I R. Doubling the voltage doubles the current; the V–I graph is a straight line through the origin, and its slope gives the resistance.",
+      "apply_probe": "A bulb draws 0.5 A from a 6 V battery. If you connect it to a 12 V battery instead, what current will flow, assuming its resistance stays the same?",
+      "prereqs": ["resistance"],
+      "hi": {
+        "name": "ओम का नियम",
+        "explain_q": "ओम का नियम बताइए और अपने शब्दों में समझाइए कि इसका मतलब क्या है।",
+        "apply_probe": "एक बल्ब 6 वोल्ट की बैटरी से 0.5 एम्पियर धारा लेता है। अगर उसे 12 वोल्ट की बैटरी से जोड़ें, तो कितनी धारा बहेगी, अगर उसका प्रतिरोध वही रहे?"
+      }
+    },
+    {
+      "id": "resistance",
+      "name": "Resistance and what it depends on",
+      "explain_q": "What is resistance, and what does the resistance of a wire depend on?",
+      "core": "Resistance is the opposition a conductor offers to the flow of current, measured in ohms. For a wire, R = ρ L / A: it increases with length, decreases with cross-sectional area, and depends on the material (resistivity) and temperature.",
+      "apply_probe": "Why are the wires used for house wiring thick and made of copper, while the heating element of an iron is made of nichrome?",
+      "prereqs": ["charge_current"],
+      "hi": {
+        "name": "प्रतिरोध और यह किस पर निर्भर करता है",
+        "explain_q": "प्रतिरोध क्या होता है, और किसी तार का प्रतिरोध किन बातों पर निर्भर करता है?",
+        "apply_probe": "घर की वायरिंग के तार मोटे और ताँबे के क्यों होते हैं, जबकि इस्त्री का तापन तत्व नाइक्रोम का क्यों बनाया जाता है?"
+      }
+    },
+    {
+      "id": "series_parallel",
+      "name": "Resistors in series and parallel",
+      "explain_q": "What is the difference between connecting resistors in series and in parallel?",
+      "core": "In series, the same current flows through each resistor and the total resistance adds up: R = R1 + R2 + R3. In parallel, each resistor gets the same potential difference and 1/R = 1/R1 + 1/R2 + 1/R3, so the total resistance is less than the smallest one.",
+      "apply_probe": "Why are the bulbs and fans in a house connected in parallel and not in series?",
+      "prereqs": ["resistance"],
+      "hi": {
+        "name": "श्रेणी और पार्श्व क्रम में प्रतिरोध",
+        "explain_q": "प्रतिरोधों को श्रेणी क्रम में और पार्श्व क्रम में जोड़ने में क्या अंतर है?",
+        "apply_probe": "घर में बल्ब और पंखे श्रेणी क्रम में नहीं, बल्कि पार्श्व क्रम में क्यों जोड़े जाते हैं?"
+      }
+    },
+    {
+      "id": "heating_effect",
+      "name": "Heating effect of current and power",
+      "explain_q": "Why does a wire get hot when current flows through it?",
+      "core": "Current flowing through a resistance produces heat: H = I² R t (Joule's law of heating). Electric power is P = V I = I² R, measured in watts; energy used is power × time, billed in kilowatt-hours (units).",
+      "apply_probe": "A 1000 W heater runs for 2 hours every day. How many units of electricity does it use in one day?",
+      "prereqs": ["ohms_law"],
+      "hi": {
+        "name": "धारा का तापीय प्रभाव और शक्ति",
+        "explain_q": "जब किसी तार से धारा बहती है, तो वह गर्म क्यों हो जाता है?",
+        "apply_probe": "1000 वाट का हीटर रोज़ 2 घंटे चलता है। एक दिन में वह बिजली की कितनी यूनिट खर्च करता है?"
+      }
+    }
+  ]
+}
