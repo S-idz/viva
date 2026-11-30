@@ -2,18 +2,18 @@
   "id": "photosynthesis",
   "title": "Photosynthesis (Class 10, Life Processes)",
   "root": "photosynthesis",
-  "opening": "Hello! This is your science viva on photosynthesis. Hold the button while you speak, and let go when you finish. First question: in your own words, how does a plant make its food?",
+  "opening": "Hello! This is your science viva on photosynthesis. Hold the button while you speak, and let go when you finish. First question: explain the three main events that happen during photosynthesis, in your own words.",
   "hi": {
     "title": "प्रकाश संश्लेषण (कक्षा 10, जैव प्रक्रम)",
-    "opening": "नमस्ते! आज प्रकाश संश्लेषण पर आपका वाइवा है। बोलते समय बटन दबाए रखिए, और बात पूरी होने पर छोड़ दीजिए। पहला सवाल: अपने शब्दों में बताइए, पौधा अपना भोजन कैसे बनाता है?"
+    "opening": "नमस्ते! आज प्रकाश संश्लेषण पर आपका वाइवा है। बोलते समय बटन दबाए रखिए, और बात पूरी होने पर छोड़ दीजिए। पहला सवाल: प्रकाश संश्लेषण के दौरान होने वाली तीन मुख्य घटनाएँ अपने शब्दों में समझाइए।"
   },
   "nodes": [
     {
       "id": "photosynthesis",
       "name": "Photosynthesis (overall)",
-      "explain_q": "In your own words, how does a plant make its food?",
-      "core": "Green plants use sunlight, carbon dioxide and water to make glucose and release oxygen. 6CO2 + 6H2O -> C6H12O6 + 6O2, in the presence of light and chlorophyll.",
-      "apply_probe": "If you keep a plant in a dark room for a week, what will happen, and why?",
+      "explain_q": "Explain the three main events that happen during photosynthesis, in your own words.",
+      "core": "Green plants use sunlight, carbon dioxide and water to make glucose and release oxygen, in three events: (1) chlorophyll absorbs light energy; (2) light energy is converted to chemical energy and water splits into hydrogen and oxygen; (3) carbon dioxide is reduced to carbohydrates (glucose). 6CO2 + 12H2O -> C6H12O6 + 6O2 + 6H2O, in the presence of light and chlorophyll.",
+      "apply_probe": "Desert plants open their stomata only at night. How can they still do photosynthesis during the day?",
       "prereqs": [
         "light_chlorophyll",
         "co2_entry",
@@ -22,8 +22,8 @@
       ],
       "hi": {
         "name": "प्रकाश संश्लेषण (पूरा)",
-        "explain_q": "अपने शब्दों में बताइए, पौधा अपना भोजन कैसे बनाता है?",
-        "apply_probe": "अगर किसी पौधे को एक हफ़्ते तक अँधेरे कमरे में रख दें, तो क्या होगा और क्यों?"
+        "explain_q": "प्रकाश संश्लेषण के दौरान होने वाली तीन मुख्य घटनाएँ अपने शब्दों में समझाइए।",
+        "apply_probe": "रेगिस्तानी पौधे अपने रंध्र सिर्फ़ रात में खोलते हैं। फिर भी वे दिन में प्रकाश संश्लेषण कैसे कर पाते हैं?"
       }
     },
     {

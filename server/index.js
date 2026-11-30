@@ -8,7 +8,7 @@ import { join, dirname } from 'node:path';
 
 import { db, createSession, getSession, saveState, addTurn, getTurns, pruneSessions } from './db.js';
 import { addMetric, metricStats } from './stats.js';
-import { transcribe, speak, sttProvider, hasSarvam } from './speech.js';
+import { transcribe, speak, sttProvider, ttsProvider } from './speech.js';
 import { judge, debriefLine, judgeProvider } from './examiner.js';
 import { newState, step, currentQuestion, examinerLine, report, validateChapter, conceptName } from './viva.js';
 import { loc, pickLang, forSpeech } from './i18n.js';
@@ -125,7 +125,7 @@ const inFlight = new Set();
 // logLevel 'warn': the container healthcheck calls this every 15 s and would otherwise flood the log.
 app.get('/api/health', { logLevel: 'warn' }, async () => ({
   ok: true,
-  keys: { stt: sttProvider(), judge: judgeProvider(), tts: hasSarvam() ? 'sarvam' : 'device' },
+  keys: { stt: sttProvider(), judge: judgeProvider(), tts: ttsProvider() },
   chapters: [...CHAPTERS.values()].map((c) => ({ id: c.id, title: c.title, title_hi: c.hi?.title ?? c.title })),
 }));
 
