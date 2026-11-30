@@ -100,13 +100,15 @@ npm run eval:judge                # judge vs 40 hand-labelled answers (needs GRO
 
 ## Limitations (v0)
 
-- One chapter. No sign-in; a session is an anonymous ID.
+- Two Class 10 chapters (Photosynthesis, Electricity). No sign-in; a session is an anonymous ID.
 - The keyword fallback in demo mode is crude by design; real judging needs a Groq or Anthropic key.
 - Not yet tested on Bengali or Marathi speakers.
 
 ## Contributing
 
 Project wiki (architecture, engine, judge, metrics, hackathon checklist, decisions): [docs/wiki](docs/wiki/Home.md).
+
+Pitch deck: [docs/Viva-deck.pdf](docs/Viva-deck.pdf).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Security issues and student-data concerns: [SECURITY.md](SECURITY.md).
 
