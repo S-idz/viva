@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM node:24-bookworm-slim
+FROM node:25-bookworm-slim
 
 LABEL org.opencontainers.image.title="Viva" \
       org.opencontainers.image.description="Spoken science viva for Class 9-10 students (Hindi, English, Hinglish)" \
