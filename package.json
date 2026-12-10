@@ -1,8 +1,8 @@
 {
   "name": "viva",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Viva: a 10-minute spoken science viva for Class 9-10 students, in Hindi code-mix",
+  "description": "A spoken science viva for Class 9-10 students that finds the exact wrong idea behind an answer, in English, Hindi or Hinglish",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -17,7 +17,9 @@
     "test": "node --test \"test/**/*.test.js\"",
     "smoke": "node scripts/smoke.mjs",
     "eval:judge": "node --env-file=.env scripts/eval-judge.mjs",
-    "stats": "node scripts/stats.mjs"
+    "stats": "node scripts/stats.mjs",
+    "e2e:accounts": "node scripts/e2e-accounts.mjs",
+    "e2e:diagnosis": "node scripts/e2e-diagnosis.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",

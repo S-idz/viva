@@ -1,0 +1,40 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
+
+## [0.2.0] - 2026-12-10
+
+### Added
+
+- **Misconception diagnosis.** A bank of 35 named Electricity misconceptions (`content/misconceptions/`). The judge names the wrong idea behind an answer with an evidence quote; the examiner asks an authored probe question to confirm or clear it; the report shows each confirmed wrong idea with the student's words and its fix.
+- **Teacher view.** A class misconception heatmap and one-tap agree/disagree labels on each diagnosis, enforced by Row Level Security.
+- **Python AI service** (`ai/`, FastAPI): LangGraph judge with a second opinion on borderline verdicts, hybrid retrieval (Postgres full text + pgvector, bge-m3), and grounded 2-minute lessons that must cite their notes.
+- **Accounts.** Teachers and parents sign up; students join with a class code, nickname and PIN (scrypt, lockout after 5 tries). History screen for past vivas.
+- Supabase schema with Row Level Security, and integration tests for student and teacher isolation.
+- Evals for the judge, retrieval and diagnosis (`ai/eval/`); offline diagnosis eval in CI.
+- End-to-end scripts: `npm run e2e:accounts`, `npm run e2e:diagnosis`.
+- Render Blueprint for both services.
+
+### Changed
+
+- The judge agreement score is reported on single-label cases only; the earlier kappa of 0.86 used a method that inflated it and is withdrawn.
+
+### Security
+
+- The AI service refuses every call when `INTERNAL_TOKEN` is unset, instead of accepting unauthenticated calls.
+- Session transcripts are served only with the operator's `x-admin-token`.
+
+## [0.1.0] - 2026-11-30
+
+First release, submitted to Round 2 of the India Runs on Voice hackathon (tag `round2-submission`).
+
+### Added
+
+- Spoken viva in English or Hindi: hold to talk, explain, then apply; prerequisite descent to the stuck point.
+- Judge with Claude or Groq, keyword fallback in demo mode, two scores and a spoken debrief.
+- Speech-to-text with Sarvam or Groq Whisper; voice with Sarvam, ElevenLabs or the phone's own voice.
+- Two NCERT Class 10 chapters: Photosynthesis and Electricity.
+- Docker image, CI with smoke and headless-browser checks.
+
+[0.2.0]: https://github.com/S-idz/viva/compare/round2-submission...v0.2.0
+[0.1.0]: https://github.com/S-idz/viva/releases/tag/round2-submission
