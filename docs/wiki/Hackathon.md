@@ -2,6 +2,8 @@
 
 **India Runs on Voice**, by Scaler × Wispr Flow. Round 2 theme: **Inclusive education**.
 
+> Record of the Round 2 rules and submission (30 Nov 2026, tag `round2-submission`). For the current state, see the [README](../../README.md) and the [Roadmap](Roadmap.md).
+
 ## Dates
 
 | What | When (IST) |
