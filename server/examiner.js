@@ -247,7 +247,7 @@ const SYN = [
 ];
 const NOT_ANSWER = /thank(s| you) for watching|please subscribe|like and subscribe/i;
 const REPEAT = /kya bola|phir se (bolo|puchho)|repeat (the )?question|sawaal (kya|phir)|फिर से बोलो|क्या बोला/i;
-const RECITED = /(is the process|process by which|is defined as)|प्रक्रिया|सांद्रता|अणु|क्षेत्र/gi;
+const RECITED = /\b(is the process|process by which|is defined as)\b|प्रक्रिया|सांद्रता|अणु|क्षेत्र/gi;
 const OWN = /\b(jaise|jaisa|for example|example|matlab|socho|like when|mere ghar|maine dekha)\b|जैसे|मतलब/i;
 const words = (s) => s.split(/\s+/).filter(Boolean);
 const tri = (ws) => new Set(ws.slice(2).map((_, i) => ws.slice(i, i + 3).join(' ')));
