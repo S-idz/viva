@@ -78,6 +78,8 @@ jobs:
       - run: uv run ruff check .
       - name: Unit tests (no network)
         run: uv run pytest -q
+      - name: Misconception retrieval eval (offline, no model calls)
+        run: uv run python -m scripts.eval_diagnose --offline
       - uses: supabase/setup-cli@v1
       - name: Start local Supabase (applies migrations)
         working-directory: .
@@ -85,7 +87,7 @@ jobs:
       - name: Integration tests (auth, PIN lockout, Row Level Security)
         run: |
           eval "$(npx supabase status -o env | sed 's/^/export /')"
-          SUPABASE_URL="$API_URL" SUPABASE_ANON_KEY="$ANON_KEY" DATABASE_URL="$DB_URL" uv run pytest -q tests/test_auth_rls.py
+          REQUIRE_SUPABASE=1 SUPABASE_URL="$API_URL" SUPABASE_ANON_KEY="$ANON_KEY" DATABASE_URL="$DB_URL" uv run pytest -q tests/test_auth_rls.py
       - name: Retrieval eval (needs Cloudflare secrets for bge-m3)
         if: env.CF_ID != ''
         env:

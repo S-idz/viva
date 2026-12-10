@@ -1,6 +1,8 @@
 """Integration tests against a local Supabase (`npx supabase start`): sign-up, class join, PIN lockout,
-and Row Level Security. Skipped when the local stack isn't running."""
+and Row Level Security. Skipped when the local stack isn't running, unless REQUIRE_SUPABASE=1 (CI sets
+it, so a stack that failed to start fails the build instead of silently skipping the security tests)."""
 
+import os
 import uuid
 
 import httpx
@@ -22,7 +24,10 @@ def _supabase_up() -> bool:
         return False
 
 
-pytestmark = pytest.mark.skipif(not _supabase_up(), reason="local Supabase not running (`npx supabase start`)")
+_UP = _supabase_up()
+if not _UP and os.environ.get("REQUIRE_SUPABASE") == "1":
+    raise RuntimeError("REQUIRE_SUPABASE=1 but local Supabase is not reachable: RLS tests cannot run")
+pytestmark = pytest.mark.skipif(not _UP, reason="local Supabase not running (`npx supabase start`)")
 
 
 async def _teacher():
