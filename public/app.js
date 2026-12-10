@@ -50,6 +50,8 @@ const STR = {
     hello: (n) => `Hi, ${n}`, classCode: 'code', checkEmail: 'Check your email to confirm the account, then sign in.',
     lesson: '2-minute lesson', learn: 'Learn the hardest topic', learning: 'Writing your lesson…',
     sources: (s) => `From Viva's checked notes: ${s}`,
+    wrongIdeas: 'Wrong ideas to fix', confirmed: 'Confirmed', suspected: 'Possible',
+    youSaidQ: (q) => `You said: “${q}”`,
   },
   hi: {
     pill: 'कक्षा 9–10 · विज्ञान',
@@ -90,6 +92,8 @@ const STR = {
     hello: (n) => `नमस्ते, ${n}`, classCode: 'कोड', checkEmail: 'खाता पक्का करने के लिए अपना ईमेल देखिए, फिर साइन इन कीजिए।',
     lesson: '2 मिनट का पाठ', learn: 'सबसे मुश्किल विषय सीखें', learning: 'आपका पाठ तैयार हो रहा है…',
     sources: (s) => `Viva के जाँचे हुए नोट्स से: ${s}`,
+    wrongIdeas: 'ठीक करने लायक गलत धारणाएँ', confirmed: 'पुष्टि हुई', suspected: 'संभावित',
+    youSaidQ: (q) => `आपने कहा: “${q}”`,
   },
 };
 const storage = {
@@ -619,6 +623,39 @@ async function keepAwake() {
   }
 }
 
+// Named wrong ideas, most certain first (server order). Cleared ones are left out: nothing to fix.
+// Everything goes in via textContent: quotes are the student's transcribed words, never markup.
+function renderWrongIdeas(list) {
+  const items = list.filter((m) => m.status === 'confirmed' || m.status === 'suspected');
+  $('wrongCard').hidden = items.length === 0;
+  $('wrongList').replaceChildren(
+    ...items.map((m) => {
+      const li = document.createElement('li');
+      li.className = m.status;
+      const head = document.createElement('div');
+      head.className = 'wrong-head';
+      const chip = document.createElement('span');
+      chip.className = 'chip';
+      chip.textContent = t(m.status);
+      const statement = document.createElement('strong');
+      statement.textContent = m.statement;
+      head.append(chip, statement);
+      li.append(head);
+      if (m.quote) {
+        const q = document.createElement('p');
+        q.className = 'quote';
+        q.textContent = t('youSaidQ', m.quote);
+        li.append(q);
+      }
+      const fix = document.createElement('p');
+      fix.className = 'fix';
+      fix.textContent = m.fix;
+      li.append(fix);
+      return li;
+    }),
+  );
+}
+
 function showResult(rep, debrief) {
   clearTimeout(nudgeTimer);
   releaseMic();
@@ -635,6 +672,7 @@ function showResult(rep, debrief) {
   $('stuck').textContent = rep.stuck ? t('stuck', rep.stuck.name) : t('noGap');
   $('stuck').classList.toggle('clear', !rep.stuck);
   $('debrief').textContent = debrief;
+  renderWrongIdeas(rep.misconceptions ?? []);
   $('lessonCard').hidden = !(rep.stuck && me.role === 'student');
   $('learn').onclick = () => learn(rep);
   const label = (st) => t(st) ?? st;

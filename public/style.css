@@ -197,6 +197,15 @@ select, input {
 .stuck.clear { background: color-mix(in srgb, var(--solid) 10%, transparent); color: var(--solid); border-color: color-mix(in srgb, var(--solid) 30%, transparent); }
 .debrief-card { padding: 14px 18px; }
 .debrief { margin: 6px 0 0; }
+.wrong-card { padding: 14px 18px; }
+.wrong-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 12px; }
+.wrong-list li { border-left: 4px solid var(--shaky); padding: 2px 0 2px 12px; }
+.wrong-list li.confirmed { border-left-color: var(--missing); }
+.wrong-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.wrong-head .chip { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; color: var(--shaky); }
+.wrong-list li.confirmed .chip { color: var(--missing); }
+.wrong-list .quote { margin: 6px 0 0; color: var(--muted); font-style: italic; overflow-wrap: anywhere; }
+.wrong-list .fix { margin: 6px 0 0; }
 
 .maphead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
 .legend { list-style: none; display: flex; gap: 10px; padding: 0; margin: 0; font-size: 12px; color: var(--muted); }
