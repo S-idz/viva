@@ -1,0 +1,548 @@
+{
+  "chapter": "electricity",
+  "version": 1,
+  "note": "Viva's misconception bank for NCERT Class 10 Science, Electricity. Each entry names one wrong idea, gives how students actually say it (English, Hinglish, Hindi), one discriminating question whose answer differs between the wrong idea and the right one, and a short fix. Sources: research on student models of circuits (Shipstone 1984; McDermott and Shaffer 1992; Driver et al., Making Sense of Secondary Science), checked against NCERT. Status 'draft' = written by us, not yet teacher-verified.",
+  "fields": {
+    "id": "stable id, never reused",
+    "concept": "node id in content/electricity.json",
+    "statement": "the wrong idea, stated plainly",
+    "phrasings": "how a student might say it; used for retrieval against the transcript",
+    "probe": "discriminating question",
+    "right_answer": "what a student with the correct idea says to the probe",
+    "wrong_answer": "what a student holding this misconception says to the probe",
+    "fix": "60-second correction, spoken by the examiner"
+  },
+  "items": [
+    {
+      "id": "elec.circuit.current_used_up",
+      "concept": "circuit",
+      "status": "draft",
+      "statement": { "en": "Current gets used up in the bulb, so less current comes back to the battery.", "hi": "बल्ब में धारा खर्च हो जाती है, इसलिए बैटरी तक कम धारा वापस आती है।" },
+      "phrasings": [
+        "the bulb uses up some of the current",
+        "bulb current kha leta hai, isliye wapas kam current jaata hai",
+        "बल्ब थोड़ी धारा इस्तेमाल कर लेता है"
+      ],
+      "probe": { "en": "An ammeter before the bulb reads 0.5 A. What will an ammeter just after the bulb read?", "hi": "बल्ब से पहले लगा एमीटर 0.5 A दिखाता है। बल्ब के ठीक बाद लगा एमीटर कितना दिखाएगा?" },
+      "right_answer": "Also 0.5 A. Current is the same everywhere in a single loop.",
+      "wrong_answer": "Less than 0.5 A, because the bulb used some.",
+      "fix": { "en": "The bulb uses energy, not current. The same charges go in and come out; they just lose energy in the bulb, which becomes light and heat. In one loop, every ammeter reads the same.", "hi": "बल्ब ऊर्जा इस्तेमाल करता है, धारा नहीं। जितने आवेश अंदर जाते हैं उतने ही बाहर आते हैं, बस बल्ब में उनकी ऊर्जा प्रकाश और ऊष्मा में बदल जाती है। एक ही लूप में हर एमीटर एक जैसा पढ़ता है।" }
+    },
+    {
+      "id": "elec.circuit.one_wire_enough",
+      "concept": "circuit",
+      "status": "draft",
+      "statement": { "en": "One wire from the battery to the bulb is enough to light it.", "hi": "बल्ब जलाने के लिए बैटरी से बल्ब तक एक तार काफ़ी है।" },
+      "phrasings": [
+        "the battery sends current to the bulb through the wire",
+        "ek wire se current bulb tak pahunch jaata hai, bas",
+        "बैटरी से एक तार बल्ब तक जोड़ दो, बल्ब जल जाएगा"
+      ],
+      "probe": { "en": "If you connect only the positive end of a cell to a bulb with one wire, will the bulb glow? Why?", "hi": "अगर सेल के सिर्फ़ धन सिरे को एक तार से बल्ब से जोड़ें, तो क्या बल्ब जलेगा? क्यों?" },
+      "right_answer": "No. There is no closed loop back to the other terminal, so no current flows.",
+      "wrong_answer": "Yes, the current reaches the bulb through the wire.",
+      "fix": { "en": "Current needs a complete loop: out of one terminal, through the bulb, and back into the other terminal. Break the loop anywhere and the current stops everywhere.", "hi": "धारा को पूरा लूप चाहिए: एक सिरे से निकलकर, बल्ब से होकर, दूसरे सिरे में वापस। लूप कहीं भी टूटे तो हर जगह धारा रुक जाती है।" }
+    },
+    {
+      "id": "elec.circuit.clashing_currents",
+      "concept": "circuit",
+      "status": "draft",
+      "statement": { "en": "Current comes out of both ends of the battery and the two currents meet in the bulb.", "hi": "बैटरी के दोनों सिरों से धारा निकलती है और दोनों धाराएँ बल्ब में मिलती हैं।" },
+      "phrasings": [
+        "positive and negative current meet in the bulb and make light",
+        "dono side se current aata hai aur bulb mein takrata hai",
+        "दोनों तरफ़ से करंट आकर बल्ब में मिलता है"
+      ],
+      "probe": { "en": "If current came out of both terminals, what would a compass under each wire show about the direction of flow? Which way does current really go round the loop?", "hi": "अगर धारा दोनों सिरों से निकलती, तो हर तार के नीचे रखा कम्पास दिशा के बारे में क्या दिखाता? असल में धारा लूप में किस दिशा में घूमती है?" },
+      "right_answer": "One direction round the whole loop: conventional current goes out of the positive terminal, through the bulb, back to the negative.",
+      "wrong_answer": "Both wires carry current towards the bulb.",
+      "fix": { "en": "Charge flows one way round the loop, like a chain moving in a circle. Conventional current leaves the positive terminal, passes through the bulb and returns to the negative terminal.", "hi": "आवेश लूप में एक ही दिशा में घूमता है, जैसे गोल घूमती चेन। परंपरागत धारा धन सिरे से निकलकर बल्ब से होते हुए ऋण सिरे पर लौटती है।" }
+    },
+    {
+      "id": "elec.circuit.sequential",
+      "concept": "circuit",
+      "status": "draft",
+      "statement": { "en": "A change in the circuit affects only the parts that come after it.", "hi": "परिपथ में किया बदलाव सिर्फ़ उसके बाद वाले हिस्सों पर असर करता है।" },
+      "phrasings": [
+        "the resistor only affects the bulb that comes after it",
+        "current pehle wale bulb ko pura milta hai, baad wale ko kam",
+        "जो बल्ब पहले आता है उस पर कोई असर नहीं पड़ता"
+      ],
+      "probe": { "en": "Two bulbs are in series. You add a resistor after the second bulb. Does the first bulb change brightness?", "hi": "दो बल्ब श्रेणी में हैं। आप दूसरे बल्ब के बाद एक प्रतिरोध जोड़ते हैं। क्या पहले बल्ब की चमक बदलेगी?" },
+      "right_answer": "Yes, both get dimmer. Total resistance went up, so current in the whole loop went down.",
+      "wrong_answer": "No, the first bulb comes before the resistor so it stays the same.",
+      "fix": { "en": "The circuit acts as one system. Adding resistance anywhere raises the total resistance, so the current drops everywhere in that loop at once, before and after the change.", "hi": "परिपथ एक पूरे तंत्र की तरह काम करता है। कहीं भी प्रतिरोध जोड़ने से कुल प्रतिरोध बढ़ता है, इसलिए उस लूप में हर जगह धारा एक साथ घटती है, बदलाव से पहले भी और बाद भी।" }
+    },
+    {
+      "id": "elec.circuit.open_switch_no_effect",
+      "concept": "circuit",
+      "status": "draft",
+      "statement": { "en": "A switch placed after the bulb cannot turn the bulb off, because the current has already reached it.", "hi": "बल्ब के बाद लगा स्विच बल्ब बंद नहीं कर सकता, क्योंकि धारा पहले ही बल्ब तक पहुँच चुकी है।" },
+      "phrasings": [
+        "the switch should be before the bulb to stop the current",
+        "switch bulb ke baad hai to bulb jalta rahega",
+        "स्विच बल्ब के बाद है तो बल्ब जलता रहेगा"
+      ],
+      "probe": { "en": "The switch is on the wire coming back from the bulb to the battery. You open it. What happens to the bulb?", "hi": "स्विच उस तार पर है जो बल्ब से बैटरी तक वापस आता है। आप स्विच खोलते हैं। बल्ब का क्या होगा?" },
+      "right_answer": "It goes off. Opening the switch anywhere breaks the loop.",
+      "wrong_answer": "It stays on because the current reached the bulb before the switch.",
+      "fix": { "en": "Position in the loop does not matter for a switch. Open it anywhere and the loop is broken, so no charge flows anywhere, including through the bulb.", "hi": "स्विच लूप में कहाँ है इससे फ़र्क नहीं पड़ता। कहीं भी खोलो, लूप टूटता है और कहीं भी आवेश नहीं बहता, बल्ब में भी नहीं।" }
+    },
+
+    {
+      "id": "elec.charge.battery_stores_current",
+      "concept": "charge_current",
+      "status": "draft",
+      "statement": { "en": "A battery stores current (or charge) and empties it into the circuit.", "hi": "बैटरी में धारा (या आवेश) भरी रहती है और वह उसे परिपथ में खाली कर देती है।" },
+      "phrasings": [
+        "the battery is full of current and it runs out",
+        "battery mein current bhara hota hai, khatam ho jaata hai",
+        "बैटरी का करंट ख़त्म हो गया"
+      ],
+      "probe": { "en": "When a battery goes flat, has it run out of electrons, or out of something else?", "hi": "जब बैटरी ख़त्म होती है, तो क्या उसके इलेक्ट्रॉन ख़त्म हो जाते हैं, या कुछ और?" },
+      "right_answer": "Out of chemical energy. The electrons are already in the wires; the battery pushes them.",
+      "wrong_answer": "Out of electrons or current.",
+      "fix": { "en": "The electrons are already in the wires and the bulb. A battery is a pump: its chemical energy pushes them round. A flat battery has used up its chemical energy, not its charge.", "hi": "इलेक्ट्रॉन पहले से तारों और बल्ब में मौजूद होते हैं। बैटरी एक पंप है: उसकी रासायनिक ऊर्जा उन्हें घुमाती है। ख़त्म बैटरी की रासायनिक ऊर्जा ख़त्म होती है, आवेश नहीं।" }
+    },
+    {
+      "id": "elec.charge.electrons_race",
+      "concept": "charge_current",
+      "status": "draft",
+      "statement": { "en": "The bulb lights at once because electrons race from the battery to the bulb at the speed of light.", "hi": "बल्ब तुरंत इसलिए जलता है क्योंकि इलेक्ट्रॉन प्रकाश की गति से बैटरी से बल्ब तक दौड़ते हैं।" },
+      "phrasings": [
+        "electrons travel very fast from the battery to the bulb",
+        "electron bahut tez bhagte hain isliye bulb turant jalta hai",
+        "इलेक्ट्रॉन बहुत तेज़ी से दौड़कर बल्ब तक जाते हैं"
+      ],
+      "probe": { "en": "Electrons in a wire drift only about a millimetre per second. So why does the bulb light the moment you switch on?", "hi": "तार में इलेक्ट्रॉन सिर्फ़ लगभग एक मिलीमीटर प्रति सेकंड खिसकते हैं। तो स्विच दबाते ही बल्ब तुरंत क्यों जलता है?" },
+      "right_answer": "Electrons are already everywhere in the loop; they all start moving together, like water in a full pipe.",
+      "wrong_answer": "Because electrons move very fast from the battery.",
+      "fix": { "en": "The wires are already full of free electrons. Switching on makes all of them start drifting together, so the ones in the bulb move at once, like water in a pipe that is already full.", "hi": "तारों में पहले से मुक्त इलेक्ट्रॉन भरे होते हैं। स्विच दबाने पर सब एक साथ खिसकने लगते हैं, तो बल्ब वाले भी तुरंत चलते हैं, जैसे पहले से भरे पाइप का पानी।" }
+    },
+    {
+      "id": "elec.charge.current_is_energy",
+      "concept": "charge_current",
+      "status": "draft",
+      "statement": { "en": "Current and energy are the same thing.", "hi": "धारा और ऊर्जा एक ही चीज़ हैं।" },
+      "phrasings": [
+        "current is the energy that goes to the bulb",
+        "current hi energy hai jo bulb ko milti hai",
+        "करंट मतलब बिजली की ऊर्जा"
+      ],
+      "probe": { "en": "Current is the same on both sides of a bulb, yet the bulb gives out light. If current is the same, what changed?", "hi": "बल्ब के दोनों तरफ़ धारा बराबर है, फिर भी बल्ब प्रकाश देता है। अगर धारा वही है, तो बदला क्या?" },
+      "right_answer": "The energy carried by each charge dropped; that energy became light and heat.",
+      "wrong_answer": "Some current turned into light.",
+      "fix": { "en": "Current is the rate of flow of charge, in coulombs per second. Energy is what each charge carries and gives away. The bulb takes energy from the charges; the number of charges flowing stays the same.", "hi": "धारा आवेश के बहने की दर है, कूलॉम प्रति सेकंड। ऊर्जा वह है जो हर आवेश साथ लेकर चलता है और देता है। बल्ब आवेशों से ऊर्जा लेता है; बहने वाले आवेशों की संख्या वही रहती है।" }
+    },
+    {
+      "id": "elec.charge.direction_same_as_electrons",
+      "concept": "charge_current",
+      "status": "draft",
+      "statement": { "en": "Electric current flows in the same direction as the electrons.", "hi": "विद्युत धारा इलेक्ट्रॉनों की ही दिशा में बहती है।" },
+      "phrasings": [
+        "current flows from negative to positive like the electrons",
+        "current negative se positive jaata hai",
+        "धारा ऋण से धन की तरफ़ बहती है"
+      ],
+      "probe": { "en": "Electrons leave the negative terminal of a cell. In which direction do we draw the electric current in a circuit diagram?", "hi": "इलेक्ट्रॉन सेल के ऋण सिरे से निकलते हैं। परिपथ आरेख में हम विद्युत धारा की दिशा किस तरफ़ दिखाते हैं?" },
+      "right_answer": "From positive to negative, opposite to the electron flow (conventional current).",
+      "wrong_answer": "From negative to positive, the same way as electrons.",
+      "fix": { "en": "Current was defined before electrons were discovered, as the flow of positive charge. So conventional current goes from the positive terminal to the negative, opposite to the way electrons actually move.", "hi": "धारा की परिभाषा इलेक्ट्रॉन की खोज से पहले, धन आवेश के बहाव के रूप में बनी थी। इसलिए परंपरागत धारा धन सिरे से ऋण सिरे की ओर मानी जाती है, इलेक्ट्रॉनों की असली दिशा के उलट।" }
+    },
+    {
+      "id": "elec.charge.current_only_where_needed",
+      "concept": "charge_current",
+      "status": "draft",
+      "statement": { "en": "Current flows only in the part of the wire next to the device that needs it.", "hi": "धारा तार के सिर्फ़ उसी हिस्से में बहती है जहाँ उपकरण को उसकी ज़रूरत होती है।" },
+      "phrasings": [
+        "current goes only to the bulb, not in the connecting wires",
+        "current sirf bulb mein jaata hai, wire mein nahi",
+        "करंट सिर्फ़ बल्ब के अंदर होता है"
+      ],
+      "probe": { "en": "In a working circuit, is there current in the connecting wire far from the bulb? How would you check?", "hi": "चालू परिपथ में, क्या बल्ब से दूर जोड़ने वाले तार में भी धारा होती है? आप कैसे जाँचेंगे?" },
+      "right_answer": "Yes, the same current flows in every part of the loop; an ammeter anywhere in the loop shows it.",
+      "wrong_answer": "No, current is only in the bulb.",
+      "fix": { "en": "In a closed loop, charge moves through every part at the same rate: wires, switch, cell and bulb. Put an ammeter anywhere in that loop and it reads the same current.", "hi": "बंद लूप में आवेश हर हिस्से से एक ही दर से गुज़रता है: तार, स्विच, सेल और बल्ब। लूप में कहीं भी एमीटर लगाओ, वही धारा दिखेगी।" }
+    },
+
+    {
+      "id": "elec.pd.constant_current_battery",
+      "concept": "potential_difference",
+      "status": "draft",
+      "statement": { "en": "A battery always gives the same current, whatever is connected to it.", "hi": "बैटरी हमेशा एक जैसी धारा देती है, उससे कुछ भी जुड़ा हो।" },
+      "phrasings": [
+        "the battery gives a fixed current",
+        "battery ka current fix hota hai",
+        "बैटरी हर बार उतना ही करंट देती है"
+      ],
+      "probe": { "en": "The same cell lights one bulb, then two bulbs in series. Is the current from the cell the same both times?", "hi": "वही सेल पहले एक बल्ब जलाता है, फिर श्रेणी में दो बल्ब। क्या दोनों बार सेल से निकलने वाली धारा बराबर है?" },
+      "right_answer": "No. The cell keeps a fixed voltage; with two bulbs the resistance doubles, so current is about half.",
+      "wrong_answer": "Yes, the battery gives the same current; it is just shared between the bulbs.",
+      "fix": { "en": "A cell gives a fixed push, its voltage, not a fixed current. The current depends on what you connect: I = V / R. More resistance in the loop means less current.", "hi": "सेल एक तय धक्का देता है, यानी विभवांतर, तय धारा नहीं। धारा इस पर निर्भर करती है कि क्या जुड़ा है: I = V / R। लूप में ज़्यादा प्रतिरोध मतलब कम धारा।" }
+    },
+    {
+      "id": "elec.pd.voltage_flows",
+      "concept": "potential_difference",
+      "status": "draft",
+      "statement": { "en": "Voltage flows through the circuit, the same way current does.", "hi": "विभवांतर भी धारा की तरह परिपथ में बहता है।" },
+      "phrasings": [
+        "voltage goes through the wire into the bulb",
+        "voltage wire mein se behta hai",
+        "वोल्टेज तार में से होकर बल्ब तक जाता है"
+      ],
+      "probe": { "en": "Why do we connect a voltmeter across a bulb, from one end to the other, and not in line with it?", "hi": "वोल्टमीटर को बल्ब के आर-पार, एक सिरे से दूसरे सिरे तक क्यों जोड़ते हैं, उसके रास्ते में क्यों नहीं?" },
+      "right_answer": "Because voltage is a difference between two points: the energy each coulomb loses between the two ends.",
+      "wrong_answer": "To catch the voltage that flows through the bulb.",
+      "fix": { "en": "Voltage does not flow; charge flows. Potential difference is measured between two points: the work done per coulomb moving from one point to the other, V = W / Q. That is why a voltmeter goes across, in parallel.", "hi": "विभवांतर बहता नहीं, आवेश बहता है। विभवांतर दो बिंदुओं के बीच मापा जाता है: एक कूलॉम को एक बिंदु से दूसरे तक ले जाने में किया गया कार्य, V = W / Q। इसलिए वोल्टमीटर समानांतर में, आर-पार जुड़ता है।" }
+    },
+    {
+      "id": "elec.pd.same_as_current",
+      "concept": "potential_difference",
+      "status": "draft",
+      "statement": { "en": "Voltage and current are the same thing, just different names.", "hi": "विभवांतर और धारा एक ही चीज़ हैं, बस नाम अलग हैं।" },
+      "phrasings": [
+        "voltage means how much current there is",
+        "voltage aur current ek hi cheez hai",
+        "वोल्टेज और करंट एक ही बात है"
+      ],
+      "probe": { "en": "A cell is on the shelf with nothing connected. Is there a voltage across it? Is there a current?", "hi": "एक सेल शेल्फ़ पर रखा है, कुछ जुड़ा नहीं है। क्या उसके आर-पार विभवांतर है? क्या धारा है?" },
+      "right_answer": "There is a voltage (about 1.5 V) but no current, because there is no closed loop.",
+      "wrong_answer": "No voltage, because no current is flowing.",
+      "fix": { "en": "Voltage is the push; current is the flow it causes. A cell on a shelf still has its push, 1.5 V across its ends, but nothing flows until a closed loop is connected.", "hi": "विभवांतर धक्का है; धारा उससे होने वाला बहाव है। शेल्फ़ पर रखे सेल का धक्का बना रहता है, सिरों के बीच 1.5 V, पर बंद लूप जुड़ने तक कुछ नहीं बहता।" }
+    },
+    {
+      "id": "elec.pd.open_switch_zero",
+      "concept": "potential_difference",
+      "status": "draft",
+      "statement": { "en": "There is no voltage across an open switch, because no current flows through it.", "hi": "खुले स्विच के आर-पार कोई विभवांतर नहीं होता, क्योंकि उसमें धारा नहीं बहती।" },
+      "phrasings": [
+        "no current so the voltage across the switch is zero",
+        "switch off hai to wahan voltage zero",
+        "स्विच खुला है तो वहाँ वोल्टेज शून्य"
+      ],
+      "probe": { "en": "A 6 V battery, a bulb and an open switch are in series. What does a voltmeter across the open switch read?", "hi": "6 V की बैटरी, एक बल्ब और एक खुला स्विच श्रेणी में हैं। खुले स्विच के आर-पार वोल्टमीटर क्या पढ़ेगा?" },
+      "right_answer": "About 6 V. With no current there is no drop across the bulb, so the whole battery voltage appears across the gap.",
+      "wrong_answer": "Zero, because no current flows.",
+      "fix": { "en": "With no current, the bulb has no voltage drop, so both of its ends sit at the same potential. The full battery voltage then appears across the gap in the switch. This is why touching both sides of an open switch can still give a shock.", "hi": "धारा न होने पर बल्ब पर कोई विभव पात नहीं होता, तो उसके दोनों सिरे एक ही विभव पर रहते हैं। तब बैटरी का पूरा विभवांतर स्विच के खुले गैप पर आ जाता है। इसीलिए खुले स्विच के दोनों तरफ़ छूने पर भी झटका लग सकता है।" }
+    },
+    {
+      "id": "elec.pd.voltmeter_in_series",
+      "concept": "potential_difference",
+      "status": "draft",
+      "statement": { "en": "A voltmeter is connected in series, like an ammeter.", "hi": "वोल्टमीटर को एमीटर की तरह श्रेणी में जोड़ते हैं।" },
+      "phrasings": [
+        "put the voltmeter in the wire to measure voltage",
+        "voltmeter bhi series mein lagate hain",
+        "वोल्टमीटर भी श्रेणी में लगता है"
+      ],
+      "probe": { "en": "A voltmeter has a very high resistance. If you put it in series with a bulb, what happens to the bulb?", "hi": "वोल्टमीटर का प्रतिरोध बहुत ज़्यादा होता है। अगर उसे बल्ब के साथ श्रेणी में लगाएँ, तो बल्ब का क्या होगा?" },
+      "right_answer": "The bulb almost goes out: the huge resistance cuts the current. A voltmeter must go in parallel.",
+      "wrong_answer": "Nothing; the voltmeter just shows the voltage.",
+      "fix": { "en": "A voltmeter compares two points, so it goes in parallel, across the part you measure. It has a very high resistance so it takes almost no current. Put it in series and that high resistance nearly stops the current.", "hi": "वोल्टमीटर दो बिंदुओं की तुलना करता है, इसलिए वह मापे जाने वाले हिस्से के आर-पार, समानांतर में लगता है। उसका प्रतिरोध बहुत ज़्यादा होता है ताकि वह लगभग कोई धारा न ले। श्रेणी में लगाने पर वही बड़ा प्रतिरोध धारा को लगभग रोक देता है।" }
+    },
+
+    {
+      "id": "elec.ohm.r_depends_on_v",
+      "concept": "ohms_law",
+      "status": "draft",
+      "statement": { "en": "Since R = V / I, a resistor's resistance goes up when you increase the voltage.", "hi": "क्योंकि R = V / I, विभवांतर बढ़ाने पर प्रतिरोधक का प्रतिरोध बढ़ जाता है।" },
+      "phrasings": [
+        "R is V by I so more voltage means more resistance",
+        "voltage double to resistance bhi double",
+        "वोल्टेज बढ़ाओ तो प्रतिरोध बढ़ेगा"
+      ],
+      "probe": { "en": "A 10 ohm resistor at room temperature: you double the voltage across it. What happens to its resistance and to the current?", "hi": "कमरे के ताप पर 10 ओम का प्रतिरोधक: आप उसका विभवांतर दोगुना करते हैं। उसके प्रतिरोध और धारा का क्या होगा?" },
+      "right_answer": "Resistance stays 10 ohm; the current doubles.",
+      "wrong_answer": "Resistance doubles; current stays the same.",
+      "fix": { "en": "R = V / I is how we calculate resistance, not what causes it. Resistance comes from the material, length, thickness and temperature. At a fixed temperature, double V and I doubles too, so the ratio stays the same.", "hi": "R = V / I प्रतिरोध निकालने का तरीका है, उसका कारण नहीं। प्रतिरोध पदार्थ, लंबाई, मोटाई और ताप से आता है। ताप स्थिर हो तो V दोगुना करने पर I भी दोगुना होता है, अनुपात वही रहता है।" }
+    },
+    {
+      "id": "elec.ohm.more_voltage_less_current",
+      "concept": "ohms_law",
+      "status": "draft",
+      "statement": { "en": "Voltage and current are inversely related: more voltage gives less current.", "hi": "विभवांतर और धारा व्युत्क्रमानुपाती हैं: ज़्यादा विभवांतर से कम धारा।" },
+      "phrasings": [
+        "if voltage goes up current goes down",
+        "voltage badhega to current kam hoga",
+        "वोल्टेज बढ़ाओ तो करंट घटता है"
+      ],
+      "probe": { "en": "You add a second cell to a torch, so the voltage goes from 1.5 V to 3 V. Is the bulb brighter or dimmer? Why?", "hi": "आप टॉर्च में दूसरा सेल डालते हैं, विभवांतर 1.5 V से 3 V हो जाता है। बल्ब ज़्यादा चमकेगा या कम? क्यों?" },
+      "right_answer": "Brighter. For the same resistance, more voltage pushes more current (I is proportional to V).",
+      "wrong_answer": "Dimmer, because more voltage means less current.",
+      "fix": { "en": "Ohm's law says I is directly proportional to V for a fixed resistance. A bigger push gives a bigger flow. Current falls only when resistance goes up, not voltage.", "hi": "ओम का नियम कहता है कि स्थिर प्रतिरोध पर I, V के सीधे अनुपात में है। बड़ा धक्का, बड़ा बहाव। धारा तब घटती है जब प्रतिरोध बढ़ता है, विभवांतर नहीं।" }
+    },
+    {
+      "id": "elec.ohm.applies_always",
+      "concept": "ohms_law",
+      "status": "draft",
+      "statement": { "en": "Ohm's law holds for everything, even when the temperature changes a lot.", "hi": "ओम का नियम हर चीज़ पर लागू होता है, चाहे ताप बहुत बदल जाए।" },
+      "phrasings": [
+        "a bulb filament always follows V equals IR with fixed R",
+        "Ohm's law har jagah lagta hai",
+        "ओम का नियम हमेशा सही रहता है"
+      ],
+      "probe": { "en": "A bulb filament's V-I graph is not a straight line. Why not, if Ohm's law always holds?", "hi": "बल्ब के तंतु का V-I ग्राफ़ सीधी रेखा नहीं है। अगर ओम का नियम हमेशा लागू होता है, तो क्यों नहीं?" },
+      "right_answer": "Ohm's law needs constant temperature. The filament gets hotter as current rises, so its resistance increases.",
+      "wrong_answer": "The graph must be wrong, or the reading was taken badly.",
+      "fix": { "en": "Ohm's law needs the temperature to stay the same. A filament heats to over 2000 degrees, and a metal's resistance rises with temperature, so its V-I graph curves.", "hi": "ओम के नियम के लिए ताप स्थिर रहना चाहिए। बल्ब का तंतु 2000 डिग्री से ज़्यादा गर्म होता है, और धातु का प्रतिरोध ताप के साथ बढ़ता है, इसलिए उसका V-I ग्राफ़ मुड़ जाता है।" }
+    },
+    {
+      "id": "elec.ohm.graph_slope",
+      "concept": "ohms_law",
+      "status": "draft",
+      "statement": { "en": "On a V-I graph (V up, I across), the steeper line belongs to the smaller resistance.", "hi": "V-I ग्राफ़ (V ऊपर, I आड़ा) पर ज़्यादा ढलान वाली रेखा कम प्रतिरोध की होती है।" },
+      "phrasings": [
+        "steeper line means it conducts better",
+        "jo line zyada upar jaati hai uska resistance kam",
+        "ज़्यादा ढलान वाली रेखा का प्रतिरोध कम"
+      ],
+      "probe": { "en": "On a graph with V on the y-axis and I on the x-axis, wire A's line is steeper than wire B's. Which wire has more resistance?", "hi": "ग्राफ़ में y-अक्ष पर V और x-अक्ष पर I है। तार A की रेखा तार B से ज़्यादा ढलान वाली है। किस तार का प्रतिरोध ज़्यादा है?" },
+      "right_answer": "Wire A. The slope of V against I is V / I, which is the resistance.",
+      "wrong_answer": "Wire B, because A's steep line means more current.",
+      "fix": { "en": "With V up and I across, the slope is V divided by I, which is R. Steeper means more volts needed for each ampere: more resistance. If the axes are swapped, the slope becomes 1 / R, so always read the axes first.", "hi": "V ऊपर और I आड़ा हो तो ढलान V भाग I है, यानी R। ज़्यादा ढलान मतलब हर एम्पियर के लिए ज़्यादा वोल्ट: ज़्यादा प्रतिरोध। अक्ष बदल दें तो ढलान 1 / R हो जाती है, इसलिए पहले अक्ष पढ़ें।" }
+    },
+    {
+      "id": "elec.ohm.ammeter_parallel",
+      "concept": "ohms_law",
+      "status": "draft",
+      "statement": { "en": "An ammeter is connected in parallel across the resistor, like a voltmeter.", "hi": "एमीटर को वोल्टमीटर की तरह प्रतिरोधक के आर-पार समानांतर में जोड़ते हैं।" },
+      "phrasings": [
+        "connect the ammeter across the resistor to measure current",
+        "ammeter ko parallel mein lagate hain",
+        "एमीटर को समानांतर में जोड़ते हैं"
+      ],
+      "probe": { "en": "An ammeter has almost zero resistance. What happens if you connect it across a resistor instead of in series?", "hi": "एमीटर का प्रतिरोध लगभग शून्य होता है। अगर उसे श्रेणी के बजाय प्रतिरोधक के आर-पार जोड़ दें तो क्या होगा?" },
+      "right_answer": "Almost all current goes through the ammeter: a short circuit that can damage it. It must be in series.",
+      "wrong_answer": "It shows the current through the resistor.",
+      "fix": { "en": "An ammeter counts the charge flowing through it, so the current must pass through it: in series. Its resistance is almost zero, so across a resistor it becomes a short circuit and a large current flows through the meter.", "hi": "एमीटर अपने में से बहने वाले आवेश को गिनता है, इसलिए धारा को उसमें से गुज़रना चाहिए: श्रेणी में। उसका प्रतिरोध लगभग शून्य है, तो प्रतिरोधक के आर-पार वह लघुपथ बन जाता है और मीटर से बहुत बड़ी धारा बहती है।" }
+    },
+
+    {
+      "id": "elec.res.thicker_more",
+      "concept": "resistance",
+      "status": "draft",
+      "statement": { "en": "A thicker wire has more resistance because there is more metal in the way.", "hi": "मोटे तार का प्रतिरोध ज़्यादा होता है क्योंकि रास्ते में ज़्यादा धातु होती है।" },
+      "phrasings": [
+        "thick wire blocks more current",
+        "mota wire zyada resistance deta hai",
+        "मोटा तार ज़्यादा रुकावट डालता है"
+      ],
+      "probe": { "en": "Why is the wire to an electric heater or AC thicker than the wire to a phone charger?", "hi": "इलेक्ट्रिक हीटर या AC का तार फ़ोन चार्जर के तार से मोटा क्यों होता है?" },
+      "right_answer": "A thicker wire has less resistance (R is inversely proportional to area), so it carries a large current without overheating.",
+      "wrong_answer": "To make it strong, or to slow down the current.",
+      "fix": { "en": "A thicker wire is like a wider road: more lanes for charge to flow. R = rho L / A, so doubling the cross-section area halves the resistance. That is why high-current appliances use thick wires.", "hi": "मोटा तार चौड़ी सड़क जैसा है: आवेश के बहने के लिए ज़्यादा लेन। R = ρL / A, यानी अनुप्रस्थ काट का क्षेत्रफल दोगुना करने पर प्रतिरोध आधा। इसीलिए ज़्यादा धारा वाले उपकरणों में मोटे तार लगते हैं।" }
+    },
+    {
+      "id": "elec.res.length_irrelevant",
+      "concept": "resistance",
+      "status": "draft",
+      "statement": { "en": "The length of a wire does not affect its resistance; only the material does.", "hi": "तार की लंबाई से प्रतिरोध पर असर नहीं पड़ता; सिर्फ़ पदार्थ से पड़ता है।" },
+      "phrasings": [
+        "copper has low resistance whatever its length",
+        "length se koi fark nahi padta, material important hai",
+        "लंबाई से कुछ नहीं होता"
+      ],
+      "probe": { "en": "You cut a nichrome wire into two equal halves. How does the resistance of one half compare with the whole wire?", "hi": "आप नाइक्रोम के तार को दो बराबर टुकड़ों में काटते हैं। एक टुकड़े का प्रतिरोध पूरे तार की तुलना में कितना है?" },
+      "right_answer": "Half. Resistance is proportional to length.",
+      "wrong_answer": "The same, because it is the same material.",
+      "fix": { "en": "Resistance depends on the material and on its shape. R = rho L / A: the longer the wire, the more collisions each electron has on the way, so half the length gives half the resistance.", "hi": "प्रतिरोध पदार्थ और उसके आकार दोनों पर निर्भर है। R = ρL / A: तार जितना लंबा, हर इलेक्ट्रॉन की रास्ते में उतनी ज़्यादा टक्करें, इसलिए आधी लंबाई का प्रतिरोध आधा।" }
+    },
+    {
+      "id": "elec.res.resistivity_same_as_resistance",
+      "concept": "resistance",
+      "status": "draft",
+      "statement": { "en": "Resistivity and resistance are the same thing, so stretching a wire changes its resistivity.", "hi": "प्रतिरोधकता और प्रतिरोध एक ही हैं, इसलिए तार खींचने पर उसकी प्रतिरोधकता बदल जाती है।" },
+      "phrasings": [
+        "resistivity changes when the wire is longer",
+        "resistivity aur resistance same hai",
+        "प्रतिरोधकता और प्रतिरोध एक ही चीज़"
+      ],
+      "probe": { "en": "A copper wire is stretched to twice its length. Which changes: its resistance, its resistivity, or both?", "hi": "ताँबे के तार को खींचकर दोगुना लंबा कर दिया। क्या बदलेगा: प्रतिरोध, प्रतिरोधकता, या दोनों?" },
+      "right_answer": "Only the resistance. Resistivity is a property of copper itself at a given temperature.",
+      "wrong_answer": "Both, or only the resistivity.",
+      "fix": { "en": "Resistivity (rho) belongs to the material: copper is copper, however you shape it. Resistance belongs to one particular wire and also depends on its length and thickness. Stretching changes the shape, so only R changes.", "hi": "प्रतिरोधकता (ρ) पदार्थ का गुण है: ताँबा ताँबा ही रहेगा, आकार कुछ भी हो। प्रतिरोध एक खास तार का होता है और उसकी लंबाई व मोटाई पर भी निर्भर करता है। खींचने से आकार बदलता है, तो सिर्फ़ R बदलता है।" }
+    },
+    {
+      "id": "elec.res.blocks_after_only",
+      "concept": "resistance",
+      "status": "draft",
+      "statement": { "en": "A resistor reduces current only in the wire after it.", "hi": "प्रतिरोधक सिर्फ़ अपने बाद वाले तार में धारा घटाता है।" },
+      "phrasings": [
+        "before the resistor the current is high, after it the current is low",
+        "resistor ke pehle zyada current, baad mein kam",
+        "प्रतिरोध के बाद करंट कम हो जाता है"
+      ],
+      "probe": { "en": "In a single loop with one resistor, an ammeter is placed before the resistor and another after it. Do they read the same?", "hi": "एक ही लूप में एक प्रतिरोधक है, एक एमीटर उसके पहले और एक बाद में लगा है। क्या दोनों एक जैसा पढ़ेंगे?" },
+      "right_answer": "Yes. The resistor lowers the current in the whole loop, equally everywhere.",
+      "wrong_answer": "No, the one after the resistor reads less.",
+      "fix": { "en": "A resistor sets the current for the whole loop, not just after itself. Charge cannot pile up anywhere, so whatever flows in one side flows out the other. Both ammeters read the same, lower value.", "hi": "प्रतिरोधक पूरे लूप की धारा तय करता है, सिर्फ़ अपने बाद की नहीं। आवेश कहीं जमा नहीं हो सकता, जितना एक तरफ़ से घुसता है उतना दूसरी तरफ़ से निकलता है। दोनों एमीटर एक जैसा, कम मान पढ़ते हैं।" }
+    },
+    {
+      "id": "elec.res.temperature_irrelevant",
+      "concept": "resistance",
+      "status": "draft",
+      "statement": { "en": "A metal wire's resistance stays the same when it gets hot.", "hi": "धातु के तार का प्रतिरोध गर्म होने पर भी वही रहता है।" },
+      "phrasings": [
+        "temperature does not change resistance",
+        "garam hone se resistance nahi badalta",
+        "गर्म होने से प्रतिरोध नहीं बदलता"
+      ],
+      "probe": { "en": "A bulb's filament has a resistance of about 40 ohm when cold, but much more when it glows. Why?", "hi": "बल्ब के तंतु का प्रतिरोध ठंडा होने पर लगभग 40 ओम होता है, पर जलते समय बहुत ज़्यादा। क्यों?" },
+      "right_answer": "Metal atoms vibrate more when hot, so electrons collide more and resistance rises.",
+      "wrong_answer": "It shouldn't change; the measurement is wrong.",
+      "fix": { "en": "In a hot metal the atoms vibrate harder, so free electrons collide with them more often. More collisions mean more resistance. A glowing filament can have ten times its cold resistance.", "hi": "गर्म धातु में परमाणु ज़्यादा कंपन करते हैं, तो मुक्त इलेक्ट्रॉन उनसे बार-बार टकराते हैं। ज़्यादा टक्कर मतलब ज़्यादा प्रतिरोध। जलते तंतु का प्रतिरोध ठंडे की तुलना में दस गुना तक हो सकता है।" }
+    },
+
+    {
+      "id": "elec.sp.parallel_adds",
+      "concept": "series_parallel",
+      "status": "draft",
+      "statement": { "en": "Adding a resistor in parallel increases the total resistance.", "hi": "समानांतर में प्रतिरोधक जोड़ने से कुल प्रतिरोध बढ़ता है।" },
+      "phrasings": [
+        "more resistors always means more resistance",
+        "zyada resistor lagao to resistance badhega",
+        "जितने ज़्यादा प्रतिरोध उतना ज़्यादा कुल प्रतिरोध"
+      ],
+      "probe": { "en": "Two 10 ohm resistors in parallel. Is the total more than 10 ohm, less, or exactly 10 ohm?", "hi": "दो 10 ओम के प्रतिरोधक समानांतर में हैं। कुल प्रतिरोध 10 ओम से ज़्यादा, कम, या ठीक 10 ओम?" },
+      "right_answer": "Less: 5 ohm. Each new parallel path gives the current another way through.",
+      "wrong_answer": "20 ohm, or more than 10 ohm.",
+      "fix": { "en": "In parallel each resistor is an extra path, like opening another ticket counter: more total flow for the same push. 1/R = 1/R1 + 1/R2, so two 10 ohm resistors in parallel give 5 ohm, less than either one.", "hi": "समानांतर में हर प्रतिरोधक एक नया रास्ता है, जैसे एक और टिकट खिड़की खोलना: उसी धक्के से ज़्यादा कुल बहाव। 1/R = 1/R1 + 1/R2, तो दो 10 ओम समानांतर में 5 ओम देते हैं, किसी एक से भी कम।" }
+    },
+    {
+      "id": "elec.sp.parallel_splits_equally",
+      "concept": "series_parallel",
+      "status": "draft",
+      "statement": { "en": "In parallel, current always splits equally between the branches.", "hi": "समानांतर में धारा हमेशा शाखाओं में बराबर बँटती है।" },
+      "phrasings": [
+        "current divides half and half in parallel",
+        "parallel mein current barabar batata hai",
+        "समानांतर में करंट आधा-आधा बँटता है"
+      ],
+      "probe": { "en": "A 2 ohm and a 4 ohm resistor are in parallel across 4 V. What current flows in each?", "hi": "2 ओम और 4 ओम के प्रतिरोधक 4 V के आर-पार समानांतर में हैं। हर एक में कितनी धारा बहेगी?" },
+      "right_answer": "2 A through the 2 ohm and 1 A through the 4 ohm. Same voltage, so more current goes through the smaller resistance.",
+      "wrong_answer": "The same current, 1.5 A each.",
+      "fix": { "en": "Parallel branches share the same voltage, not the same current. Each branch follows I = V / R on its own, so the branch with less resistance takes more current.", "hi": "समानांतर शाखाओं में विभवांतर बराबर होता है, धारा नहीं। हर शाखा अपने लिए I = V / R मानती है, तो कम प्रतिरोध वाली शाखा ज़्यादा धारा लेती है।" }
+    },
+    {
+      "id": "elec.sp.first_bulb_brighter",
+      "concept": "series_parallel",
+      "status": "draft",
+      "statement": { "en": "In series, the bulb nearest the battery glows brightest because it gets the current first.", "hi": "श्रेणी में बैटरी के सबसे पास वाला बल्ब सबसे तेज़ चमकता है क्योंकि धारा उसे पहले मिलती है।" },
+      "phrasings": [
+        "the first bulb takes the most current",
+        "pehla bulb zyada chamkega",
+        "पहला बल्ब सबसे तेज़ जलेगा"
+      ],
+      "probe": { "en": "Three identical bulbs are in series. Which one is brightest?", "hi": "तीन एक जैसे बल्ब श्रेणी में हैं। सबसे तेज़ कौन सा चमकेगा?" },
+      "right_answer": "All three are equally bright: same current through each, same resistance.",
+      "wrong_answer": "The first one, nearest the battery.",
+      "fix": { "en": "In series there is one path, so the same current passes through every bulb, in the same instant. Identical bulbs with the same current glow equally. Order in the line does not matter.", "hi": "श्रेणी में एक ही रास्ता होता है, तो एक ही धारा एक ही समय पर हर बल्ब से गुज़रती है। एक जैसे बल्ब, एक जैसी धारा, एक जैसी चमक। कतार में क्रम से फ़र्क नहीं पड़ता।" }
+    },
+    {
+      "id": "elec.sp.parallel_dims",
+      "concept": "series_parallel",
+      "status": "draft",
+      "statement": { "en": "Adding bulbs in parallel makes every bulb dimmer, because the battery's current is shared.", "hi": "समानांतर में बल्ब जोड़ने से हर बल्ब मद्धम होता है, क्योंकि बैटरी की धारा बँट जाती है।" },
+      "phrasings": [
+        "more bulbs in parallel share the current so each is dim",
+        "parallel mein zyada bulb lagao to sab dim",
+        "समानांतर में ज़्यादा बल्ब लगाने से सब धीमे"
+      ],
+      "probe": { "en": "One bulb is on a cell. You add an identical bulb in parallel. Ignoring the cell's own resistance, does the first bulb get dimmer?", "hi": "एक बल्ब सेल से जुड़ा है। आप एक जैसा दूसरा बल्ब समानांतर में जोड़ते हैं। सेल का अपना प्रतिरोध छोड़ दें, तो क्या पहला बल्ब मद्धम होगा?" },
+      "right_answer": "No. Each bulb still has the full cell voltage across it; the cell just supplies twice the total current.",
+      "wrong_answer": "Yes, both are dimmer because the current is shared.",
+      "fix": { "en": "Each parallel branch gets the full battery voltage, so each bulb glows as brightly as if it were alone. The battery supplies more total current and runs down faster. This is how your house is wired.", "hi": "हर समानांतर शाखा को बैटरी का पूरा विभवांतर मिलता है, तो हर बल्ब उतना ही चमकता है जितना अकेले। बैटरी कुल ज़्यादा धारा देती है और जल्दी ख़त्म होती है। आपके घर की वायरिंग ऐसे ही होती है।" }
+    },
+    {
+      "id": "elec.sp.house_in_series",
+      "concept": "series_parallel",
+      "status": "draft",
+      "statement": { "en": "Household appliances are connected in series.", "hi": "घर के उपकरण श्रेणी में जुड़े होते हैं।" },
+      "phrasings": [
+        "all the appliances in a house are in one line",
+        "ghar mein sab series mein hota hai",
+        "घर में सब श्रेणी में जुड़ा होता है"
+      ],
+      "probe": { "en": "When you switch off the fan, why does the light in the same room stay on?", "hi": "पंखा बंद करने पर उसी कमरे की लाइट जलती क्यों रहती है?" },
+      "right_answer": "Because they are in parallel: each has its own path and its own switch, and gets the full 220 V.",
+      "wrong_answer": "Because the switch only cuts the fan's wire.",
+      "fix": { "en": "Homes are wired in parallel. Each appliance gets the full 220 V, has its own switch, and works even when others are off. In series, one switch or one fused bulb would turn everything off.", "hi": "घरों की वायरिंग समानांतर में होती है। हर उपकरण को पूरा 220 V मिलता है, उसका अपना स्विच होता है, और दूसरे बंद हों तब भी वह चलता है। श्रेणी में एक स्विच या एक फ़्यूज़ बल्ब से सब बंद हो जाता।" }
+    },
+
+    {
+      "id": "elec.heat.power_is_energy",
+      "concept": "heating_effect",
+      "status": "draft",
+      "statement": { "en": "Power and energy are the same thing; kilowatt-hour is a unit of power.", "hi": "शक्ति और ऊर्जा एक ही चीज़ हैं; किलोवाट-घंटा शक्ति का मात्रक है।" },
+      "phrasings": [
+        "kWh measures the power of the appliance",
+        "power aur energy same hai",
+        "यूनिट मतलब शक्ति"
+      ],
+      "probe": { "en": "A 1000 W heater runs for 2 hours. How many units (kWh) does the meter count, and is that power or energy?", "hi": "1000 W का हीटर 2 घंटे चलता है। मीटर कितनी यूनिट (kWh) गिनेगा, और वह शक्ति है या ऊर्जा?" },
+      "right_answer": "2 kWh, which is energy: power multiplied by time.",
+      "wrong_answer": "1000 W, or 1 kWh, called power.",
+      "fix": { "en": "Power is the rate of using energy, in watts. Energy is power multiplied by time. 1 kW for 1 hour is 1 kWh, one 'unit' on the bill: 3.6 million joules.", "hi": "शक्ति ऊर्जा इस्तेमाल करने की दर है, वाट में। ऊर्जा = शक्ति गुणा समय। 1 kW, 1 घंटे तक = 1 kWh, बिल की एक 'यूनिट': 36 लाख जूल।" }
+    },
+    {
+      "id": "elec.heat.linear_in_current",
+      "concept": "heating_effect",
+      "status": "draft",
+      "statement": { "en": "Heat produced is proportional to current, so double the current gives double the heat.", "hi": "उत्पन्न ऊष्मा धारा के अनुपात में है, तो धारा दोगुनी करने पर ऊष्मा दोगुनी।" },
+      "phrasings": [
+        "twice the current makes twice the heat",
+        "current double to heat double",
+        "करंट दोगुना तो गर्मी दोगुनी"
+      ],
+      "probe": { "en": "The current through a fixed resistor doubles. By what factor does the heat produced each second change?", "hi": "किसी स्थिर प्रतिरोधक में धारा दोगुनी हो जाती है। हर सेकंड पैदा होने वाली ऊष्मा कितने गुना बदलेगी?" },
+      "right_answer": "Four times, because H = I squared R t.",
+      "wrong_answer": "Two times.",
+      "fix": { "en": "Joule's law: H = I squared times R times t. Heat goes with the square of the current, so twice the current gives four times the heat. That is why overloads heat wires so fast.", "hi": "जूल का नियम: H = I² × R × t। ऊष्मा धारा के वर्ग के साथ बढ़ती है, तो दोगुनी धारा से चार गुना ऊष्मा। इसीलिए ओवरलोड में तार इतनी जल्दी गर्म होते हैं।" }
+    },
+    {
+      "id": "elec.heat.higher_r_brighter_always",
+      "concept": "heating_effect",
+      "status": "draft",
+      "statement": { "en": "The bulb with higher resistance always glows brighter.", "hi": "ज़्यादा प्रतिरोध वाला बल्ब हमेशा ज़्यादा चमकता है।" },
+      "phrasings": [
+        "more resistance means more heat and more light",
+        "zyada resistance wala bulb zyada chamakta hai",
+        "ज़्यादा प्रतिरोध, ज़्यादा रोशनी"
+      ],
+      "probe": { "en": "A 60 W and a 100 W bulb are both plugged into 220 V sockets, in parallel. Which has more resistance, and which is brighter?", "hi": "60 W और 100 W के बल्ब दोनों 220 V के सॉकेट में, समानांतर में लगे हैं। किसका प्रतिरोध ज़्यादा है, और कौन ज़्यादा चमकता है?" },
+      "right_answer": "The 60 W bulb has more resistance, but the 100 W one is brighter: at the same voltage P = V squared / R.",
+      "wrong_answer": "The higher-resistance bulb is brighter.",
+      "fix": { "en": "It depends on how they are connected. In parallel, both get the same voltage, and P = V squared / R, so less resistance means more power. In series, both get the same current, and P = I squared R, so more resistance means more power.", "hi": "यह जोड़ने के तरीके पर निर्भर है। समानांतर में दोनों को बराबर विभवांतर मिलता है, और P = V² / R, तो कम प्रतिरोध मतलब ज़्यादा शक्ति। श्रेणी में दोनों में बराबर धारा होती है, और P = I² R, तो ज़्यादा प्रतिरोध मतलब ज़्यादा शक्ति।" }
+    },
+    {
+      "id": "elec.heat.fuse_high_melting",
+      "concept": "heating_effect",
+      "status": "draft",
+      "statement": { "en": "A good fuse wire has a high melting point and a thick wire, so it lasts longer.", "hi": "अच्छे फ़्यूज़ तार का गलनांक ऊँचा और तार मोटा होना चाहिए, ताकि वह ज़्यादा चले।" },
+      "phrasings": [
+        "use a thick strong wire as a fuse so it doesn't keep breaking",
+        "fuse ka wire mota hona chahiye",
+        "फ़्यूज़ उड़ता है तो मोटा तार लगा दो"
+      ],
+      "probe": { "en": "Your fuse keeps blowing, so someone replaces it with a thick copper wire. What is the danger?", "hi": "आपका फ़्यूज़ बार-बार उड़ता है, तो कोई उसकी जगह मोटा ताँबे का तार लगा देता है। ख़तरा क्या है?" },
+      "right_answer": "It will not melt on overload, so the house wiring overheats and can catch fire. A fuse must have a low melting point.",
+      "wrong_answer": "No danger; it just stops the fuse from blowing.",
+      "fix": { "en": "A fuse is meant to fail first. It is a thin wire with a low melting point, in series with the live wire. On overload it melts and breaks the circuit before the house wiring gets dangerously hot. A thick copper wire never melts, so it removes the protection.", "hi": "फ़्यूज़ को सबसे पहले टूटने के लिए बनाया जाता है। यह कम गलनांक वाला पतला तार है, जो विद्युन्मय तार के साथ श्रेणी में लगता है। ओवरलोड पर यह पिघलकर परिपथ तोड़ देता है, इससे पहले कि घर की वायरिंग ख़तरनाक रूप से गर्म हो। मोटा ताँबे का तार कभी नहीं पिघलता, तो सुरक्षा ख़त्म हो जाती है।" }
+    },
+    {
+      "id": "elec.heat.all_heat_wasted",
+      "concept": "heating_effect",
+      "status": "draft",
+      "statement": { "en": "The heating effect of current is always a waste and has no use.", "hi": "धारा का ऊष्मीय प्रभाव हमेशा बर्बादी है और उसका कोई उपयोग नहीं।" },
+      "phrasings": [
+        "heat in wires is only a loss",
+        "heating effect bas nuksaan hai",
+        "गर्मी पैदा होना सिर्फ़ नुकसान है"
+      ],
+      "probe": { "en": "Which three devices at home work because of the heating effect of current?", "hi": "घर के कौन से तीन उपकरण धारा के ऊष्मीय प्रभाव की वजह से काम करते हैं?" },
+      "right_answer": "Electric iron, toaster, heater or geyser, filament bulb, fuse.",
+      "wrong_answer": "None; heat is always wasted.",
+      "fix": { "en": "Heating is a loss in wires and motors, but it is the whole point of an iron, toaster, heater and fuse, and it makes a filament glow. The same H = I squared R t is useful or wasteful depending on where it happens.", "hi": "तारों और मोटरों में ऊष्मा नुकसान है, पर इस्त्री, टोस्टर, हीटर और फ़्यूज़ का काम ही यही है, और इसी से बल्ब का तंतु चमकता है। वही H = I² R t कहाँ हो रहा है, इस पर निर्भर करता है कि वह उपयोगी है या बर्बादी।" }
+    }
+  ]
+}
