@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { request } from 'node:http';
 import { startServer, call, groqJudgement } from './helpers/server.js';
 
 const GOOD = 'plants sunlight, carbon dioxide aur water se glucose banate hain aur oxygen release karte hain';
@@ -78,8 +79,18 @@ describe('routes, no keys (demo mode)', () => {
   test('POST /api/turn: invalid JSON is 400, oversized body is 413', async () => {
     const id = (await call(s.base, '/api/session', { json: {} })).body.id;
     assert.equal((await call(s.base, '/api/turn', { json: '{bad' })).status, 400);
-    const big = await call(s.base, '/api/turn', { json: { session: id, text: 'a '.repeat(1_100_000) } });
-    assert.equal(big.status, 413);
+    // Declare an oversized body but send only a few bytes. Uploading a real 2 MB body races the server,
+    // which answers 413 and closes the socket mid-upload (seen as ECONNRESET on Windows).
+    const status = await new Promise((resolve, reject) => {
+      const req = request(`${s.base}/api/turn`, { method: 'POST', headers: { 'content-type': 'application/json', 'content-length': 2_200_000 } }, (res) => {
+        res.resume();
+        req.destroy(); // the body is never finished; free the socket
+        resolve(res.statusCode);
+      });
+      req.on('error', reject);
+      req.write(`{"session":"${id}","text":"`);
+    });
+    assert.equal(status, 413);
   });
 
   test('POST /api/turn: empty text is a read-back, not an answer', async () => {
