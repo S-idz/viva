@@ -6,11 +6,12 @@ import json
 import logging
 from contextlib import asynccontextmanager
 from typing import Literal
+from uuid import UUID
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from pydantic import BaseModel, EmailStr, Field
 
-from . import auth, db, judge, judge_graph
+from . import auth, db, insights, judge, judge_graph
 from .config import settings
 from .lesson import make_lesson
 from .retrieval import search_as
@@ -75,6 +76,14 @@ class LessonIn(BaseModel):
     lang: Literal["en", "hi"] = "en"
 
 
+class LabelIn(BaseModel):
+    verdict: Literal["agree", "disagree"]
+    note: str = Field(default="", max_length=300)
+
+
+CHAPTER_RE = r"^[a-z_]{1,40}$"
+
+
 class VivaIn(BaseModel):
     chapter: str
     lang: Literal["en", "hi"]
@@ -135,7 +144,9 @@ async def save_viva(body: VivaIn, claims: dict = Depends(auth.current_claims)):
             "insert into public.vivas (student_id, chapter, lang, concept_score, words_score, stuck_concept, report) "
             "values (public.current_student_id(), %s, %s, %s, %s, %s, %s) returning id",
             (body.chapter, body.lang, body.concept_score, body.words_score, body.stuck_concept, json.dumps(body.report)))).fetchone()
-    return {"id": str(row["id"])}
+        # Same transaction: a viva is never saved without its diagnoses, or the other way round.
+        n = await insights.save_diagnoses(conn, row["id"], body.chapter, body.report)
+    return {"id": str(row["id"]), "diagnoses": n}
 
 
 @app.get("/vivas", dependencies=[api])
@@ -146,6 +157,26 @@ async def list_vivas(claims: dict = Depends(auth.current_claims)):
             "select v.id, s.nickname, v.chapter, v.lang, v.concept_score, v.words_score, v.stuck_concept, v.created_at "
             "from public.vivas v join public.students s on s.id = v.student_id order by v.created_at desc limit 100")).fetchall()
     return [{**r, "id": str(r["id"])} for r in rows]
+
+
+@app.get("/classes/{class_id}/heatmap", dependencies=[api])
+async def class_heatmap(class_id: UUID, chapter: str = Query(pattern=CHAPTER_RE), claims: dict = Depends(auth.current_claims)):
+    return await insights.heatmap(claims, str(class_id), chapter)
+
+
+@app.get("/classes/{class_id}/diagnoses", dependencies=[api])
+async def class_diagnoses(
+    class_id: UUID,
+    chapter: str = Query(pattern=CHAPTER_RE),
+    misconception: str | None = Query(default=None, max_length=80),
+    claims: dict = Depends(auth.current_claims),
+):
+    return await insights.list_diagnoses(claims, str(class_id), chapter, misconception)
+
+
+@app.put("/diagnoses/{diagnosis_id}/label", dependencies=[api])
+async def label_diagnosis(diagnosis_id: UUID, body: LabelIn, claims: dict = Depends(auth.current_claims)):
+    return await insights.label(claims, str(diagnosis_id), body.verdict, body.note)
 
 
 @app.post("/search", dependencies=[api])
