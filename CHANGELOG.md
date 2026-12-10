@@ -2,6 +2,25 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- ESLint for the Node app, browser client and tests (`npm run lint`).
+- Dependabot for the AI service's Python dependencies and Docker image.
+
+### Changed
+
+- `@anthropic-ai/sdk` updated to 1.19.
+
+### Fixed
+
+- A test that checks English questions contain no Hinglish could never fail: its regular expression held literal backspace characters instead of word boundaries.
+
+### Security
+
+- Low-severity advisory in `minimatch` (pulled in by `@fastify/static`) resolved; `npm audit` reports 0 vulnerabilities.
+
 ## [0.2.0] - 2026-12-10
 
 ### Added
