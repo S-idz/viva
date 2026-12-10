@@ -51,9 +51,9 @@ Market sizing:
 
 Nobody combines a spoken open explanation, prerequisite descent, Indian code-mix and two scores for school subjects. We claim to be "first for Indian school students", not "a new assessment idea".
 
-## v0 scope
+## First release scope (Round 2)
 
-| In v0 | Not in v0 |
+| In the first release | Not in the first release |
 |---|---|
 | One chapter (Photosynthesis, 7 concepts) | More chapters, other subjects |
 | Hindi / English / Hinglish | Certified Bengali, Marathi, others (the recogniser supports them; we haven't tested them) |
