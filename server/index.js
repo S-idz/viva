@@ -13,6 +13,7 @@ import { judge, debriefLine, judgeProvider } from './examiner.js';
 import { newState, step, currentQuestion, examinerLine, report, validateChapter, conceptName } from './viva.js';
 import { loc, pickLang, forSpeech } from './i18n.js';
 import { aiEnabled, aiJudge, aiCall, asUser, setSession, clearSession } from './ai.js';
+import { loadBank, toCandidate } from './misconceptions.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -22,6 +23,7 @@ const CHAPTERS = new Map();
 for (const f of readdirSync(join(root, 'content')).filter((name) => name.endsWith('.json'))) {
   const chapter = JSON.parse(readFileSync(join(root, 'content', f), 'utf8'));
   validateChapter(chapter);
+  chapter.bank = loadBank(root, chapter); // empty when the chapter has no bank: no diagnosis, same viva
   if (CHAPTERS.has(chapter.id)) throw new Error(`content/${f}: duplicate chapter id "${chapter.id}"`);
   CHAPTERS.set(chapter.id, chapter);
 }
@@ -184,6 +186,26 @@ app.post('/api/turn', { preHandler: rateLimit('turn') }, async (req, reply) => {
   }
 });
 
+// What the judge marks this answer against. Normally the current concept, with its misconception
+// candidates. During a probe, the probe's own answer key, so "solid" means the wrong idea is gone.
+function judgeTarget(chapter, state) {
+  const probing = state.probe && chapter.bank.get(state.probe.id);
+  if (probing) {
+    const concept = chapter.nodes.find((n) => n.id === probing.concept);
+    return {
+      phase: 'apply',
+      candidates: [toCandidate(probing)],
+      node: {
+        id: probing.concept,
+        name: concept?.name ?? probing.concept,
+        core: `${probing.right_answer} A student who believes "${probing.statement.en}" would instead say: ${probing.wrong_answer}`,
+      },
+    };
+  }
+  const node = chapter.nodes.find((n) => n.id === state.cur.id);
+  return { node, phase: state.cur.phase, candidates: chapter.bank.pool(node.id) };
+}
+
 async function runTurn(req, reply, session, { text, audio, t0, ms }) {
   const chapter = CHAPTERS.get(session.chapter);
   const state = session.state;
@@ -202,7 +224,7 @@ async function runTurn(req, reply, session, { text, audio, t0, ms }) {
   }
   text = (text || '').trim().slice(0, 2000);
 
-  const node = chapter.nodes.find((n) => n.id === state.cur.id);
+  const { node, phase, candidates } = judgeTarget(chapter, state);
   const question = currentQuestion(chapter, state);
   const recent = getTurns(session.id).slice(-2); // the judge reads only the last two turns
   addTurn(session.id, 'student', text, node.id, stt && { language: stt.language, confidence: stt.confidence });
@@ -210,10 +232,10 @@ async function runTurn(req, reply, session, { text, audio, t0, ms }) {
   // judge() never throws: on timeout (JUDGE_TIMEOUT_MS) or provider error it returns the keyword
   // fallback with source 'fallback' and a fallback_reason, which is logged below.
   const t1 = performance.now();
-  // v2: the AI service's judge graph first (second opinion on 'missing'); its own judge if that fails.
+  // The AI service's judge graph first (diagnosis + second opinion); the server's own judge if that fails.
   const judgement =
-    (text && (await aiJudge({ node, phase: state.cur.phase, question, transcript: text, recent }))) ||
-    (await judge({ chapter, node, phase: state.cur.phase, question, transcript: text, recent }));
+    (text && (await aiJudge({ node, phase, question, transcript: text, recent, candidates }))) ||
+    (await judge({ chapter, node, phase, question, transcript: text, recent }));
   ms.judge = Math.round(performance.now() - t1);
 
   const result = step(chapter, state, judgement);
@@ -238,6 +260,10 @@ async function runTurn(req, reply, session, { text, audio, t0, ms }) {
     evidence: judgement.evidence,
     source: judgement.source,
     uncertain: judgement.uncertain,
+    uncertain_reason: judgement.uncertain_reason,
+    misconception: judgement.misconception_id,
+    confidence: judgement.confidence,
+    quote: judgement.evidence_quote,
     fallback_reason: judgement.fallback_reason,
     kind: result.kind,
   });

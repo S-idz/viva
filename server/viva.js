@@ -6,11 +6,20 @@
 // explain ok, apply missing -> concept shaky ("can say it, can't use it"), descend
 // both ok                   -> concept solid, prerequisites counted as solid without asking
 // The stuck point is the deepest missing concept.
+//
+// Diagnosis (chapters with a misconception bank, judged by the AI service): when the judge names a known
+// wrong idea with evidence, the examiner asks that idea's discriminating probe once, then resumes. The
+// probe answer confirms the wrong idea (shaky/missing) or clears it (solid). Probes are authored content,
+// never model-written, and capped per viva so diagnosis cannot eat the student's time.
 
 import { lines, loc, pickLang } from './i18n.js';
+import { text } from './misconceptions.js';
 
 export const MAX_ANSWERS = Math.max(3, Number(process.env.VIVA_MAX_ANSWERS) || 18); // viva length: answers before the result screen
 const MAX_RETRIES = 2; // read-backs or redirects on one question before we count it as missing
+export const MAX_PROBES = 3; // misconception probes per viva
+const MAX_NOVEL = 10; // unlisted wrong ideas kept for teacher review
+const SUBSTANTIVE = new Set(['solid', 'shaky', 'missing']);
 
 export function newState(chapter, lang = 'en') {
   return {
@@ -25,6 +34,10 @@ export function newState(chapter, lang = 'en') {
     answers: 0,
     retries: 0,
     done: false,
+    misconceptions: {}, // id -> { concept, status: suspected|confirmed|cleared, quote, probe_quote }
+    novel: [], // wrong ideas the bank does not list: { concept, quote, missing_idea }
+    probe: null, // { id } while a misconception probe is waiting for its answer
+    probes: 0,
   };
 }
 
@@ -60,6 +73,8 @@ export function validateChapter(chapter) {
 }
 
 export function currentQuestion(chapter, state) {
+  const probing = state.probe && chapter.bank?.get(state.probe.id);
+  if (probing) return text(probing, 'probe', state.lang);
   const n = node(chapter, state.cur.id);
   return loc(n, state.cur.phase === 'explain' ? 'explain_q' : 'apply_probe', state.lang);
 }
@@ -94,9 +109,12 @@ export function step(chapter, state, judgement) {
     return { kind: !judgement.heard_clearly || assessment === 'unclear' ? 'readback' : 'redirect' };
   }
 
+  if (state.probe) return resolveProbe(chapter, state, judgement);
+
   state.answers += 1;
   state.retries = 0;
   const id = state.cur.id;
+  const suspect = noteMisconception(chapter, state, judgement, id);
   const s = (state.status[id] ||= { explain: null, apply: null, final: null, words: [], evidence: [] });
   const a = OK.has(assessment) ? assessment : 'missing'; // dont_know, exhausted retries -> missing
   s[state.cur.phase] = a;
@@ -144,7 +162,56 @@ export function step(chapter, state, judgement) {
     state.done = true;
     return { kind: 'finish' };
   }
+  if (suspect && (state.probes ?? 0) < MAX_PROBES) {
+    state.probe = { id: suspect };
+    state.probes = (state.probes ?? 0) + 1;
+    return { kind: 'diagnose', transition };
+  }
   return { kind: 'next', transition };
+}
+
+// Records what the judge diagnosed. Returns the bank id worth probing, or null. A low-confidence or
+// uncertain diagnosis is never recorded: we only act on wrong ideas the student's own words show.
+function noteMisconception(chapter, state, judgement, conceptId) {
+  const bank = chapter.bank;
+  if (!bank?.size || !SUBSTANTIVE.has(judgement.assessment) || judgement.confidence === 'low' || judgement.uncertain) return null;
+  state.misconceptions ??= {};
+  state.novel ??= [];
+  const id = judgement.misconception_id;
+  if (id === 'novel') {
+    if (judgement.evidence_quote && state.novel.length < MAX_NOVEL) {
+      state.novel.push({ concept: conceptId, quote: judgement.evidence_quote, missing_idea: judgement.missing_idea || '' });
+    }
+    return null;
+  }
+  const m = bank.get(id);
+  if (!m || state.misconceptions[id]) return null;
+  state.misconceptions[id] = { concept: m.concept, status: 'suspected', quote: judgement.evidence_quote || '', probe_quote: '' };
+  return id;
+}
+
+// The answer to a probe. Its verdict settles the wrong idea; the concept's own score was already recorded.
+function resolveProbe(chapter, state, judgement) {
+  const m = state.misconceptions?.[state.probe.id];
+  const a = judgement.assessment;
+  if (m) {
+    // "pata nahi" or an exhausted read-back says nothing either way: the idea stays suspected.
+    m.status = a === 'solid' ? 'cleared' : a === 'shaky' || a === 'missing' ? 'confirmed' : 'suspected';
+    if (m.status === 'confirmed') m.probe_quote = judgement.evidence_quote || '';
+  }
+  state.probe = null;
+  state.answers += 1;
+  state.retries = 0;
+  if (state.answers >= MAX_ANSWERS) {
+    const cur = state.status[state.cur.id];
+    if (cur && !cur.final) {
+      cur.final = finalOf(cur);
+      state.order.push(state.cur.id);
+    }
+    state.done = true;
+    return { kind: 'finish' };
+  }
+  return { kind: 'next', transition: 'resume' };
 }
 
 function finalOf(s) {
@@ -192,6 +259,8 @@ export function report(chapter, state) {
     concept: Math.round(concept),
     words: Math.round(wordsScore),
     stuck: stuck ? { id: stuck, name: conceptName(chapter, stuck, state.lang) } : null,
+    misconceptions: misconceptionReport(chapter, state),
+    novel: state.novel ?? [],
     chain: chapter.nodes.map((n) => ({
       id: n.id,
       name: loc(n, 'name', state.lang),
@@ -200,6 +269,28 @@ export function report(chapter, state) {
       evidence: state.status[n.id]?.evidence ?? [],
     })),
   };
+}
+
+const RANK = { confirmed: 0, suspected: 1, cleared: 2 };
+
+// Named wrong ideas for the report, most certain first. Statement and fix are authored bank text.
+function misconceptionReport(chapter, state) {
+  const bank = chapter.bank;
+  if (!bank) return [];
+  return Object.entries(state.misconceptions ?? {})
+    .map(([id, m]) => [bank.get(id), m])
+    .filter(([e]) => e)
+    .map(([e, m]) => ({
+      id: e.id,
+      concept: e.concept,
+      concept_name: conceptName(chapter, e.concept, state.lang),
+      status: m.status,
+      statement: text(e, 'statement', state.lang),
+      quote: m.quote,
+      probe_quote: m.probe_quote,
+      fix: text(e, 'fix', state.lang),
+    }))
+    .sort((a, b) => RANK[a.status] - RANK[b.status]);
 }
 
 // The examiner's next line. Acknowledgements and read-backs come from code, never from the model,
@@ -212,6 +303,7 @@ export function examinerLine(chapter, state, result, judgement, transcript = '')
   }
   if (result.kind === 'redirect') return `${L.redirect} ${currentQuestion(chapter, state)}`;
   if (result.kind === 'probe') return L.probe;
+  if (result.kind === 'diagnose') return [L.ack, L.probeIntro, currentQuestion(chapter, state)].join(' ');
   const ack = judgement.assessment === 'dont_know' ? L.ackDontKnow : judgement.assessment ? L.ack : '';
   const t = L.transitions[result.transition] || '';
   return [ack, t, currentQuestion(chapter, state)].filter(Boolean).join(' ');

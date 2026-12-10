@@ -31,9 +31,10 @@ function fetchAi(path, { method, body, token, timeoutMs }) {
   });
 }
 
-// Judge through the AI service's graph. Returns a judgement in the Node shape, or null so the caller
-// uses its own judge (keyword fallback) instead.
-export async function aiJudge({ node, phase, question, transcript, recent }) {
+// Judge and diagnose through the AI service's graph. `candidates` are the misconception-bank entries
+// the answer may show (server/misconceptions.js). Returns a judgement in the Node shape, or null so the
+// caller uses its own judge (keyword fallback) instead.
+export async function aiJudge({ node, phase, question, transcript, recent, candidates = [] }) {
   if (!aiEnabled()) return null;
   try {
     const { ok, data } = await aiCall('/judge', {
@@ -43,11 +44,12 @@ export async function aiJudge({ node, phase, question, transcript, recent }) {
         question,
         transcript,
         recent: recent.map((t) => ({ role: t.role, text: t.text })),
+        candidates,
       },
       timeoutMs: 12_000,
     });
     if (!ok || !data.verdict) return null;
-    return { ...data.verdict, source: `ai:${data.source}`, uncertain: data.uncertain };
+    return { ...data.verdict, source: `ai:${data.source}`, uncertain: data.uncertain, uncertain_reason: data.reason ?? null };
   } catch {
     return null;
   }
