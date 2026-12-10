@@ -45,6 +45,42 @@
       <span data-t="begin"></span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
+    <section id="account" class="card account" hidden>
+      <div id="signedOut">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" id="tabStudent" aria-selected="true" data-t="student"></button>
+          <button type="button" role="tab" id="tabTeacher" aria-selected="false" data-t="teacher"></button>
+        </div>
+        <form id="joinForm" class="form">
+          <input id="joinCode" required maxlength="6" autocapitalize="characters" autocomplete="off" data-t-placeholder="codePh">
+          <input id="joinNick" required maxlength="30" autocomplete="nickname" data-t-placeholder="nickPh">
+          <input id="joinPin" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" data-t-placeholder="pinPh">
+          <button class="secondary" data-t="join"></button>
+          <small class="fine" data-t="joinNote"></small>
+        </form>
+        <form id="teacherForm" class="form" hidden>
+          <input id="tEmail" type="email" required autocomplete="email" data-t-placeholder="emailPh">
+          <input id="tPass" type="password" required minlength="8" autocomplete="current-password" data-t-placeholder="passPh">
+          <div class="row">
+            <button class="secondary" data-t="signIn"></button>
+            <button type="button" id="tSignup" class="ghost" data-t="signUp"></button>
+          </div>
+        </form>
+      </div>
+      <div id="signedIn" hidden>
+        <div class="row between"><b id="whoami"></b><button type="button" id="signOut" class="ghost" data-t="signOut"></button></div>
+        <div id="teacherPanel" hidden>
+          <form id="classForm" class="row">
+            <input id="className" required maxlength="80" data-t-placeholder="classPh">
+            <button class="secondary" data-t="createClass"></button>
+          </form>
+          <ul id="classList" class="list"></ul>
+        </div>
+        <div class="label" data-t="history"></div>
+        <ul id="history" class="list"></ul>
+      </div>
+      <p id="accountMsg" class="fine" aria-live="polite"></p>
+    </section>
     <section class="how">
       <h2 class="label" data-t="howTitle"></h2>
       <ol class="steps">
@@ -127,6 +163,13 @@
         </ul>
       </div>
       <ol id="chain" class="chain"></ol>
+    </section>
+    <section id="lessonCard" class="card lesson-card" hidden>
+      <div class="label" data-t="lesson"></div>
+      <button type="button" id="learn" class="secondary" data-t="learn"></button>
+      <p id="lessonText" class="debrief"></p>
+      <ol id="practice" class="practice"></ol>
+      <p id="lessonSrc" class="fine"></p>
     </section>
     <button id="again" class="primary"><span data-t="again"></span></button>
   </main>

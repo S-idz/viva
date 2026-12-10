@@ -42,6 +42,14 @@ const STR = {
     feedback: 'Examiner’s feedback', map: 'Concept map', badge: 'Hardest',
     solid: 'Strong', assumed: 'Strong (not asked, follows from above)', shaky: 'Weak', missing: 'Gap', not_reached: 'Not asked',
     again: 'Try again',
+    student: 'Student', teacher: 'Teacher or parent',
+    codePh: 'Class code (6 letters)', nickPh: 'Nickname', pinPh: '4-digit PIN', join: 'Join class',
+    joinNote: 'No email or phone needed. Remember your PIN: you need it on another device.',
+    emailPh: 'Email', passPh: 'Password (8+ characters)', signIn: 'Sign in', signUp: 'Create account', signOut: 'Sign out',
+    classPh: 'New class name, e.g. 10A', createClass: 'Create', history: 'Past vivas', noHistory: 'No vivas yet.',
+    hello: (n) => `Hi, ${n}`, classCode: 'code', checkEmail: 'Check your email to confirm the account, then sign in.',
+    lesson: '2-minute lesson', learn: 'Learn the hardest topic', learning: 'Writing your lesson…',
+    sources: (s) => `From Viva's checked notes: ${s}`,
   },
   hi: {
     pill: 'कक्षा 9–10 · विज्ञान',
@@ -74,6 +82,14 @@ const STR = {
     feedback: 'परीक्षक की राय', map: 'विषयों का नक्शा', badge: 'सबसे मुश्किल',
     solid: 'पक्का', assumed: 'पक्का (पूछा नहीं, ऊपर के जवाब से माना)', shaky: 'कच्चा', missing: 'कमी', not_reached: 'पूछा नहीं',
     again: 'फिर से करें',
+    student: 'विद्यार्थी', teacher: 'शिक्षक या अभिभावक',
+    codePh: 'क्लास कोड (6 अक्षर)', nickPh: 'उपनाम', pinPh: '4 अंकों का पिन', join: 'क्लास से जुड़ें',
+    joinNote: 'ईमेल या फ़ोन नंबर की ज़रूरत नहीं। अपना पिन याद रखिए: दूसरे डिवाइस पर इसकी ज़रूरत होगी।',
+    emailPh: 'ईमेल', passPh: 'पासवर्ड (कम से कम 8 अक्षर)', signIn: 'साइन इन', signUp: 'खाता बनाएँ', signOut: 'साइन आउट',
+    classPh: 'नई क्लास का नाम, जैसे 10A', createClass: 'बनाएँ', history: 'पिछले वाइवा', noHistory: 'अभी कोई वाइवा नहीं।',
+    hello: (n) => `नमस्ते, ${n}`, classCode: 'कोड', checkEmail: 'खाता पक्का करने के लिए अपना ईमेल देखिए, फिर साइन इन कीजिए।',
+    lesson: '2 मिनट का पाठ', learn: 'सबसे मुश्किल विषय सीखें', learning: 'आपका पाठ तैयार हो रहा है…',
+    sources: (s) => `Viva के जाँचे हुए नोट्स से: ${s}`,
   },
 };
 const storage = {
@@ -155,6 +171,7 @@ async function init() {
     o.dataset.hi = c.title_hi || c.title;
     $('chapter').append(o);
   }
+  setupAccount();
   const k = health.keys;
   if (!k.stt || !k.judge) {
     banner(`Key not set: ${k.stt ? '' : 'speech-to-text (GROQ_API_KEY), so answers are typed. '}${k.judge ? '' : 'Judge (GROQ_API_KEY), so demo mode scores answers by keywords.'}`);
@@ -176,6 +193,103 @@ async function api(path, options) {
     throw err;
   }
   return data;
+}
+
+// ---- accounts (v2; shown only when the server has the AI service) ----
+let me = { role: null };
+const post = (path, body) => api(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+const accMsg = (m) => { $('accountMsg').textContent = m || ''; };
+const li = (main, sub) => {
+  const el = document.createElement('li');
+  el.append(main);
+  if (sub) { const s = document.createElement('small'); s.textContent = sub; el.append(s); }
+  return el;
+};
+
+async function setupAccount() {
+  me = await api('/api/me').catch(() => ({ accounts: false }));
+  if (!me.accounts) return;
+  $('account').hidden = false;
+  const tab = (teacher) => {
+    $('tabStudent').setAttribute('aria-selected', String(!teacher));
+    $('tabTeacher').setAttribute('aria-selected', String(teacher));
+    $('joinForm').hidden = teacher;
+    $('teacherForm').hidden = !teacher;
+    accMsg('');
+  };
+  $('tabStudent').onclick = () => tab(false);
+  $('tabTeacher').onclick = () => tab(true);
+  const run = (fn) => async (e) => {
+    e?.preventDefault();
+    accMsg('');
+    try { await fn(); } catch (err) { accMsg(err.message); }
+  };
+  $('joinForm').onsubmit = run(async () => {
+    await post('/api/auth/join', { code: $('joinCode').value, nickname: $('joinNick').value, pin: $('joinPin').value });
+    await refreshAccount();
+  });
+  $('teacherForm').onsubmit = run(async () => {
+    await post('/api/auth/login', { email: $('tEmail').value, password: $('tPass').value });
+    await refreshAccount();
+  });
+  $('tSignup').onclick = run(async () => {
+    if (!$('teacherForm').reportValidity()) return;
+    const r = await post('/api/auth/signup', { email: $('tEmail').value, password: $('tPass').value });
+    if (r.confirm) return accMsg(t('checkEmail'));
+    await refreshAccount();
+  });
+  $('signOut').onclick = run(async () => { await post('/api/auth/logout', {}); await refreshAccount(); });
+  $('classForm').onsubmit = run(async () => {
+    await post('/api/classes', { name: $('className').value });
+    $('className').value = '';
+    await refreshAccount();
+  });
+  renderAccount();
+}
+
+async function refreshAccount() {
+  me = await api('/api/me').catch(() => ({ accounts: true, role: null }));
+  renderAccount();
+}
+
+async function renderAccount() {
+  const signed = Boolean(me.role);
+  $('signedOut').hidden = signed;
+  $('signedIn').hidden = !signed;
+  if (!signed) return;
+  $('whoami').textContent = t('hello', me.role === 'teacher' ? me.email : me.nickname);
+  $('teacherPanel').hidden = me.role !== 'teacher';
+  if (me.role === 'teacher') {
+    $('classList').replaceChildren(...(me.classes || []).map((c) => {
+      const code = document.createElement('code');
+      code.textContent = c.code;
+      return li(c.name, `${t('classCode')} `).appendChild(code).parentElement;
+    }));
+  }
+  const vivas = await api('/api/vivas').catch(() => []);
+  $('history').replaceChildren(...(vivas.length ? vivas.slice(0, 20).map((v) => li(
+    `${me.role === 'teacher' ? `${v.nickname} · ` : ''}${v.chapter} · ${v.concept_score}/10, ${v.words_score}/10`,
+    new Date(v.created_at).toLocaleDateString(),
+  )) : [li(t('noHistory'))]));
+}
+
+async function learn(rep) {
+  $('learn').disabled = true;
+  $('lessonText').textContent = t('learning');
+  try {
+    const r = await post('/api/lesson', { chapter: session.chapter, concept: rep.stuck.id, lang });
+    if (r.refused) {
+      $('lessonText').textContent = r.reason;
+      return;
+    }
+    $('lessonText').textContent = r.lesson;
+    $('practice').replaceChildren(...r.practice.map((q) => { const el = document.createElement('li'); el.textContent = q; return el; }));
+    $('lessonSrc').textContent = t('sources', r.sources.map((s) => `${s.concept} (${s.kind})`).join(', '));
+    examinerSays(r.lesson, r.audio, null, () => {});
+  } catch (err) {
+    $('lessonText').textContent = t('error', err.message);
+    $('learn').disabled = false;
+  }
 }
 
 function banner(msg) {
@@ -521,6 +635,8 @@ function showResult(rep, debrief) {
   $('stuck').textContent = rep.stuck ? t('stuck', rep.stuck.name) : t('noGap');
   $('stuck').classList.toggle('clear', !rep.stuck);
   $('debrief').textContent = debrief;
+  $('lessonCard').hidden = !(rep.stuck && me.role === 'student');
+  $('learn').onclick = () => learn(rep);
   const label = (st) => t(st) ?? st;
   // The server sends the chain in concept-graph order (parent before its prerequisites), so keep
   // that order and indent by depth; sorting by depth would split prerequisites from their parent.
