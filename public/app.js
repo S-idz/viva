@@ -58,7 +58,7 @@ const STR = {
     heatEmpty: 'No vivas on this chapter yet.',
     heatCounts: (c, s, n) => `${c} of ${n} confirmed${s ? `, ${s} possible` : ''}`,
     labels: (a, d) => (a || d ? ` · you agreed ${a}, disagreed ${d}` : ''),
-    evidence: (s) => `What students said: ${s}`,
+    evidence: 'What students said',
     agree: 'Agree', disagree: 'Disagree', noEvidence: 'No quotes recorded.',
   },
   hi: {
@@ -104,11 +104,11 @@ const STR = {
     youSaidQ: (q) => `आपने कहा: “${q}”`,
     misconceptions: 'गलत धारणाएँ', close: 'बंद करें',
     heatTitle: (c, ch) => `${c} · ${ch}`,
-    heatSummary: (n, novel) => `${n} विद्यार्थियों का आकलन हुआ।${novel ? ` ${novel} जवाबों में ऐसी गलत धारणा जो हमारी सूची में नहीं है।` : ''}`,
+    heatSummary: (n, novel) => `${n} ${n === 1 ? 'विद्यार्थी' : 'विद्यार्थियों'} का आकलन हुआ।${novel ? ` ${novel} ${novel === 1 ? 'जवाब' : 'जवाबों'} में ऐसी गलत धारणा है जो हमारी सूची में नहीं है।` : ''}`,
     heatEmpty: 'इस अध्याय पर अभी कोई वाइवा नहीं।',
     heatCounts: (c, s, n) => `${n} में से ${c} में पुष्टि${s ? `, ${s} संभावित` : ''}`,
     labels: (a, d) => (a || d ? ` · आप सहमत ${a}, असहमत ${d}` : ''),
-    evidence: (s) => `विद्यार्थियों ने क्या कहा: ${s}`,
+    evidence: 'विद्यार्थियों ने क्या कहा',
     agree: 'सहमत', disagree: 'असहमत', noEvidence: 'कोई उद्धरण दर्ज नहीं।',
   },
 };
@@ -132,6 +132,11 @@ function applyLang(next) {
   $('talk').setAttribute('aria-label', t('hold'));
   if (!$('talk').classList.contains('rec')) $('talkLabel').textContent = t('hold');
   for (const o of $('chapter').options) o.textContent = lang === 'hi' ? o.dataset.hi : o.dataset.en;
+  // Account lines are built in code, not data-t: rebuild them. An open heatmap closes (reopen = new language).
+  if (me.role) {
+    $('heatmap').hidden = true;
+    renderAccount();
+  }
 }
 
 // "Viva" is the English word (वाइवा); Hindi voices otherwise say "विवाह" (marriage).
@@ -140,6 +145,7 @@ const forSpeech = (text) => String(text).replace(/\bviva\b/gi, lang === 'hi' ? '
 const player = $('player');
 let health = { keys: {}, chapters: [] };
 let session = null;
+let me = { role: null }; // the signed-in account (declared here: applyLang() reads it at start-up)
 let stream = null;
 let recorder = null;
 let chunks = [];
@@ -215,8 +221,7 @@ async function api(path, options) {
   return data;
 }
 
-// ---- accounts (v2; shown only when the server has the AI service) ----
-let me = { role: null };
+// ---- accounts (shown only when the server has the AI service) ----
 const post = (path, body) => api(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
 const accMsg = (m) => { $('accountMsg').textContent = m || ''; };
 const li = (main, sub) => {
@@ -344,7 +349,7 @@ async function showEvidence(cls, chapter, row) {
   const qs = `chapter=${encodeURIComponent(chapter.id)}&misconception=${encodeURIComponent(row.misconception_id)}`;
   const list = await api(`/api/classes/${encodeURIComponent(cls.id)}/diagnoses?${qs}`);
   $('evidence').hidden = false;
-  $('evidenceTitle').textContent = t('evidence', row.statement);
+  $('evidenceTitle').textContent = t('evidence');
   const quoted = list.filter((d) => d.quote);
   $('evidenceList').replaceChildren(...(quoted.length ? quoted.map((d) => {
     const item = document.createElement('li');
