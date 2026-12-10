@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, v2]
   pull_request:
   workflow_dispatch:
 
@@ -62,3 +62,38 @@ jobs:
       - name: Container logs
         if: always()
         run: docker logs viva || true
+
+  ai:
+    name: AI service (lint, tests, RLS against local Supabase, retrieval eval)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ai
+    env:
+      CF_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - name: Unit tests (no network)
+        run: uv run pytest -q
+      - uses: supabase/setup-cli@v1
+      - name: Start local Supabase (applies migrations)
+        working-directory: .
+        run: npx supabase start -x studio,imgproxy,realtime,storage-api,edge-runtime,logflare,vector,supavisor,mailpit
+      - name: Integration tests (auth, PIN lockout, Row Level Security)
+        run: |
+          eval "$(npx supabase status -o env | sed 's/^/export /')"
+          SUPABASE_URL="$API_URL" SUPABASE_ANON_KEY="$ANON_KEY" DATABASE_URL="$DB_URL" uv run pytest -q tests/test_auth_rls.py
+      - name: Retrieval eval (needs Cloudflare secrets for bge-m3)
+        if: env.CF_ID != ''
+        env:
+          EMBED_PROVIDER: cloudflare
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          eval "$(npx supabase status -o env | sed 's/^/export /')"
+          export DATABASE_URL="$DB_URL"
+          uv run python -m scripts.ingest
+          uv run python -m scripts.eval_retrieval --min-hybrid-recall3 0.8

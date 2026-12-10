@@ -22,6 +22,49 @@ Optional upgrades, each overriding the free path when set: `ELEVENLABS_API_KEY` 
 On a phone, the mic needs HTTPS: `cloudflared tunnel --url http://localhost:3000` and open the printed link.
 Behind a tunnel or proxy, set `TRUST_PROXY=1` so per-IP rate limits see the real client. For another host port, add a `compose.override.yml` (see the comment in `docker-compose.yml`).
 
+## v2: accounts, retrieval and the AI service (branch `v2`)
+
+v2 adds a Python AI service (`ai/`) next to the Node app. Node keeps the screens and voice; Python does auth, retrieval, grounded lessons and judging. With `AI_URL` unset, the app behaves exactly as v1.
+
+```
+Phone browser ── Node/Fastify (screens, voice, httpOnly session cookies)
+                    │ x-internal-token + user's Supabase JWT
+                 FastAPI viva-ai ── LangGraph judge (Groq gpt-oss-120b, second opinion gpt-oss-20b / Claude)
+                    │               hybrid retrieval → grounded 2-minute lesson
+                 Supabase Postgres: Auth, Row Level Security, pgvector (bge-m3, 1024 dims)
+```
+
+- **Accounts without a child's email.** A teacher or parent signs up (Supabase Auth). Students join with a class code, nickname and 4-digit PIN; the server checks the PIN (scrypt, lockout after 5 wrong tries), then opens an anonymous Supabase session and links it to the student. India's DPDP rules need verifiable parental consent for under-18s, so the adult holds the account.
+- **Row Level Security does the access control.** The AI service runs user queries as Supabase's `authenticated` role with the caller's verified JWT claims, so Postgres itself returns only a student's own vivas, or a teacher's own classes. PIN hashes sit in a table no signed-in user can read. Tested in `ai/tests/test_auth_rls.py`.
+- **Hybrid retrieval.** Our own concept notes (`content/notes/`, English, checked against NCERT, not copied) are split into core idea, common misconception and worked example, embedded with **bge-m3** (multilingual) and searched with Postgres full text + pgvector HNSW, merged by Reciprocal Rank Fusion (Supabase's pattern) in one SQL function.
+- **Grounded lessons.** After a viva, a signed-in student gets a 2-minute lesson on the stuck concept, written only from retrieved notes; it must cite them, uncited output is rejected, and an empty search refuses instead of guessing.
+- **Judge as a LangGraph graph.** One model judges; a `shaky`/`missing` verdict (the ones that send a student down to easier concepts) gets an independent second judge. If they disagree on whether the idea is missing, the examiner asks the student to say more instead of scoring a coin flip. Routing stays in code.
+
+### Measured (1 Dec 2026, local)
+
+| | Result |
+|---|---|
+| Retrieval, 60 questions (20 English, 20 Hindi, 20 Hinglish) against English notes: right concept in top 3 | **hybrid 98%**, vector 95%, keyword 60% (keyword: 0% on Hindi) |
+| Retrieval, top-1 / MRR, all 60 | hybrid 0.82 / 0.90 |
+| Judge vs hand labels, 40 synthetic answers (Python graph, Groq) | **90.0% accuracy, Cohen's kappa 0.86** |
+| Auth + RLS integration tests | 7/7 (student isolation, teacher isolation, PIN lockout, device switch) |
+| End-to-end through the Node app (`scripts/e2e-v2.mjs`) | teacher → class → student join → viva → history → lesson → RLS check: all pass |
+
+Full tables: `ai/eval/retrieval.md`, `ai/eval/judge.md`. Test questions and answers are synthetic and written by us; no real students yet. The judge eval uses the chapter as it was when the answers were labelled (`test/fixtures/judge-eval-chapter.json`).
+
+### Run v2 locally
+
+```bash
+npx supabase start                       # Postgres + Auth + pgvector in Docker; applies supabase/migrations
+ollama pull bge-m3                       # or EMBED_PROVIDER=cloudflare with Workers AI keys
+cd ai && uv sync
+# ai/.env: SUPABASE_URL, SUPABASE_ANON_KEY, DATABASE_URL from `npx supabase status -o env`
+uv run python -m scripts.ingest          # notes -> chunks + embeddings
+uv run python -m app                     # AI service on :8000
+cd .. && AI_URL=http://127.0.0.1:8000 npm start
+```
+Tests: `cd ai && uv run pytest` (offline unit tests; RLS tests run when local Supabase is configured). Evals: `uv run python -m scripts.eval_retrieval`, `uv run python -m scripts.eval_judge`.
+
 ## The examiner is an agent loop
 
 Every turn runs the same four-step loop: **hear → judge → plan → speak**. The LLM handles only the step that needs language understanding (judging an answer). The planning step is deterministic code over a concept graph, so the agent is predictable, testable without keys, and cheap.
