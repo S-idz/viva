@@ -3,6 +3,19 @@
   "version": "0.2.0",
   "private": true,
   "description": "A spoken science viva for Class 9-10 students that finds the exact wrong idea behind an answer, in English, Hindi or Hinglish",
+  "keywords": [
+    "education",
+    "voice",
+    "speech-to-text",
+    "llm",
+    "misconceptions",
+    "hindi",
+    "india"
+  ],
+  "homepage": "https://github.com/S-idz/viva#readme",
+  "bugs": {
+    "url": "https://github.com/S-idz/viva/issues"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -15,6 +28,7 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env server/index.js",
     "test": "node --test \"test/**/*.test.js\"",
+    "lint": "eslint .",
     "smoke": "node scripts/smoke.mjs",
     "eval:judge": "node --env-file=.env scripts/eval-judge.mjs",
     "stats": "node scripts/stats.mjs",
@@ -22,9 +36,14 @@
     "e2e:diagnosis": "node scripts/e2e-diagnosis.mjs"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.14.0",
+    "@anthropic-ai/sdk": "^1.19.0",
     "@fastify/multipart": "^10.1.9",
     "@fastify/static": "^11.0.0",
     "fastify": "^5.12.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0"
   }
 }

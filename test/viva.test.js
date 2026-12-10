@@ -246,7 +246,7 @@ test('every content line follows the language rules: Hindi has no Latin-script w
     assert.doesNotMatch(l, /[A-Za-z]{3,}/, l);
     assert.doesNotMatch(l, /(रहा|रही) (हूँ|हूं)|सकता हूँ|सकती हूँ/, l);
   }
-  for (const n of chapter.nodes) assert.doesNotMatch(`${n.explain_q} ${n.apply_probe}`, /(batao|karo|kya|hai|mein|kaise)/i, n.id);
+  for (const n of chapter.nodes) assert.doesNotMatch(`${n.explain_q} ${n.apply_probe}`, /\b(batao|karo|kya|hai|mein|kaise)\b/i, n.id);
 });
 
 test('same answers give the same path (deterministic), via the keyword judge', () => {

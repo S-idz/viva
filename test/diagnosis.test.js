@@ -15,7 +15,6 @@ const load = () => {
   return chapter;
 };
 const USED_UP = 'elec.circuit.current_used_up';
-const ONE_WIRE = 'elec.circuit.one_wire_enough';
 const j = (assessment, extra = {}) => ({ heard_clearly: true, assessment, words_score: 3, evidence: assessment, confidence: 'high', misconception_id: 'none', ...extra });
 const named = (assessment, id, quote = 'current kha leta hai') => j(assessment, { misconception_id: id, evidence_quote: quote });
 
