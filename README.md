@@ -40,6 +40,26 @@ Phone browser ── Node/Fastify (screens, voice, httpOnly session cookies)
 - **Grounded lessons.** After a viva, a signed-in student gets a 2-minute lesson on the stuck concept, written only from retrieved notes; it must cite them, uncited output is rejected, and an empty search refuses instead of guessing.
 - **Judge as a LangGraph graph.** One model judges; a `shaky`/`missing` verdict (the ones that send a student down to easier concepts) gets an independent second judge. If they disagree on whether the idea is missing, the examiner asks the student to say more instead of scoring a coin flip. Routing stays in code.
 
+## v3: naming the wrong idea (misconception diagnosis)
+
+v2 finds *where* understanding stops. v3 says *what the wrong idea is*: "You think current gets used up in the bulb."
+
+```
+answer ─► retrieve ─► judge ─► validate ─► engine (code) ─► probe ─► confirm / clear ─► report + fix
+          BM25 over   names a   id must be   confident +       authored   solid = cleared
+          the bank,   bank id,  offered;     evidenced only;   question   shaky/missing =
+          <= 8 shown  quote,    quote must   max 3 per viva               confirmed
+                      confidence be in the transcript
+```
+
+- **Misconception bank** (`content/misconceptions/electricity.json`): 35 named wrong ideas, 5 per concept, from physics-education research (Shipstone; McDermott and Shaffer). Each has student phrasings (English, Hinglish, Hindi), one *discriminating probe* whose answer differs between the wrong idea and the right one, and an authored fix in English and Hindi. All marked `draft` until a teacher verifies them. `test/misconceptions.test.js` enforces completeness.
+- **Retrieve, then judge.** The server sends the concept's candidates plus its prerequisites' (a wrong idea often sits one level down). `ai/app/diagnose.py` narrows them with BM25, always keeping the current concept's own entries, and the judge picks one, `novel`, or `none`.
+- **The model is checked, not trusted.** An id that was not offered is rejected. The evidence quote must appear word for word in the transcript, or it is dropped. A named wrong idea with no evidence is marked low confidence and never acted on. Two judges naming different wrong ideas means the examiner asks again instead of guessing.
+- **Code routes, content speaks.** Probe questions and fixes are authored text, never generated, so a child only ever hears checked content. Probes are capped at 3 per viva. Chapters without a bank run exactly as before.
+- **Report.** The result screen and spoken debrief show each confirmed wrong idea with the student's own words as evidence, plus its fix. Wrong ideas the bank does not list are kept as `novel` for teacher review: the start of a teacher-labelled dataset.
+
+Evals: `ai/scripts/eval_diagnose.py` (unseen synthetic answers plus correct-answer controls; `--offline` for retrieval only, run in CI). Results: `ai/eval/diagnose.md`.
+
 ### Measured (1 Dec 2026, local)
 
 | | Result |
@@ -124,7 +144,9 @@ npm run eval:judge                # judge vs 40 hand-labelled answers (needs GRO
 | Path | What |
 |---|---|
 | `server/index.js` | Fastify routes: `/api/health`, `/api/session`, `/api/turn`, `/api/session/:id` (report; transcripts only with `x-admin-token`) |
-| `server/viva.js` | Viva engine: explain → apply, prerequisite descent, stuck point, scores |
+| `server/viva.js` | Viva engine: explain → apply, prerequisite descent, stuck point, scores, misconception probe → confirm/clear |
+| `server/misconceptions.js` | Misconception bank: load and validate at boot, candidate pool per concept |
+| `ai/app/diagnose.py` | BM25 candidate retrieval and the evidence-quote check (pure, no I/O) |
 | `server/examiner.js` | Judge (Claude or Groq) + keyword fallback + spoken debrief |
 | `server/speech.js` | Speech-to-text (Sarvam or Groq Whisper) and Sarvam TTS |
 | `server/db.js` | SQLite via built-in `node:sqlite` |
