@@ -46,7 +46,7 @@ Phone browser ── Node/Fastify (screens, voice, httpOnly session cookies)
 |---|---|
 | Retrieval, 60 questions (20 English, 20 Hindi, 20 Hinglish) against English notes: right concept in top 3 | **hybrid 98%**, vector 95%, keyword 60% (keyword: 0% on Hindi) |
 | Retrieval, top-1 / MRR, all 60 | hybrid 0.82 / 0.90 |
-| Judge vs hand labels, 40 synthetic answers (Python graph, Groq) | **90.0% accuracy, Cohen's kappa 0.86** |
+| Judge vs hand labels, 40 synthetic answers (Python graph, Groq) | **90.0% accuracy** (verdict in the accepted set). Kappa is being re-measured on single-label cases only; the earlier 0.86 used a method that inflated it. |
 | Auth + RLS integration tests | 7/7 (student isolation, teacher isolation, PIN lockout, device switch) |
 | End-to-end through the Node app (`scripts/e2e-v2.mjs`) | teacher → class → student join → viva → history → lesson → RLS check: all pass |
 
@@ -123,7 +123,7 @@ npm run eval:judge                # judge vs 40 hand-labelled answers (needs GRO
 
 | Path | What |
 |---|---|
-| `server/index.js` | Fastify routes: `/api/health`, `/api/session`, `/api/turn`, `/api/session/:id` |
+| `server/index.js` | Fastify routes: `/api/health`, `/api/session`, `/api/turn`, `/api/session/:id` (report; transcripts only with `x-admin-token`) |
 | `server/viva.js` | Viva engine: explain → apply, prerequisite descent, stuck point, scores |
 | `server/examiner.js` | Judge (Claude or Groq) + keyword fallback + spoken debrief |
 | `server/speech.js` | Speech-to-text (Sarvam or Groq Whisper) and Sarvam TTS |
