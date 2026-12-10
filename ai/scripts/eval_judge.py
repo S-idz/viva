@@ -1,6 +1,8 @@
 """Judge eval over test/fixtures/judge-eval.json (the same 40 synthetic answers the Node eval uses).
-Reports accuracy (verdict in the accepted set) and Cohen's kappa against the first accepted label,
-plus how often the second opinion marked a verdict uncertain. Writes ai/eval/judge.md.
+Reports lenient accuracy (verdict in the accepted set) over all cases, and exact accuracy plus Cohen's
+kappa over only the cases with exactly one accepted label, comparing the raw verdict to that label.
+Multi-label cases are never relabelled to the gold value (that inflated the old 0.86 kappa).
+Also reports how often the second opinion marked a verdict uncertain. Writes ai/eval/judge.md.
 
 Usage: uv run python -m scripts.eval_judge [--pace 9] [--min-accuracy 0.85]
 """
@@ -41,17 +43,20 @@ async def main(pace: float, min_accuracy: float | None) -> None:
         failed += got == "none"
         uncertain += out["uncertain"]
         ok += got in c["expect"]
-        gold.append(c["expect"][0])
-        pred.append(c["expect"][0] if got in c["expect"] else got)  # any accepted label counts as agreement
+        if len(c["expect"]) == 1:  # kappa needs one unambiguous gold label per case
+            gold.append(c["expect"][0])
+            pred.append(got)
         print(f"{i + 1:2}/{len(CASES)} {c['id']:32} expect={'/'.join(c['expect']):18} got={got}{' (uncertain)' if out['uncertain'] else ''}")
         if pace and i < len(CASES) - 1:
             await asyncio.sleep(pace)
     acc, kappa = ok / len(CASES), cohen_kappa(gold, pred)
+    exact = sum(g == p for g, p in zip(gold, pred, strict=True)) / len(gold)
     report = (
         f"# Judge eval ({len(CASES)} synthetic answers, labels by hand)\n\n"
         f"| Metric | Value |\n|---|---|\n"
-        f"| Accuracy (verdict in accepted set) | {acc:.1%} |\n"
-        f"| Cohen's kappa vs hand labels | {kappa:.2f} |\n"
+        f"| Accuracy, all {len(CASES)} cases (verdict in accepted set) | {acc:.1%} |\n"
+        f"| Accuracy, {len(gold)} single-label cases (exact) | {exact:.1%} |\n"
+        f"| Cohen's kappa, {len(gold)} single-label cases | {kappa:.2f} |\n"
         f"| Marked uncertain by second opinion | {uncertain} |\n"
         f"| No model verdict (keyword fallback in app) | {failed} |\n"
     )
