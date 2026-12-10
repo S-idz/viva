@@ -156,6 +156,18 @@ describe('routes, no keys (demo mode)', () => {
     }
   });
 
+  test('GET /api/session/:id: transcripts need the operator token', async () => {
+    const id = (await call(s.base, '/api/session', { json: {} })).body.id;
+    await call(s.base, '/api/turn', { json: { session: id, text: 'my private answer' } });
+    for (const token of [undefined, '', 'wrong-token-of-any-len']) {
+      const r = await call(s.base, `/api/session/${id}`, { headers: { 'x-admin-token': token ?? '' } });
+      assert.equal(r.status, 200);
+      assert.ok(r.body.report, 'report is still served');
+      assert.equal(r.body.turns, undefined, `token ${JSON.stringify(token)}`);
+      assert.ok(!r.text.includes('my private answer'));
+    }
+  });
+
   test('GET /api/session/:id: turns never leak across sessions', async () => {
     const a = (await call(s.base, '/api/session', { json: {} })).body.id;
     const b = (await call(s.base, '/api/session', { json: {} })).body.id;

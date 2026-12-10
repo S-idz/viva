@@ -1,7 +1,7 @@
 import Fastify from 'fastify';
 import multipart from '@fastify/multipart';
 import fastifyStatic from '@fastify/static';
-import { randomUUID } from 'node:crypto';
+import { randomUUID, timingSafeEqual } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
@@ -322,12 +322,21 @@ app.post('/api/lesson', async (req, reply) => {
   return { ...r.data, audio: r.data.refused ? null : await voice(r.data.lesson, lang) };
 });
 
+// The session id is a capability (random UUID) for the report only. Transcripts are a child's own words,
+// so they go to the operator alone: header x-admin-token must match ADMIN_TOKEN (unset = never served).
+const isAdmin = (req) => {
+  const want = process.env.ADMIN_TOKEN || '';
+  const got = String(req.headers['x-admin-token'] || '');
+  return want.length > 0 && got.length === want.length && timingSafeEqual(Buffer.from(got), Buffer.from(want));
+};
+
 app.get('/api/session/:id', async (req, reply) => {
   const s = getSession(req.params.id);
   if (!s) return reply.code(404).send({ error: 'session not found' });
   const chapter = CHAPTERS.get(s.chapter);
   if (!chapter) return reply.code(410).send({ error: 'chapter no longer available' });
-  return { id: s.id, done: s.state.done, report: report(chapter, s.state), turns: getTurns(s.id) };
+  const body = { id: s.id, done: s.state.done, report: report(chapter, s.state) };
+  return isAdmin(req) ? { ...body, turns: getTurns(s.id) } : body;
 });
 
 // Graceful shutdown: `docker compose down` sends SIGTERM. Finish in-flight turns, then close the DB,

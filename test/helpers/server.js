@@ -10,11 +10,14 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const KEYS = ['GROQ_API_KEY', 'SARVAM_API_KEY', 'ANTHROPIC_API_KEY', 'TTS_SPEAKER', 'DB_PATH', 'PORT'];
 
+// Tests read transcripts as the operator; one test checks they stay hidden without this header.
+export const TEST_ADMIN_TOKEN = 'test-admin-token';
+
 export function cleanEnv(extra = {}) {
   const env = { ...process.env };
   for (const k of KEYS) delete env[k];
   for (const k of Object.keys(env)) if (k.startsWith('NODE_TEST')) delete env[k]; // the server is not a test file
-  return { ...env, LOG_LEVEL: 'info', ...extra };
+  return { ...env, LOG_LEVEL: 'info', ADMIN_TOKEN: TEST_ADMIN_TOKEN, ...extra };
 }
 
 export async function startServer({ env = {}, mock = null } = {}) {
@@ -75,7 +78,7 @@ export async function startServer({ env = {}, mock = null } = {}) {
 
 // fetch wrapper: returns { status, body } with body parsed as JSON when possible.
 export async function call(base, path, { method, json, form, headers } = {}) {
-  const init = { method: method || (json !== undefined || form ? 'POST' : 'GET'), headers: { ...headers } };
+  const init = { method: method || (json !== undefined || form ? 'POST' : 'GET'), headers: { 'x-admin-token': TEST_ADMIN_TOKEN, ...headers } };
   if (json !== undefined) {
     init.headers['content-type'] = 'application/json';
     init.body = typeof json === 'string' ? json : JSON.stringify(json);
