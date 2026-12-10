@@ -89,8 +89,22 @@ def select_candidates(transcript: str, concept_id: str, pool: Sequence[C]) -> li
     return (own + others)[:MAX_CANDIDATES]
 
 
+_ELLIPSIS = re.compile(r"\.{3,}|…")
+MIN_FRAGMENT_WORDS = 2
+
+
 def quote_in_transcript(quote: str, transcript: str) -> bool:
-    """True if the quote, after normalisation, appears word-for-word in the transcript. A model that
-    paraphrases or invents a quote fails this check, and its quote is dropped."""
-    q = normalise(quote)
-    return bool(q) and f" {q} " in f" {normalise(transcript)} "
+    """True if the quote appears word-for-word in the transcript, after normalisation. A quote elided
+    with "..." passes only if every fragment has 2+ words and the fragments appear in order. A model
+    that paraphrases or invents any part of a quote fails, and its quote is dropped."""
+    fragments = [normalise(f) for f in _ELLIPSIS.split(quote or "")]
+    fragments = [f for f in fragments if f]
+    if not fragments or (len(fragments) > 1 and any(len(f.split()) < MIN_FRAGMENT_WORDS for f in fragments)):
+        return False
+    hay, pos = f" {normalise(transcript)} ", 0
+    for f in fragments:
+        i = hay.find(f" {f} ", pos)
+        if i < 0:
+            return False
+        pos = i + len(f) + 1
+    return True

@@ -59,6 +59,16 @@ def test_quote_check():
     assert not diagnose.quote_in_transcript("", t)
 
 
+def test_elided_quote_needs_every_fragment_in_order():
+    t = "Battery se current nikalta hai, bulb usme se kuch le leta hai, aur bacha hua current wapas jaata hai."
+    assert diagnose.quote_in_transcript("bulb usme se kuch le leta hai ... bacha hua current wapas jaata hai", t)
+    assert diagnose.quote_in_transcript("bulb usme se…bacha hua current", t)
+    assert not diagnose.quote_in_transcript("bacha hua current ... bulb usme se", t), "out of order"
+    assert not diagnose.quote_in_transcript("bulb usme se ... current gets eaten", t), "one fragment invented"
+    assert not diagnose.quote_in_transcript("bulb ... current", t), "one-word fragments prove nothing"
+    assert not diagnose.quote_in_transcript("...", t)
+
+
 def test_hindi_full_stop_is_punctuation_not_part_of_a_word():
     assert diagnose.tokens("धारा खर्च होती है।") == diagnose.tokens("धारा खर्च होती है")
     assert diagnose.quote_in_transcript("धारा खर्च होती है", "बल्ब में धारा खर्च होती है। फिर कम आती है॥")
