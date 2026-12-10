@@ -18,3 +18,18 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    ignore:
+      # Stay on Node LTS lines; move to the next LTS by hand.
+      - dependency-name: node
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: uv
+    directory: /ai
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: docker
+    directory: /ai
+    schedule:
+      interval: monthly
