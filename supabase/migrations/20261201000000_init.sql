@@ -1,4 +1,4 @@
--- Viva v2 schema: teachers own classes, students join a class with a code + nickname + PIN,
+-- Viva schema: teachers own classes, students join a class with a code + nickname + PIN,
 -- vivas are saved per student, and concept notes are stored as chunks for hybrid search.
 -- Row Level Security is on for every table: the database itself decides who can read what.
 

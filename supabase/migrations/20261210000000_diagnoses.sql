@@ -1,9 +1,9 @@
--- Viva v3: named misconceptions per viva, teacher labels on them, and the class heatmap.
+-- Named misconceptions per viva, teacher labels on them, and the class heatmap.
 --
 -- diagnoses          one row per wrong idea named in a viva, written in the same transaction as the viva.
 --                    Normalised out of vivas.report so the heatmap is an indexed GROUP BY, not a JSON scan.
 -- diagnosis_labels   a teacher's one-tap verdict on a diagnosis: the labelled data that later calibrates
---                    and trains our own judge (round3/plan-v3.md section 3).
+--                    and trains our own judge.
 -- class_heatmap()    per class and chapter: how many students hold each wrong idea. SECURITY INVOKER, so
 --                    RLS applies and a teacher can only ever aggregate their own classes.
 

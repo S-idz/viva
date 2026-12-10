@@ -307,7 +307,7 @@ app.post('/api/metric', async (req, reply) => {
 
 app.get('/api/stats', async () => metricStats());
 
-// ---------- v2: accounts, history and lessons (proxied to the AI service; on only when AI_URL is set) ----------
+// ---------- Accounts, history and lessons (proxied to the AI service; on only when AI_URL is set) ----------
 
 const fromAi = (reply, r) => reply.code(r.status).send(r.ok ? r.data : { error: r.data?.detail?.[0]?.msg || r.data?.detail || r.data?.error || 'request failed' });
 const needAi = (reply) => reply.code(404).send({ error: 'accounts are not enabled on this server' });
@@ -337,7 +337,7 @@ app.get('/api/me', async (req, reply) => {
 app.post('/api/classes', async (req, reply) => (aiEnabled() ? fromAi(reply, await asUser(req, reply, '/classes', { body: req.body || {} })) : needAi(reply)));
 app.get('/api/vivas', async (req, reply) => (aiEnabled() ? fromAi(reply, await asUser(req, reply, '/vivas', { method: 'GET' })) : needAi(reply)));
 
-// ---------- v3: the teacher's class heatmap and one-tap labels ----------
+// ---------- The teacher's class heatmap and one-tap labels ----------
 // IDs are checked before they go into the AI service's URL path, so a crafted id cannot reach another
 // endpoint. Access control itself is Row Level Security in Postgres (supabase/migrations).
 

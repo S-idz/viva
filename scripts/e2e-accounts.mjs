@@ -1,7 +1,7 @@
-// End-to-end check of v2 through the Node app: teacher signs up and creates a class, a student joins
+// End-to-end check of accounts through the Node app: teacher signs up and creates a class, a student joins
 // with code + nickname + PIN, runs a typed viva to the end, sees it in their history, gets a grounded
 // lesson; the teacher sees the viva; another class's teacher doesn't.
-// Usage: node scripts/e2e-v2.mjs [http://localhost:3100]
+// Usage: node scripts/e2e-accounts.mjs [http://localhost:3100]
 const BASE = process.argv[2] || 'http://localhost:3100';
 
 function client() {
@@ -69,4 +69,4 @@ check((await other('/api/vivas')).length === 0, "another teacher sees none of th
 
 await student('/api/auth/logout', {});
 check((await student('/api/me')).role === null, 'logout clears the session');
-console.log('\nall v2 end-to-end checks passed');
+console.log('\nall accounts end-to-end checks passed');

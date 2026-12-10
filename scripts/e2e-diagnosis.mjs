@@ -1,8 +1,8 @@
-// End-to-end check of v3 (misconception diagnosis) through the Node app, against the real AI service,
+// End-to-end check of misconception diagnosis through the Node app, against the real AI service,
 // a real judge model and local Supabase: a student's answer shows a known wrong idea, the examiner
 // probes it, the report names it with the student's words, and the teacher sees it on the class
 // heatmap, labels it, and another teacher cannot see any of it.
-// Usage: node scripts/e2e-v3.mjs [http://localhost:3100]
+// Usage: node scripts/e2e-diagnosis.mjs [http://localhost:3100]
 const BASE = process.argv[2] || 'http://localhost:3100';
 const USED_UP = 'elec.circuit.current_used_up';
 
@@ -78,4 +78,4 @@ check((await other(`/api/classes/${cls.id}/heatmap?chapter=electricity`)).status
 check((await other(`/api/diagnoses/${evidence[0].id}/label`, { verdict: 'disagree' }, 'PUT')).status === 404, 'nor label its diagnoses');
 check((await student(`/api/classes/${cls.id}/heatmap?chapter=electricity`)).status === 403, 'a student cannot open the heatmap');
 
-console.log('\nall v3 end-to-end checks passed');
+console.log('\nall diagnosis end-to-end checks passed');

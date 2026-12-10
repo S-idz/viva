@@ -1,4 +1,4 @@
-# Render Blueprint for Viva v2: the Node app (screens, voice) and the Python AI service.
+# Render Blueprint for Viva: the Node app (screens, voice) and the Python AI service.
 # Data, auth and vectors live in Supabase (create the project, then run `npx supabase db push`).
 # Secrets are marked sync: false: fill them in the Render dashboard, never in this file.
 services:

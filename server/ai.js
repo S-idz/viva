@@ -1,4 +1,4 @@
-// Client for the Python AI service (ai/). Off unless AI_URL is set, so v1 behaviour, the demo mode
+// Client for the Python AI service (ai/). Off unless AI_URL is set, so the standalone app, the demo mode
 // and the Node tests are unchanged without it. Auth tokens from Supabase live in httpOnly cookies;
 // the browser never sees them.
 
