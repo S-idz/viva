@@ -1,0 +1,41 @@
+{
+  "chapter": "photosynthesis",
+  "note": "Viva's own revision notes, written for retrieval. Checked against NCERT Class 10 Science, Chapter 'Life Processes'; not copied from it.",
+  "concepts": {
+    "photosynthesis": {
+      "core": "Photosynthesis is how green plants make their own food. Using sunlight, carbon dioxide from the air and water from the soil, they make glucose and give out oxygen. It happens in three events: chlorophyll absorbs light energy; that light energy is changed into chemical energy and water is split into hydrogen and oxygen; and carbon dioxide is reduced to carbohydrate (glucose). The three events need not happen one straight after another.",
+      "misconception": "Common wrong idea: plants get their food from the soil. The soil gives water and minerals, but the food (glucose) is made in the leaves from carbon dioxide and water. Another mistake: the oxygen released comes from carbon dioxide. It actually comes from splitting water.",
+      "example": "Worked example: desert plants such as cacti open their stomata at night, take in carbon dioxide and store it as an acid. In the day, with stomata closed to save water, they use that stored carbon dioxide and sunlight to make food."
+    },
+    "light_chlorophyll": {
+      "core": "Chlorophyll is the green pigment inside chloroplasts, mostly in leaf cells. Its job is to absorb light energy. Without chlorophyll, the light cannot be captured, so photosynthesis cannot take place in that part of the leaf. The captured light energy is then used to split water into hydrogen and oxygen.",
+      "misconception": "Common wrong idea: any part of a plant can make food as long as it gets sunlight. Only parts with chlorophyll can. Another mistake: chlorophyll is food that the plant eats. It is a pigment that traps light, not food.",
+      "example": "Worked example: a variegated leaf (green and white patches) is kept in sunlight, then tested with iodine. Only the green parts turn blue-black, showing starch; the white parts have no chlorophyll, so no photosynthesis and no starch."
+    },
+    "energy_conversion": {
+      "core": "Energy cannot be made or destroyed; it only changes form. In photosynthesis, light energy from the Sun is changed into chemical energy stored in the bonds of glucose. Later, in respiration, the plant (or an animal that eats it) breaks down glucose and releases that stored energy for life processes.",
+      "misconception": "Common wrong idea: the plant creates energy. It only converts light energy into chemical energy. Another mistake: sunlight becomes glucose. Sunlight provides the energy; the glucose is built from carbon dioxide and water.",
+      "example": "Worked example: a solar cell changes light energy into electrical energy; a leaf changes light energy into chemical energy. When you eat a mango, the energy you get was once sunlight captured by the mango tree's leaves."
+    },
+    "co2_entry": {
+      "core": "Carbon dioxide enters the leaf through stomata, tiny pores mostly on the lower surface of leaves. Each stoma is surrounded by two guard cells that open and close it. Stomata open when the guard cells take in water and swell, and close when they lose water. Through the same pores, oxygen and water vapour leave the leaf.",
+      "misconception": "Common wrong idea: carbon dioxide enters through the roots. Roots take in water and minerals; carbon dioxide comes from the air through stomata. Another mistake: stomata are always open. Plants close them to avoid losing water, for example on a hot afternoon.",
+      "example": "Worked example: if the lower surface of a leaf is coated with vaseline, its stomata are blocked, carbon dioxide cannot enter, and that leaf makes much less starch than an uncoated leaf."
+    },
+    "diffusion": {
+      "core": "Diffusion is the movement of molecules from a region where they are more concentrated to a region where they are less concentrated. It happens on its own, without the cell spending energy. Inside a leaf, carbon dioxide is used up by photosynthesis, so its concentration inside stays lower than in the air outside, and more carbon dioxide keeps diffusing in through the stomata.",
+      "misconception": "Common wrong idea: the plant sucks in carbon dioxide or pumps it in using energy. Gas exchange in leaves is diffusion, driven only by the concentration difference. Another mistake: diffusion goes from low to high concentration. It always goes from high to low.",
+      "example": "Worked example: the smell of incense spreads across a room without any fan, from where it is strong to where it is weak. Carbon dioxide spreads into a leaf the same way, because the leaf keeps using it up."
+    },
+    "water_transport": {
+      "core": "Roots absorb water and minerals from the soil. Xylem vessels, a continuous set of tubes, carry this water up through the stem to the leaves. Transpiration, the loss of water vapour from the leaves through stomata, creates a pull that draws the water column upward from the roots. Phloem is a different tissue; it carries food from the leaves to other parts.",
+      "misconception": "Common wrong idea: phloem carries water. Xylem carries water and minerals; phloem carries food. Another mistake: water rises only because roots push it. In tall plants the main force is the pull from transpiration at the leaves.",
+      "example": "Worked example: put a white flower or a celery stalk in water with red ink. After a few hours the veins turn red, showing the path the water took up the xylem."
+    },
+    "food_storage": {
+      "core": "The glucose a leaf makes is used for energy, and the extra is changed into starch and stored. Starch is the storage form of food in plants, found in leaves, roots, stems and seeds. To test a leaf for photosynthesis, boil it in water, then in alcohol to remove chlorophyll, rinse it and add iodine solution: parts with starch turn blue-black.",
+      "misconception": "Common wrong idea: the iodine test detects glucose. Iodine detects starch, not glucose. Another mistake: you can skip boiling the leaf in alcohol. The green chlorophyll would hide the colour change, so it must be removed first.",
+      "example": "Worked example: a potted plant is kept in the dark for three days to use up its starch, then one leaf is half covered with black paper and kept in sunlight. With the iodine test, only the uncovered part turns blue-black, showing light is needed to make starch."
+    }
+  }
+}

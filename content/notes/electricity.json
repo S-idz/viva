@@ -1,0 +1,41 @@
+{
+  "chapter": "electricity",
+  "note": "Viva's own revision notes, written for retrieval. Checked against NCERT Class 10 Science, Chapter 'Electricity'; not copied from it.",
+  "concepts": {
+    "circuit": {
+      "core": "A circuit is a closed loop: a cell, connecting wires, a switch and a device such as a bulb. The cell keeps a potential difference between its two ends, and that pushes charges round the loop. If the switch is open or a wire is broken, the loop is incomplete and no current flows anywhere in it. How much current flows depends on two things: the push from the cell (voltage) and the total resistance of the loop, I = V / R.",
+      "misconception": "Common wrong idea: current gets used up by the bulb, so less current comes back to the cell. In fact the same current flows all the way round a simple series loop. What the bulb uses is energy carried by the charges, not the charges themselves.",
+      "example": "Worked example: a torch with a 3 V cell and a bulb of 6 ohm. Current I = V / R = 3 / 6 = 0.5 A. Switch it off and the loop opens, so the current becomes zero even though the cell still has its voltage."
+    },
+    "charge_current": {
+      "core": "Electric current is how much charge passes a point in the wire every second: I = Q / t. Charge is measured in coulombs and current in amperes, where 1 ampere means 1 coulomb per second. In metal wires the charges that move are electrons. By convention, current is shown flowing from the positive terminal to the negative, which is opposite to the direction electrons actually move. Current is measured with an ammeter connected in series.",
+      "misconception": "Common wrong idea: current is the speed of the electrons. Current is the amount of charge per second; electrons actually drift quite slowly. Another mistake is connecting the ammeter in parallel; it must be in series so the whole current passes through it.",
+      "example": "Worked example: 10 coulombs of charge pass through a bulb in 5 seconds. Current I = Q / t = 10 / 5 = 2 A. If 2 A flows for one minute, the charge is Q = I × t = 2 × 60 = 120 C."
+    },
+    "potential_difference": {
+      "core": "Potential difference (voltage) between two points is the work done to move one unit of charge from one point to the other: V = W / Q, measured in volts. One volt means one joule of work per coulomb. A cell does chemical work to keep this difference across the circuit; without a potential difference, charges do not flow, just as water does not flow along a flat pipe. Voltage is measured with a voltmeter connected in parallel across the part being measured.",
+      "misconception": "Common wrong idea: voltage flows through the circuit. Voltage is a difference between two points, the push; current is what flows. Another mistake is putting the voltmeter in series, which breaks the circuit because a voltmeter has very high resistance.",
+      "example": "Worked example: moving 2 C of charge across a bulb takes 12 J of work. V = W / Q = 12 / 2 = 6 V. Water analogy: a tank kept higher than a tap gives pressure, and water flows; level the two and the flow stops."
+    },
+    "ohms_law": {
+      "core": "Ohm's law: at a constant temperature, the current through a metal conductor is directly proportional to the potential difference across it, V = I R. Double the voltage and the current doubles. Plotting V against I gives a straight line through the origin, and the slope of that line is the resistance R. The law is checked with a cell, ammeter, voltmeter and the wire in a simple circuit, changing the number of cells.",
+      "misconception": "Common wrong idea: resistance changes when you change the voltage. For a given wire at fixed temperature, R stays the same; changing V only changes I. Ohm's law also does not hold if the wire heats up a lot, because resistance rises with temperature.",
+      "example": "Worked example: a resistor carries 0.2 A at 2 V. R = V / I = 2 / 0.2 = 10 ohm. At 4 V the same resistor carries I = 4 / 10 = 0.4 A, double the current for double the voltage."
+    },
+    "resistance": {
+      "core": "Resistance is the opposition a conductor offers to the flow of current, measured in ohms. For a wire, R = ρ L / A: a longer wire has more resistance, a thicker wire (larger cross-section area) has less, and the material matters through its resistivity ρ. Copper and aluminium have low resistivity and are used for connecting wires; nichrome has high resistivity and is used in heater coils. Resistance of metals increases with temperature.",
+      "misconception": "Common wrong idea: a thicker wire has more resistance because it has more metal. In fact a thicker wire gives the charges more room to flow, so its resistance is lower. Another mistake: resistivity depends on the length of the wire. It does not; resistivity is a property of the material only.",
+      "example": "Worked example: a wire has resistance 4 ohm. Doubling its length makes it 8 ohm. Doubling its area instead makes it 2 ohm. This is why the thick cable for an electric heater stays cool while the thin nichrome coil gets hot."
+    },
+    "series_parallel": {
+      "core": "In a series combination, resistors are joined end to end, the same current flows through each, and the total resistance is the sum: R = R1 + R2 + R3. In a parallel combination, each resistor is connected across the same two points, each gets the same potential difference, and 1/R = 1/R1 + 1/R2 + 1/R3, so the total resistance is less than the smallest single resistor. Houses are wired in parallel so each appliance gets the full voltage and can be switched on or off on its own.",
+      "misconception": "Common wrong idea: adding more resistors always increases the total resistance. That is true only in series; adding resistors in parallel gives the current more paths, so the total resistance falls and the total current from the cell rises.",
+      "example": "Worked example: two 6 ohm resistors. In series: R = 6 + 6 = 12 ohm. In parallel: 1/R = 1/6 + 1/6 = 1/3, so R = 3 ohm. Festival lights in series all go off if one bulb fails; lights in parallel keep working."
+    },
+    "heating_effect": {
+      "core": "When current flows through a resistance, electrical energy turns into heat. Joule's law of heating: H = I² R t, so the heat depends on the square of the current, the resistance and the time. Electric power is the rate of using energy: P = V I = I² R = V² / R, measured in watts. Energy used is power times time; the electricity bill counts kilowatt-hours, called units. Heaters, irons, toasters, bulb filaments and electric fuses all use this heating effect.",
+      "misconception": "Common wrong idea: a fuse protects a circuit by blocking voltage. A fuse is a wire with a low melting point; too much current heats it until it melts and breaks the circuit. Another mistake is thinking heat is proportional to current; it goes with the square of the current, so doubling the current gives four times the heat.",
+      "example": "Worked example: a 1000 W heater runs for 2 hours. Energy = 1 kW × 2 h = 2 kWh = 2 units. A 4 ohm coil carrying 5 A for 10 s produces H = 5² × 4 × 10 = 1000 J."
+    }
+  }
+}
