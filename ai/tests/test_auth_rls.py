@@ -10,7 +10,19 @@ from fastapi import HTTPException
 from app import auth, db
 from app.config import settings
 
-pytestmark = pytest.mark.skipif(not settings().supabase_anon_key, reason="local Supabase not configured (SUPABASE_ANON_KEY)")
+
+def _supabase_up() -> bool:
+    """True only when a key is set AND the stack answers; a configured-but-stopped stack skips, not fails."""
+    s = settings()
+    if not s.supabase_anon_key:
+        return False
+    try:
+        return httpx.get(f"{s.supabase_url}/auth/v1/health", headers={"apikey": s.supabase_anon_key}, timeout=2).is_success
+    except httpx.HTTPError:
+        return False
+
+
+pytestmark = pytest.mark.skipif(not _supabase_up(), reason="local Supabase not running (`npx supabase start`)")
 
 
 async def _teacher():
