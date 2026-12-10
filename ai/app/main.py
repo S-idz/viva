@@ -28,9 +28,12 @@ app = FastAPI(title="viva-ai", version="2.0.0", lifespan=lifespan)
 
 
 def internal(x_internal_token: str = Header(default="")) -> None:
-    """Only the Node app may call this service when INTERNAL_TOKEN is set."""
+    """Only the Node app may call this service. Fails closed: with no INTERNAL_TOKEN configured every call
+    is refused, so a misconfigured deploy can never become an open relay for our LLM keys."""
     token = settings().internal_token
-    if token and not hmac.compare_digest(token, x_internal_token):
+    if not token:
+        raise HTTPException(503, "INTERNAL_TOKEN is not configured")
+    if not hmac.compare_digest(token.encode(), x_internal_token.encode()):
         raise HTTPException(403, "forbidden")
 
 
