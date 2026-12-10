@@ -289,3 +289,13 @@ test('keyword-fallback "solid" and a real model "missing" are taken as given', (
   const s2 = newState(chapter);
   assert.notEqual(step(chapter, s2, { ...j('missing'), source: 'groq' }).kind, 'readback');
 });
+
+test('uncertain verdict (two judges disagree) probes instead of descending, then scores', () => {
+  const state = newState(chapter);
+  const unsure = { ...j('missing'), uncertain: true };
+  assert.equal(step(chapter, state, unsure).kind, 'probe');
+  assert.equal(examinerLine(chapter, state, { kind: 'probe' }, unsure), 'Can you explain that a little more, in your own words?');
+  assert.equal(step(chapter, state, unsure).kind, 'probe');
+  assert.deepEqual(state.cur, { id: 'photosynthesis', phase: 'explain' }); // still on the same question
+  assert.equal(step(chapter, state, unsure).kind, 'next'); // retry budget spent: the verdict stands
+});

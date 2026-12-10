@@ -1,0 +1,73 @@
+{
+  "id": "photosynthesis",
+  "title": "Photosynthesis (Class 10, Life Processes)",
+  "root": "photosynthesis",
+  "opening": "Namaste! Main tumhara viva examiner hoon. Aaj hum photosynthesis par baat karenge. Button dabaa ke rakho aur bolo, chhod do jab ho jaaye. Pehla sawaal: apne shabdon mein batao, plant apna khaana kaise banata hai?",
+  "nodes": [
+    {
+      "id": "photosynthesis",
+      "name": "Photosynthesis overall",
+      "explain_q": "Apne shabdon mein batao, plant apna khaana kaise banata hai?",
+      "core": "Green plants use sunlight, carbon dioxide and water to make glucose and release oxygen. 6CO2 + 6H2O -> C6H12O6 + 6O2, in the presence of light and chlorophyll.",
+      "apply_probe": "Agar ek plant ko ek hafte dark room mein rakh do, to kya hoga aur kyun?",
+      "prereqs": [
+        "light_chlorophyll",
+        "co2_entry",
+        "water_transport",
+        "food_storage"
+      ]
+    },
+    {
+      "id": "light_chlorophyll",
+      "name": "Light energy and chlorophyll",
+      "explain_q": "Batao, photosynthesis mein sunlight aur chlorophyll ka kya kaam hai?",
+      "core": "Chlorophyll in chloroplasts absorbs light energy. Light energy is converted to chemical energy and splits water into hydrogen and oxygen.",
+      "apply_probe": "Variegated leaf ke white hisse mein starch kyun nahi milta?",
+      "prereqs": [
+        "energy_conversion"
+      ]
+    },
+    {
+      "id": "energy_conversion",
+      "name": "Energy conversion",
+      "explain_q": "Energy ek roop se doosre roop mein kaise badalti hai? Ek example do.",
+      "core": "Energy cannot be created; it changes form. Light energy becomes chemical energy stored in the bonds of glucose.",
+      "apply_probe": "Tum jo roti khaate ho, uski energy originally kahaan se aayi?",
+      "prereqs": []
+    },
+    {
+      "id": "co2_entry",
+      "name": "How CO2 enters the leaf (stomata)",
+      "explain_q": "Carbon dioxide leaf ke andar kaise pahunchti hai?",
+      "core": "CO2 enters through stomata, tiny pores mostly on the underside of leaves, opened and closed by guard cells.",
+      "apply_probe": "Agar leaf ke neeche wali side par vaseline laga do, to photosynthesis par kya asar hoga?",
+      "prereqs": [
+        "diffusion"
+      ]
+    },
+    {
+      "id": "diffusion",
+      "name": "Diffusion",
+      "explain_q": "Diffusion kya hota hai? Apne shabdon mein samjhao.",
+      "core": "Molecules move from a region of higher concentration to lower concentration on their own, without energy. CO2 is used up inside the leaf, so more CO2 diffuses in.",
+      "apply_probe": "Kamre ke ek kone mein agarbatti jalao, to khushboo poore kamre mein kaise phailti hai?",
+      "prereqs": []
+    },
+    {
+      "id": "water_transport",
+      "name": "Water transport (xylem)",
+      "explain_q": "Paani root se leaf tak kaise pahunchta hai?",
+      "core": "Roots absorb water; xylem vessels carry it up to the leaves. Transpiration from leaves pulls the water column upward.",
+      "apply_probe": "Safed phool ko neele paani mein rakho to kya dikhega, aur kyun?",
+      "prereqs": []
+    },
+    {
+      "id": "food_storage",
+      "name": "Glucose to starch, and the iodine test",
+      "explain_q": "Plant jo glucose banata hai, uska kya hota hai? Hum kaise check karte hain ki leaf mein photosynthesis hua?",
+      "core": "Extra glucose is stored as starch. Iodine turns blue-black where starch is present, which is how we test a leaf for photosynthesis.",
+      "apply_probe": "Ek leaf ka aadha hissa black paper se dhak do, phir iodine test karo. Kya result aayega?",
+      "prereqs": []
+    }
+  ]
+}

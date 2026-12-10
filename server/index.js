@@ -12,6 +12,7 @@ import { transcribe, speak, sttProvider, ttsProvider } from './speech.js';
 import { judge, debriefLine, judgeProvider } from './examiner.js';
 import { newState, step, currentQuestion, examinerLine, report, validateChapter, conceptName } from './viva.js';
 import { loc, pickLang, forSpeech } from './i18n.js';
+import { aiEnabled, aiJudge, aiCall, asUser, setSession, clearSession } from './ai.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -147,7 +148,7 @@ app.post('/api/session', { preHandler: rateLimit('session') }, async (req, reply
   const opening = loc(chapter, 'opening', state.lang);
   createSession(id, chapter.id, state);
   addTurn(id, 'examiner', opening, state.cur.id);
-  return { id, lang: state.lang, say: opening, audio: await voice(opening, state.lang), node: state.cur, nodeName: nodeName(chapter, state) };
+  return { id, chapter: chapter.id, lang: state.lang, say: opening, audio: await voice(opening, state.lang), node: state.cur, nodeName: nodeName(chapter, state) };
 });
 
 // One turn: an audio clip (multipart "file") or, in demo mode, a typed "text" field.
@@ -209,7 +210,10 @@ async function runTurn(req, reply, session, { text, audio, t0, ms }) {
   // judge() never throws: on timeout (JUDGE_TIMEOUT_MS) or provider error it returns the keyword
   // fallback with source 'fallback' and a fallback_reason, which is logged below.
   const t1 = performance.now();
-  const judgement = await judge({ chapter, node, phase: state.cur.phase, question, transcript: text, recent });
+  // v2: the AI service's judge graph first (second opinion on 'missing'); its own judge if that fails.
+  const judgement =
+    (text && (await aiJudge({ node, phase: state.cur.phase, question, transcript: text, recent }))) ||
+    (await judge({ chapter, node, phase: state.cur.phase, question, transcript: text, recent }));
   ms.judge = Math.round(performance.now() - t1);
 
   const result = step(chapter, state, judgement);
@@ -222,11 +226,18 @@ async function runTurn(req, reply, session, { text, audio, t0, ms }) {
     say = examinerLine(chapter, state, result, judgement, text);
   }
   saveState(session.id, state, state.done);
+  if (rep && aiEnabled()) {
+    // Signed-in students get the viva saved to their history; RLS ties it to them. Failure is non-fatal.
+    asUser(req, reply, '/vivas', {
+      body: { chapter: chapter.id, lang: state.lang, concept_score: rep.concept, words_score: rep.words, stuck_concept: rep.stuck?.id ?? null, report: rep },
+    }).catch((err) => req.log.warn({ err: err.message }, 'save viva failed'));
+  }
   addTurn(session.id, 'examiner', say, state.cur.id, {
     assessment: judgement.assessment,
     words: judgement.words_score,
     evidence: judgement.evidence,
     source: judgement.source,
+    uncertain: judgement.uncertain,
     fallback_reason: judgement.fallback_reason,
     kind: result.kind,
   });
@@ -269,6 +280,47 @@ app.post('/api/metric', async (req, reply) => {
 });
 
 app.get('/api/stats', async () => metricStats());
+
+// ---------- v2: accounts, history and lessons (proxied to the AI service; on only when AI_URL is set) ----------
+
+const fromAi = (reply, r) => reply.code(r.status).send(r.ok ? r.data : { error: r.data?.detail?.[0]?.msg || r.data?.detail || r.data?.error || 'request failed' });
+const needAi = (reply) => reply.code(404).send({ error: 'accounts are not enabled on this server' });
+
+app.post('/api/auth/:kind', { preHandler: rateLimit('session') }, async (req, reply) => {
+  if (!aiEnabled()) return needAi(reply);
+  const path = { signup: '/auth/teacher/signup', login: '/auth/teacher/login', join: '/auth/student/join' }[req.params.kind];
+  if (!path) return reply.code(404).send({ error: 'unknown' });
+  const r = await aiCall(path, { body: req.body || {} });
+  if (!r.ok) return fromAi(reply, r);
+  if (!r.data.access_token) return { ok: true, confirm: true }; // email confirmation is on: no session yet
+  setSession(reply, r.data);
+  return { ok: true, nickname: r.data.nickname };
+});
+
+app.post('/api/auth/logout', async (req, reply) => {
+  clearSession(reply);
+  return { ok: true };
+});
+
+app.get('/api/me', async (req, reply) => {
+  if (!aiEnabled()) return { role: null, accounts: false };
+  const r = await asUser(req, reply, '/me', { method: 'GET' });
+  return r.ok ? { ...r.data, accounts: true } : { role: null, accounts: true };
+});
+
+app.post('/api/classes', async (req, reply) => (aiEnabled() ? fromAi(reply, await asUser(req, reply, '/classes', { body: req.body || {} })) : needAi(reply)));
+app.get('/api/vivas', async (req, reply) => (aiEnabled() ? fromAi(reply, await asUser(req, reply, '/vivas', { method: 'GET' })) : needAi(reply)));
+
+app.post('/api/lesson', async (req, reply) => {
+  if (!aiEnabled()) return needAi(reply);
+  const chapter = typeof req.body?.chapter === 'string' ? CHAPTERS.get(req.body.chapter) : undefined;
+  const node = chapter?.nodes.find((n) => n.id === req.body?.concept);
+  if (!node) return reply.code(404).send({ error: 'unknown concept' });
+  const lang = pickLang(req.body?.lang);
+  const r = await asUser(req, reply, '/lesson', { body: { chapter: chapter.id, concept_id: node.id, concept_name: node.name, lang } });
+  if (!r.ok) return fromAi(reply, r);
+  return { ...r.data, audio: r.data.refused ? null : await voice(r.data.lesson, lang) };
+});
 
 app.get('/api/session/:id', async (req, reply) => {
   const s = getSession(req.params.id);

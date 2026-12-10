@@ -82,6 +82,13 @@ export function step(chapter, state, judgement) {
     return { kind: 'readback' };
   }
 
+  // Two model judges disagreed on whether the idea is missing (ai/app/judge_graph.py): don't send the
+  // student down on a coin flip. Ask them to say more, within the same retry budget.
+  if (judgement.uncertain && state.retries < MAX_RETRIES) {
+    state.retries += 1;
+    return { kind: 'probe' };
+  }
+
   if ((!judgement.heard_clearly || assessment === 'unclear' || assessment === 'off_topic') && state.retries < MAX_RETRIES) {
     state.retries += 1;
     return { kind: !judgement.heard_clearly || assessment === 'unclear' ? 'readback' : 'redirect' };
@@ -204,6 +211,7 @@ export function examinerLine(chapter, state, result, judgement, transcript = '')
     return t.split(' ').length >= 2 ? L.readbackHeard(t.length > 80 ? `${t.slice(0, 80)}...` : t) : L.readbackNothing;
   }
   if (result.kind === 'redirect') return `${L.redirect} ${currentQuestion(chapter, state)}`;
+  if (result.kind === 'probe') return L.probe;
   const ack = judgement.assessment === 'dont_know' ? L.ackDontKnow : judgement.assessment ? L.ack : '';
   const t = L.transitions[result.transition] || '';
   return [ack, t, currentQuestion(chapter, state)].filter(Boolean).join(' ');
