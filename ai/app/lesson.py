@@ -29,9 +29,23 @@ Return JSON: {{"lesson": "...", "practice": ["question 1", "question 2"], "sourc
 - practice: exactly 2 short questions the student can answer aloud, answerable from the notes.
 - sources: the ids (in square brackets in the notes) that the lesson relies on."""
 
-LANG = {
-    "en": "Write in simple English.",
-    "hi": "Write in simple Hindi in Devanagari script; common English science words may stay in English. Use gender-neutral phrasing and address the student as आप.",
+# Same languages as server/i18n.js. Each lesson is written in the language's own script.
+LANG_NAMES = {
+    "hi": "Hindi",
+    "bn": "Bengali",
+    "mr": "Marathi",
+    "te": "Telugu",
+    "ta": "Tamil",
+    "gu": "Gujarati",
+    "kn": "Kannada",
+    "ml": "Malayalam",
+    "or": "Odia",
+    "pa": "Punjabi",
+}
+LANG = {"en": "Write in simple English."} | {
+    code: f"Write in simple {name} in its own script; common English science words may stay in English. "
+    "Use gender-neutral phrasing and address the student with the respectful form of 'you'."
+    for code, name in LANG_NAMES.items()
 }
 
 

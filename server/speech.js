@@ -6,6 +6,11 @@
 const SARVAM = 'https://api.sarvam.ai';
 const GROQ_STT = 'https://api.groq.com/openai/v1/audio/transcriptions';
 
+import { langInfo } from './i18n.js';
+
+// ElevenLabs' flash v2.5 model covers only these of our languages; others go to Sarvam (all 11) or the phone.
+const ELEVEN_LANGS = new Set(['en', 'hi', 'ta']);
+
 export const hasSarvam = () => Boolean(process.env.SARVAM_API_KEY);
 export const hasEleven = () => Boolean(process.env.ELEVENLABS_API_KEY);
 export const ttsProvider = () => (hasEleven() ? 'elevenlabs' : hasSarvam() ? 'sarvam' : 'device');
@@ -65,9 +70,9 @@ let speakerRejected = false;
 
 // Returns base64 mp3, or null so the client speaks the line with the phone's voice.
 export async function speak(text, lang = 'hi') {
-  if (hasEleven()) return elevenTts(text);
+  if (hasEleven() && ELEVEN_LANGS.has(lang)) return elevenTts(text);
   if (!hasSarvam()) return null;
-  const payload = { text: text.slice(0, 2500), language_code: lang === 'en' ? 'en-IN' : 'hi-IN', model: 'bulbul:v4-flash', output_audio_codec: 'mp3' };
+  const payload = { text: text.slice(0, 2500), language_code: langInfo(lang).sarvam, model: 'bulbul:v4-flash', output_audio_codec: 'mp3' };
   const speaker = process.env.TTS_SPEAKER;
   if (speaker && !speakerRejected) payload.speaker = speaker;
 

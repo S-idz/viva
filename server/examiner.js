@@ -3,7 +3,7 @@
 // (clearly labelled "demo mode" in the UI). A model judge that is slow, fails or returns a malformed
 // verdict also falls back to the keyword judge, so a turn never hangs and judge() never throws.
 import Anthropic from '@anthropic-ai/sdk';
-import { lines, loc } from './i18n.js';
+import { langInfo, lines, loc } from './i18n.js';
 
 export const hasAnthropic = () => Boolean(process.env.ANTHROPIC_API_KEY);
 export const hasGroqJudge = () => Boolean(process.env.GROQ_API_KEY);
@@ -83,12 +83,12 @@ const JUDGEMENT_SCHEMA = {
 // This is the a07f8c7 rubric minus its chapter line: a longer rubric with code-mix glossary and
 // mishear rules scored no better on scripts/eval-judge.mjs (90% vs 90%) at +100 tokens, so not kept.
 export const SYSTEM = `You are the examiner in "Viva", a spoken science viva for Indian Class 9-10 students.
-Students answer by voice in Hindi, English or Hinglish code-mix. You receive a speech-to-text transcript, which can contain recognition errors.
+Students answer by voice in English, Hindi or any Indian language, often code-mixed with English. You receive a speech-to-text transcript, which can contain recognition errors.
 Your only job on each turn is to JUDGE the student's latest answer to the question that was asked. You never teach, hint or give the answer during the viva.
 
 Judge against the concept's "core" below. Rules:
 - assessment:
-  - "solid": the key idea is correct and complete enough for Class 10, even if the wording is informal or in Hindi.
+  - "solid": the key idea is correct and complete enough for Class 10, even if the wording is informal or not in English.
   - "shaky": partly right, vague, or right words with a wrong or missing mechanism.
   - "missing": wrong, or only restates the question.
   - "dont_know": the student says they do not know (pata nahi, nahi pata, I don't know, yaad nahi).
@@ -304,9 +304,9 @@ export async function debriefLine(chapter, rep, lang = 'en') {
   const provider = judgeProvider();
   if (!provider || !stuck) return fallback;
   const style =
-    lang === 'hi'
-      ? 'Reply with ONE sentence of simple Hindi in Devanagari script (common English science words may be written in Devanagari), at most 160 characters. Address the student as "आप". Use gender-neutral phrasing: no gendered verb forms for the student or for yourself.'
-      : 'Reply with ONE sentence of simple English, at most 160 characters. Address the student as "you".';
+    lang === 'en'
+      ? 'Reply with ONE sentence of simple English, at most 160 characters. Address the student as "you".'
+      : `Reply with ONE sentence of simple ${langInfo(lang).name} in its own script (common English science words may stay in English), at most 160 characters. Address the student with the respectful form of "you". Use gender-neutral phrasing: no gendered verb forms for the student or for yourself.`;
   const system = `You help an Indian Class 10 student revise after a science viva on the NCERT chapter "${chapter.title}". ${style} No markdown, no scores. Name the concept, then give one concrete revision step from that NCERT chapter: a specific activity, diagram or experiment to redo or draw. Use only the chapter's own activities, no outside analogies.`;
   const user = `Concept they got stuck at: ${stuck.name}. Core idea: ${stuck.core}`;
   try {

@@ -12,7 +12,7 @@
 // probe answer confirms the wrong idea (shaky/missing) or clears it (solid). Probes are authored content,
 // never model-written, and capped per viva so diagnosis cannot eat the student's time.
 
-import { lines, loc, pickLang } from './i18n.js';
+import { LANGS, lines, loc, pickLang } from './i18n.js';
 import { text } from './misconceptions.js';
 
 export const MAX_ANSWERS = Math.max(3, Number(process.env.VIVA_MAX_ANSWERS) || 18); // viva length: answers before the result screen
@@ -63,8 +63,10 @@ export function validateChapter(chapter) {
     if (typeof n.explain_q !== 'string' || !n.explain_q) problems.push(`${n.id}: no explain_q`);
     if (typeof n.apply_probe !== 'string' || !n.apply_probe) problems.push(`${n.id}: no apply_probe`);
     if (!Array.isArray(n.prereqs)) problems.push(`${n.id}: prereqs is not an array`);
-    // A Hindi block, if present, must be complete: a half-translated node would switch language mid-viva.
-    if (n.hi) for (const f of ['name', 'explain_q', 'apply_probe']) if (typeof n.hi[f] !== 'string' || !n.hi[f]) problems.push(`${n.id}: hi.${f} missing`);
+    // A translation block, if present, must be complete: a half-translated node would switch language mid-viva.
+    for (const code of LANGS.slice(1)) {
+      if (n[code]) for (const f of ['name', 'explain_q', 'apply_probe']) if (typeof n[code][f] !== 'string' || !n[code][f]) problems.push(`${n.id}: ${code}.${f} missing`);
+    }
   }
   if (!ids.has(chapter.root)) problems.push(`root "${chapter.root}" is not a concept`);
   for (const n of chapter.nodes) for (const p of Array.isArray(n?.prereqs) ? n.prereqs : []) if (!ids.has(p)) problems.push(`${n.id}: unknown prerequisite "${p}"`);

@@ -41,6 +41,9 @@ def internal(x_internal_token: str = Header(default="")) -> None:
 
 api = Depends(internal)
 
+# The 11 languages of server/i18n.js; the vivas.lang check constraint lists the same set.
+Lang = Literal["en", "hi", "bn", "mr", "te", "ta", "gu", "kn", "ml", "or", "pa"]
+
 
 class TeacherIn(BaseModel):
     email: EmailStr
@@ -73,7 +76,7 @@ class LessonIn(BaseModel):
     chapter: str
     concept_id: str
     concept_name: str
-    lang: Literal["en", "hi"] = "en"
+    lang: Lang = "en"
 
 
 class LabelIn(BaseModel):
@@ -86,7 +89,7 @@ CHAPTER_RE = r"^[a-z_]{1,40}$"
 
 class VivaIn(BaseModel):
     chapter: str
-    lang: Literal["en", "hi"]
+    lang: Lang
     concept_score: int = Field(ge=0, le=10)
     words_score: int = Field(ge=0, le=10)
     stuck_concept: str | None = None
