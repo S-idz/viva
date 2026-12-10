@@ -13,7 +13,7 @@ import { judge, debriefLine, judgeProvider } from './examiner.js';
 import { newState, step, currentQuestion, examinerLine, report, validateChapter, conceptName } from './viva.js';
 import { loc, pickLang, forSpeech } from './i18n.js';
 import { aiEnabled, aiJudge, aiCall, asUser, setSession, clearSession } from './ai.js';
-import { loadBank, toCandidate } from './misconceptions.js';
+import { loadBank, toCandidate, text as bankLoc } from './misconceptions.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -129,7 +129,7 @@ const inFlight = new Set();
 app.get('/api/health', { logLevel: 'warn' }, async () => ({
   ok: true,
   keys: { stt: sttProvider(), judge: judgeProvider(), tts: ttsProvider() },
-  chapters: [...CHAPTERS.values()].map((c) => ({ id: c.id, title: c.title, title_hi: c.hi?.title ?? c.title })),
+  chapters: [...CHAPTERS.values()].map((c) => ({ id: c.id, title: c.title, title_hi: c.hi?.title ?? c.title, diagnosis: c.bank.size > 0 })),
 }));
 
 async function voice(text, lang) {
@@ -336,6 +336,50 @@ app.get('/api/me', async (req, reply) => {
 
 app.post('/api/classes', async (req, reply) => (aiEnabled() ? fromAi(reply, await asUser(req, reply, '/classes', { body: req.body || {} })) : needAi(reply)));
 app.get('/api/vivas', async (req, reply) => (aiEnabled() ? fromAi(reply, await asUser(req, reply, '/vivas', { method: 'GET' })) : needAi(reply)));
+
+// ---------- v3: the teacher's class heatmap and one-tap labels ----------
+// IDs are checked before they go into the AI service's URL path, so a crafted id cannot reach another
+// endpoint. Access control itself is Row Level Security in Postgres (supabase/migrations).
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const bankText = (chapter, id, lang) => {
+  const m = chapter.bank.get(id);
+  return m ? { statement: bankLoc(m, 'statement', lang), concept_name: conceptName(chapter, m.concept, lang) } : null;
+};
+
+app.get('/api/classes/:id/heatmap', async (req, reply) => {
+  if (!aiEnabled()) return needAi(reply);
+  const chapter = CHAPTERS.get(req.query?.chapter);
+  if (!UUID.test(req.params.id) || !chapter) return reply.code(404).send({ error: 'unknown class or chapter' });
+  const lang = pickLang(req.query?.lang);
+  const r = await asUser(req, reply, `/classes/${req.params.id}/heatmap?chapter=${chapter.id}`, { method: 'GET' });
+  if (!r.ok) return fromAi(reply, r);
+  return {
+    ...r.data,
+    // Ids the bank no longer lists (content edited since) are dropped rather than shown without text.
+    rows: r.data.rows.flatMap((row) => {
+      const txt = bankText(chapter, row.misconception_id, lang);
+      return txt ? [{ ...row, ...txt }] : [];
+    }),
+  };
+});
+
+app.get('/api/classes/:id/diagnoses', async (req, reply) => {
+  if (!aiEnabled()) return needAi(reply);
+  const chapter = CHAPTERS.get(req.query?.chapter);
+  const mid = req.query?.misconception;
+  if (!UUID.test(req.params.id) || !chapter || (mid !== undefined && !(mid === 'novel' || chapter.bank.get(mid)))) {
+    return reply.code(404).send({ error: 'unknown class, chapter or misconception' });
+  }
+  const qs = new URLSearchParams({ chapter: chapter.id, ...(mid ? { misconception: mid } : {}) });
+  return fromAi(reply, await asUser(req, reply, `/classes/${req.params.id}/diagnoses?${qs}`, { method: 'GET' }));
+});
+
+app.put('/api/diagnoses/:id/label', async (req, reply) => {
+  if (!aiEnabled()) return needAi(reply);
+  if (!UUID.test(req.params.id)) return reply.code(404).send({ error: 'diagnosis not found' });
+  return fromAi(reply, await asUser(req, reply, `/diagnoses/${req.params.id}/label`, { method: 'PUT', body: req.body || {} }));
+});
 
 app.post('/api/lesson', async (req, reply) => {
   if (!aiEnabled()) return needAi(reply);

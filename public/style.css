@@ -256,3 +256,19 @@ select, input {
 .list code { font-weight: 700; letter-spacing: 0.08em; }
 .practice { margin: 0; padding-left: 20px; }
 .lesson-card { display: flex; flex-direction: column; gap: 10px; }
+
+/* Teacher heatmap */
+.link { border: 0; background: none; padding: 4px 0; color: var(--brand); font-weight: 600; text-decoration: underline; cursor: pointer; min-height: 32px; }
+.heatmap { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+.heat-rows, .evidence-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.heat-row { width: 100%; text-align: left; display: grid; gap: 4px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.heat-row:hover, .heat-row:focus-visible { border-color: var(--brand); }
+.heat-name { font-weight: 600; }
+.heat-bar { display: block; height: 8px; border-radius: 999px; background: linear-gradient(to right, var(--missing) 0 var(--confirmed), var(--shaky) var(--confirmed) calc(var(--confirmed) + var(--suspected)), var(--line) 0); }
+.heat-row small { color: var(--muted); }
+.evidence-list li { display: grid; gap: 6px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.evidence-list q { color: var(--muted); font-style: italic; overflow-wrap: anywhere; }
+.label-actions { display: flex; gap: 8px; }
+.chip-btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 14px; min-height: 36px; font-weight: 600; cursor: pointer; }
+.chip-btn.agree[aria-pressed="true"] { background: var(--solid); border-color: var(--solid); color: var(--brand-ink); }
+.chip-btn.disagree[aria-pressed="true"] { background: var(--missing); border-color: var(--missing); color: #fff; }

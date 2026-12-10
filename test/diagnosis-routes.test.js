@@ -70,3 +70,79 @@ describe('diagnosis through the AI service (mocked)', () => {
     assert.equal(meta.quote, 'current kha leta hai');
   });
 });
+
+describe('teacher heatmap and labels (AI service mocked)', () => {
+  const CLASS = '3f2b1c4d-5e6f-4a1b-8c2d-9e0f1a2b3c4d';
+  const DIAG = '7a8b9c0d-1e2f-4a3b-9c4d-5e6f7a8b9c0d';
+  const teacher = { headers: { cookie: 'sb_at=teacher-token' } };
+  let s;
+  before(async () => {
+    s = await startServer({
+      env: { AI_URL: 'http://ai.mock', INTERNAL_TOKEN: 'test-internal' },
+      mock: [
+        {
+          match: `ai.mock/classes/${CLASS}/heatmap`,
+          responses: [{ status: 200, json: { class: { id: CLASS, name: '10A' }, chapter: 'electricity', students_assessed: 4, novel: 1, rows: [
+            { misconception_id: USED_UP, concept: 'circuit', students_confirmed: 3, students_suspected: 1, students_cleared: 0, agree: 2, disagree: 0 },
+            { misconception_id: 'elec.removed.from_bank', concept: 'circuit', students_confirmed: 1, students_suspected: 0, students_cleared: 0, agree: 0, disagree: 0 },
+          ] } }],
+        },
+        { match: `ai.mock/classes/${CLASS}/diagnoses`, responses: [{ status: 200, json: [{ id: DIAG, nickname: 'asha', quote: 'kha leta hai', label: null }] }] },
+        { match: `ai.mock/diagnoses/${DIAG}/label`, responses: [{ status: 200, json: { id: DIAG, verdict: 'agree' } }] },
+      ],
+    });
+  });
+  after(() => s?.stop());
+
+  test('heatmap rows carry the bank statement in the viewer language; unknown ids are dropped', async () => {
+    const r = await call(s.base, `/api/classes/${CLASS}/heatmap?chapter=electricity&lang=hi`, teacher);
+    assert.equal(r.status, 200);
+    assert.equal(r.body.rows.length, 1);
+    assert.equal(r.body.rows[0].misconception_id, USED_UP);
+    assert.match(r.body.rows[0].statement, /बल्ब में धारा खर्च/);
+    assert.match(r.body.rows[0].concept_name, /परिपथ/);
+    const sent = s.fetchLog().find((c) => c.url.includes('/heatmap'));
+    assert.equal(sent.headers.authorization, 'Bearer teacher-token');
+    assert.equal(sent.headers['x-internal-token'], 'test-internal');
+  });
+
+  test('ids and chapters are validated before reaching the AI service URL', async () => {
+    const before = s.fetchLog().length;
+    for (const path of [
+      '/api/classes/..%2F..%2Fjudge/heatmap?chapter=electricity',
+      `/api/classes/${CLASS}/heatmap?chapter=../../me`,
+      `/api/classes/${CLASS}/heatmap?chapter=photosynthesis-x`,
+      `/api/classes/${CLASS}/diagnoses?chapter=electricity&misconception=not.in.bank`,
+    ]) {
+      assert.equal((await call(s.base, path, teacher)).status, 404, path);
+    }
+    assert.equal((await call(s.base, '/api/diagnoses/abc/label', { ...teacher, method: 'PUT', json: { verdict: 'agree' } })).status, 404);
+    assert.equal(s.fetchLog().length, before, 'nothing was forwarded');
+  });
+
+  test('evidence list and label are forwarded as the signed-in teacher', async () => {
+    const list = await call(s.base, `/api/classes/${CLASS}/diagnoses?chapter=electricity&misconception=${USED_UP}`, teacher);
+    assert.deepEqual(list.body.map((d) => d.nickname), ['asha']);
+    const fwd = s.fetchLog().find((c) => c.url.includes('/diagnoses?'));
+    assert.match(fwd.url, new RegExp(`misconception=${USED_UP.replaceAll('.', '\\.')}`));
+
+    const r = await call(s.base, `/api/diagnoses/${DIAG}/label`, { ...teacher, method: 'PUT', json: { verdict: 'agree' } });
+    assert.deepEqual(r.body, { id: DIAG, verdict: 'agree' });
+    const put = s.fetchLog().find((c) => c.url.includes('/label'));
+    assert.equal(put.method, 'PUT');
+    assert.deepEqual(put.form, { verdict: 'agree' });
+  });
+
+  test('signed out: no cookie means 401 and nothing forwarded', async () => {
+    const before = s.fetchLog().length;
+    const r = await call(s.base, `/api/classes/${CLASS}/heatmap?chapter=electricity`);
+    assert.equal(r.status, 401);
+    assert.equal(s.fetchLog().length, before);
+  });
+
+  test('health marks which chapters support diagnosis', async () => {
+    const h = await call(s.base, '/api/health');
+    const byId = Object.fromEntries(h.body.chapters.map((c) => [c.id, c.diagnosis]));
+    assert.deepEqual(byId, { electricity: true, photosynthesis: false });
+  });
+});

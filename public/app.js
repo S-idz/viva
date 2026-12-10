@@ -52,6 +52,14 @@ const STR = {
     sources: (s) => `From Viva's checked notes: ${s}`,
     wrongIdeas: 'Wrong ideas to fix', confirmed: 'Confirmed', suspected: 'Possible',
     youSaidQ: (q) => `You said: “${q}”`,
+    misconceptions: 'Misconceptions', close: 'Close',
+    heatTitle: (c, ch) => `${c} · ${ch}`,
+    heatSummary: (n, novel) => `${n} student${n === 1 ? '' : 's'} assessed.${novel ? ` ${novel} answer${novel === 1 ? '' : 's'} with a wrong idea not in our list.` : ''}`,
+    heatEmpty: 'No vivas on this chapter yet.',
+    heatCounts: (c, s, n) => `${c} of ${n} confirmed${s ? `, ${s} possible` : ''}`,
+    labels: (a, d) => (a || d ? ` · you agreed ${a}, disagreed ${d}` : ''),
+    evidence: (s) => `What students said: ${s}`,
+    agree: 'Agree', disagree: 'Disagree', noEvidence: 'No quotes recorded.',
   },
   hi: {
     pill: 'कक्षा 9–10 · विज्ञान',
@@ -94,6 +102,14 @@ const STR = {
     sources: (s) => `Viva के जाँचे हुए नोट्स से: ${s}`,
     wrongIdeas: 'ठीक करने लायक गलत धारणाएँ', confirmed: 'पुष्टि हुई', suspected: 'संभावित',
     youSaidQ: (q) => `आपने कहा: “${q}”`,
+    misconceptions: 'गलत धारणाएँ', close: 'बंद करें',
+    heatTitle: (c, ch) => `${c} · ${ch}`,
+    heatSummary: (n, novel) => `${n} विद्यार्थियों का आकलन हुआ।${novel ? ` ${novel} जवाबों में ऐसी गलत धारणा जो हमारी सूची में नहीं है।` : ''}`,
+    heatEmpty: 'इस अध्याय पर अभी कोई वाइवा नहीं।',
+    heatCounts: (c, s, n) => `${n} में से ${c} में पुष्टि${s ? `, ${s} संभावित` : ''}`,
+    labels: (a, d) => (a || d ? ` · आप सहमत ${a}, असहमत ${d}` : ''),
+    evidence: (s) => `विद्यार्थियों ने क्या कहा: ${s}`,
+    agree: 'सहमत', disagree: 'असहमत', noEvidence: 'कोई उद्धरण दर्ज नहीं।',
   },
 };
 const storage = {
@@ -264,10 +280,21 @@ async function renderAccount() {
   $('whoami').textContent = t('hello', me.role === 'teacher' ? me.email : me.nickname);
   $('teacherPanel').hidden = me.role !== 'teacher';
   if (me.role === 'teacher') {
+    const diagChapter = health.chapters.find((c) => c.diagnosis);
     $('classList').replaceChildren(...(me.classes || []).map((c) => {
       const code = document.createElement('code');
       code.textContent = c.code;
-      return li(c.name, `${t('classCode')} `).appendChild(code).parentElement;
+      const row = li(c.name, `${t('classCode')} `);
+      row.querySelector('small').append(code);
+      if (diagChapter) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'link';
+        btn.textContent = t('misconceptions');
+        btn.onclick = () => showHeatmap(c, diagChapter).catch((err) => accMsg(err.message));
+        row.append(btn);
+      }
+      return row;
     }));
   }
   const vivas = await api('/api/vivas').catch(() => []);
@@ -275,6 +302,82 @@ async function renderAccount() {
     `${me.role === 'teacher' ? `${v.nickname} · ` : ''}${v.chapter} · ${v.concept_score}/10, ${v.words_score}/10`,
     new Date(v.created_at).toLocaleDateString(),
   )) : [li(t('noHistory'))]));
+}
+
+// ---------- Teacher: class heatmap and one-tap labels ----------
+// All text goes in via textContent: quotes are students' transcribed words, never markup.
+
+const chapterTitle = (c) => (lang === 'hi' ? c.title_hi : c.title);
+
+async function showHeatmap(cls, chapter) {
+  const h = await api(`/api/classes/${encodeURIComponent(cls.id)}/heatmap?chapter=${encodeURIComponent(chapter.id)}&lang=${lang}`);
+  $('heatmap').hidden = false;
+  $('evidence').hidden = true;
+  $('heatClose').onclick = () => { $('heatmap').hidden = true; };
+  $('heatTitle').textContent = t('heatTitle', cls.name, chapterTitle(chapter));
+  $('heatSummary').textContent = h.students_assessed ? t('heatSummary', h.students_assessed, h.novel) : t('heatEmpty');
+  const pct = (n) => (h.students_assessed ? `${Math.round((n / h.students_assessed) * 100)}%` : '0%');
+  $('heatRows').replaceChildren(...h.rows.map((r) => {
+    const row = document.createElement('li');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'heat-row';
+    const name = document.createElement('span');
+    name.className = 'heat-name';
+    name.textContent = r.statement;
+    const bar = document.createElement('span');
+    bar.className = 'heat-bar';
+    bar.setAttribute('aria-hidden', 'true');
+    bar.style.setProperty('--confirmed', pct(r.students_confirmed));
+    bar.style.setProperty('--suspected', pct(r.students_suspected));
+    const meta = document.createElement('small');
+    meta.textContent = `${r.concept_name} · ${t('heatCounts', r.students_confirmed, r.students_suspected, h.students_assessed)}${t('labels', r.agree, r.disagree)}`;
+    btn.append(name, bar, meta);
+    btn.onclick = () => showEvidence(cls, chapter, r).catch((err) => accMsg(err.message));
+    row.append(btn);
+    return row;
+  }));
+  $('heatmap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function showEvidence(cls, chapter, row) {
+  const qs = `chapter=${encodeURIComponent(chapter.id)}&misconception=${encodeURIComponent(row.misconception_id)}`;
+  const list = await api(`/api/classes/${encodeURIComponent(cls.id)}/diagnoses?${qs}`);
+  $('evidence').hidden = false;
+  $('evidenceTitle').textContent = t('evidence', row.statement);
+  const quoted = list.filter((d) => d.quote);
+  $('evidenceList').replaceChildren(...(quoted.length ? quoted.map((d) => {
+    const item = document.createElement('li');
+    const who = document.createElement('strong');
+    who.textContent = d.nickname;
+    const q = document.createElement('q');
+    q.textContent = d.quote;
+    const actions = document.createElement('span');
+    actions.className = 'label-actions';
+    for (const verdict of ['agree', 'disagree']) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `chip-btn ${verdict}`;
+      b.textContent = t(verdict);
+      b.setAttribute('aria-pressed', String(d.label === verdict));
+      b.onclick = async () => {
+        b.disabled = true;
+        try {
+          await api(`/api/diagnoses/${encodeURIComponent(d.id)}/label`, {
+            method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ verdict }),
+          });
+          for (const other of actions.children) other.setAttribute('aria-pressed', String(other === b));
+        } catch (err) {
+          accMsg(err.message);
+        } finally {
+          b.disabled = false;
+        }
+      };
+      actions.append(b);
+    }
+    item.append(who, q, actions);
+    return item;
+  }) : [li(t('noEvidence'))]));
 }
 
 async function learn(rep) {

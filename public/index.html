@@ -75,6 +75,18 @@
             <button class="secondary" data-t="createClass"></button>
           </form>
           <ul id="classList" class="list"></ul>
+          <section id="heatmap" class="heatmap" hidden aria-live="polite">
+            <div class="maphead">
+              <div class="label" id="heatTitle"></div>
+              <button type="button" id="heatClose" class="link" data-t="close"></button>
+            </div>
+            <p id="heatSummary" class="fine"></p>
+            <ul id="heatRows" class="heat-rows"></ul>
+            <div id="evidence" hidden>
+              <div class="label" id="evidenceTitle"></div>
+              <ul id="evidenceList" class="evidence-list"></ul>
+            </div>
+          </section>
         </div>
         <div class="label" data-t="history"></div>
         <ul id="history" class="list"></ul>
