@@ -33,6 +33,8 @@ const STR = {
     nothingHeard: '(nothing heard)',
     error: (m) => `Something went wrong: ${m}. Please try again.`,
     question: (n) => `Question ${n}`, explain: 'Explain', apply: 'Apply it',
+    moveApply: 'PROBE · apply it', moveBack: (n) => `GOING BACK → ${n}`, moveNext: (n) => `NEXT → ${n}`,
+    moveCheck: 'CHECKING AN IDEA', moveReadback: 'CHECKING WHAT WAS HEARD', moveStuck: (n) => `STUCK POINT · ${n}`,
     noServer: 'Could not reach the server. Please reload the page.',
     noMic: 'Microphone permission was denied. Allow the mic in your browser settings (it needs an HTTPS link). You can type your answers for now.',
     startFail: (m) => `Could not start the viva: ${m}. Please try again.`,
@@ -83,6 +85,8 @@ const STR = {
     nothingHeard: '(कुछ सुनाई नहीं दिया)',
     error: (m) => `कुछ गड़बड़ हुई: ${m}। कृपया फिर से कोशिश कीजिए।`,
     question: (n) => `सवाल ${n}`, explain: 'समझाइए', apply: 'इस्तेमाल कीजिए',
+    moveApply: 'जाँच · इस्तेमाल', moveBack: (n) => `पीछे चलते हैं → ${n}`, moveNext: (n) => `अगला → ${n}`,
+    moveCheck: 'एक धारणा की जाँच', moveReadback: 'सुनी हुई बात की जाँच', moveStuck: (n) => `अटकने का बिंदु · ${n}`,
     noServer: 'सर्वर से जुड़ नहीं पाए। कृपया पेज दोबारा लोड कीजिए।',
     noMic: 'माइक की अनुमति नहीं मिली। ब्राउज़र की सेटिंग में माइक की अनुमति दीजिए (इसके लिए HTTPS लिंक चाहिए)। तब तक जवाब टाइप कर सकते हैं।',
     startFail: (m) => `वाइवा शुरू नहीं हो पाया: ${m}। कृपया फिर से कोशिश कीजिए।`,
@@ -197,6 +201,7 @@ async function init() {
     o.dataset.hi = c.title_hi || c.title;
     $('chapter').append(o);
   }
+  $('begin').disabled = false; // enabled only once the chapter list has loaded
   setupAccount();
   const k = health.keys;
   if (!k.stt || !k.judge) {
@@ -463,6 +468,7 @@ async function begin() {
   keepAwake();
   show('room');
   startClock();
+  showMove(null);
   examinerSays(session.say, session.audio, session.node && { ...session.node, name: session.nodeName });
 }
 
@@ -605,6 +611,7 @@ async function sendTurn({ blob, text }) {
     $('heard').textContent = data.transcript || t('nothingHeard');
     const ms = data.ms || {};
     $('timing').textContent = `stt ${ms.stt ?? '-'} · judge ${ms.judge ?? '-'} · server ${ms.total ?? '-'} ms`;
+    showMove(data.move, data.nodeName);
     if (data.done) examinerSays(data.say, data.audio, null, () => showResult(data.report, data.say));
     else examinerSays(data.say, data.audio, data.node && { ...data.node, name: data.nodeName });
   } catch (err) {
@@ -613,6 +620,33 @@ async function sendTurn({ blob, text }) {
     status(t('error', err.message));
     busy = false;
     $('talk').disabled = false;
+  }
+}
+
+// The examiner's move as an on-screen label: probing, going back to a prerequisite, moving on,
+// checking a suspected wrong idea, or (at the end) the stuck point. Going back also flashes the track.
+function showMove(move, toName) {
+  const el = $('move');
+  let text = '';
+  let tone = '';
+  if (move?.kind === 'finish') {
+    if (move.stuck) [text, tone] = [t('moveStuck', move.stuck), 'stuck'];
+  } else if (move?.kind === 'diagnose' || move?.kind === 'probe') [text, tone] = [t('moveCheck'), 'check'];
+  else if (move?.kind === 'readback') [text, tone] = [t('moveReadback'), 'check'];
+  else if (move?.transition === 'descend') [text, tone] = [t('moveBack', toName), 'back'];
+  else if (move?.transition === 'apply') [text, tone] = [t('moveApply'), 'probe'];
+  else if (move?.transition === 'sibling') [text, tone] = [t('moveNext', toName), 'next'];
+  el.hidden = !text;
+  if (!text) return;
+  el.textContent = text;
+  el.className = `move ${tone}`;
+  void el.offsetWidth; // restart the entry animation
+  el.classList.add('in');
+  if (tone === 'back') {
+    const fill = $('trackFill');
+    fill.classList.remove('flash');
+    void fill.offsetWidth;
+    fill.classList.add('flash');
   }
 }
 

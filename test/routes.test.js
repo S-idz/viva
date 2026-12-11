@@ -55,6 +55,21 @@ describe('routes, no keys (demo mode)', () => {
     assert.match(bad.body.say, /^Hello!/);
   });
 
+  test('POST /api/turn: reports the examiner move (going back, then the stuck point at the end)', async () => {
+    const { body: sess } = await call(s.base, '/api/session', { json: { chapter: 'photosynthesis' } });
+    const first = await call(s.base, '/api/turn', { json: { session: sess.id, text: 'pata nahi' } });
+    assert.equal(first.status, 200);
+    assert.equal(first.body.move.kind, 'next');
+    assert.equal(first.body.move.transition, 'descend');
+    assert.equal(first.body.move.from, sess.nodeName);
+    assert.equal(first.body.move.stuck, null);
+    let r = first;
+    for (let i = 0; i < 40 && !r.body.done; i += 1) r = await call(s.base, '/api/turn', { json: { session: sess.id, text: 'pata nahi' } });
+    assert.ok(r.body.done, 'the viva finishes');
+    assert.equal(r.body.move.kind, 'finish');
+    assert.equal(r.body.move.stuck, r.body.report.stuck.name);
+  });
+
   test('POST /api/session: unknown chapter is 404', async () => {
     for (const chapter of ['nope', '../content/photosynthesis', 5]) {
       const r = await call(s.base, '/api/session', { json: { chapter } });

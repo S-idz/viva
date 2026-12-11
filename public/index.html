@@ -41,7 +41,7 @@
       <select id="chapter"></select>
     </div>
 
-    <button id="begin" class="primary">
+    <button id="begin" class="primary" disabled>
       <span data-t="begin"></span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
@@ -114,6 +114,7 @@
       <div class="meta"><span id="turnNo" class="turn"></span><span id="clock" class="clock">0:00</span></div>
     </header>
     <div class="track" aria-hidden="true"><div id="trackFill" class="fill"></div></div>
+    <p id="move" class="move" role="status" aria-live="polite" hidden></p>
 
     <section id="examinerCard" class="examiner card">
       <div class="who">

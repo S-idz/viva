@@ -8,6 +8,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - ESLint for the Node app, browser client and tests (`npm run lint`).
 - Dependabot for the AI service's Python dependencies and Docker image.
+- On-screen label for the examiner's move in the viva room: "PROBE · apply it", "GOING BACK → concept" (the progress track flashes), "NEXT → concept", "CHECKING AN IDEA", and "STUCK POINT · concept" at the end, in English and Hindi. `/api/turn` returns it as `move`.
+- The Start button stays disabled until the chapter list has loaded, so an early tap no longer starts a viva with no chapter.
 - Life Processes chapter: 20 concepts (nutrition, respiration, transportation, excretion) with prerequisites, in English, Hindi, Bengali and Marathi.
 
 ### Changed

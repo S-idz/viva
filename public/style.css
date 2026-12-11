@@ -227,6 +227,19 @@ select, input {
 .chain li.stuckpoint { border-color: var(--missing); box-shadow: 0 0 0 3px color-mix(in srgb, var(--missing) 18%, transparent); }
 .chain li.stuckpoint::after { content: attr(data-badge); position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 11px; font-weight: 700; color: var(--brand-ink); background: var(--missing); padding: 3px 8px; border-radius: 999px; }
 
+/* The examiner's move, shown under the progress track */
+.move { width: fit-content; max-width: 100%; margin: 10px 0 0; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--brand); font-size: 13px; font-weight: 700; letter-spacing: .04em; overflow-wrap: anywhere; }
+.move.probe { border-color: var(--brand); }
+.move.next { color: var(--muted); }
+.move.check { color: var(--shaky); border-color: var(--shaky); }
+.move.back { color: var(--missing); border-color: var(--missing); background: color-mix(in srgb, var(--missing) 10%, var(--card)); }
+.move.stuck { color: #fff; border-color: var(--missing); background: var(--missing); }
+.move.in { animation: move-in .35s ease-out; }
+@keyframes move-in { from { opacity: 0; transform: translateY(-6px) scale(.96); } }
+.track .fill.flash { animation: track-back 1s ease-out; }
+@keyframes track-back { 0%, 50% { background: var(--missing); } }
+:lang(hi) .move { letter-spacing: 0; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

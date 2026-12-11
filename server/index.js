@@ -238,6 +238,7 @@ async function runTurn(req, reply, session, { text, audio, t0, ms }) {
     (await judge({ chapter, node, phase, question, transcript: text, recent }));
   ms.judge = Math.round(performance.now() - t1);
 
+  const fromId = state.cur.id;
   const result = step(chapter, state, judgement);
   let say;
   let rep = null;
@@ -288,6 +289,14 @@ async function runTurn(req, reply, session, { text, audio, t0, ms }) {
     done: state.done,
     node: state.cur,
     nodeName: nodeName(chapter, state),
+    // What the examiner just did, for the on-screen label: kind is the engine's move (next, readback,
+    // redirect, diagnose, probe, finish); transition says how the concept changed (apply, descend, sibling).
+    move: {
+      kind: result.kind,
+      transition: result.transition || null,
+      from: conceptName(chapter, fromId, state.lang),
+      stuck: rep?.stuck?.name ?? null,
+    },
     judged: { assessment: judgement.assessment, source: judgement.source },
     report: rep,
     ms,
