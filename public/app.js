@@ -2,6 +2,7 @@
 // otherwise, three screens. No framework, no build step.
 const $ = (id) => document.getElementById(id);
 const MAX_CLIP_MS = 28_000; // speech-to-text REST rejects clips over 30 s
+const WARN_SECONDS = 5; // countdown shown on the talk button before the cut
 const MIN_CLIP_MS = 400; // shorter presses are accidental taps
 const NUDGE_MS = 10_000;
 const DEBUG = new URLSearchParams(location.search).has('debug'); // ?debug shows per-stage timings
@@ -37,7 +38,13 @@ const STR = {
     moveCheck: 'CHECKING AN IDEA', moveReadback: 'CHECKING WHAT WAS HEARD', moveStuck: (n) => `STUCK POINT · ${n}`,
     noServer: 'Could not reach the server. Please reload the page.',
     noMic: 'Microphone permission was denied. Allow the mic in your browser settings (it needs an HTTPS link). You can type your answers for now.',
-    startFail: (m) => `Could not start the viva: ${m}. Please try again.`,
+    startFail: (m) => `Could not start the viva. ${m}`,
+    sendFail: 'Your answer was not sent.', tryAgain: 'Please try again.',
+    tooMany: 'Too many requests right now. Wait a few seconds and try again.',
+    serverBusy: 'The server is busy or waking up. Wait a few seconds and try again.',
+    needHttps: 'The microphone needs a secure (https://) link. Open the https link to speak; for now, type your answers.',
+    noRecorder: 'This browser cannot record audio. Type your answers, or open the link in Chrome.',
+    back: '← Back', secondsLeft: (n) => `${n} s left: finish your sentence`,
     offline: 'No internet connection',
     result: 'Your result', understanding: 'Understanding', ownWords: 'In your own words',
     stuck: (n) => `Hardest topic: ${n}`, noGap: 'No major gaps found.',
@@ -89,7 +96,13 @@ const STR = {
     moveCheck: 'एक धारणा की जाँच', moveReadback: 'सुनी हुई बात की जाँच', moveStuck: (n) => `अटकने का बिंदु · ${n}`,
     noServer: 'सर्वर से जुड़ नहीं पाए। कृपया पेज दोबारा लोड कीजिए।',
     noMic: 'माइक की अनुमति नहीं मिली। ब्राउज़र की सेटिंग में माइक की अनुमति दीजिए (इसके लिए HTTPS लिंक चाहिए)। तब तक जवाब टाइप कर सकते हैं।',
-    startFail: (m) => `वाइवा शुरू नहीं हो पाया: ${m}। कृपया फिर से कोशिश कीजिए।`,
+    startFail: (m) => `वाइवा शुरू नहीं हो पाया। ${m}`,
+    sendFail: 'आपका जवाब नहीं भेजा जा सका।', tryAgain: 'कृपया फिर से कोशिश कीजिए।',
+    tooMany: 'अभी बहुत ज़्यादा अनुरोध आ रहे हैं। कुछ सेकंड रुककर फिर से कोशिश कीजिए।',
+    serverBusy: 'सर्वर अभी व्यस्त है या शुरू हो रहा है। कुछ सेकंड रुककर फिर से कोशिश कीजिए।',
+    needHttps: 'माइक के लिए सुरक्षित (https://) लिंक चाहिए। बोलने के लिए https लिंक खोलिए; तब तक जवाब टाइप कर सकते हैं।',
+    noRecorder: 'यह ब्राउज़र आवाज़ रिकॉर्ड नहीं कर सकता। जवाब टाइप कीजिए, या लिंक क्रोम में खोलिए।',
+    back: '← वापस', secondsLeft: (n) => `${n} सेकंड बाकी: अपनी बात पूरी कीजिए`,
     offline: 'इंटरनेट कनेक्शन नहीं मिला',
     result: 'आपका नतीजा', understanding: 'समझ', ownWords: 'अपने शब्दों में',
     stuck: (n) => `सबसे मुश्किल विषय: ${n}`, noGap: 'कोई बड़ी कमी नहीं मिली।',
@@ -154,6 +167,7 @@ let stream = null;
 let recorder = null;
 let chunks = [];
 let clipTimer = null;
+let warnTimer = null; // counts down the last seconds of a clip
 let nudgeTimer = null;
 let recStartedAt = 0;
 let releasedAt = 0; // set only for spoken turns, so typed demo answers never skew the phone metric
@@ -224,6 +238,15 @@ async function api(path, options) {
     throw err;
   }
   return data;
+}
+
+// A failed request as a message in the student's language, never raw server text or a status code.
+// api() already translates the no-network case, which has no status.
+function friendly(err) {
+  if (!err.status) return err.message;
+  if (err.status === 429) return t('tooMany');
+  if (err.status >= 500) return t('serverBusy');
+  return t('tryAgain');
 }
 
 // ---- accounts (shown only when the server has the AI service) ----
@@ -449,6 +472,8 @@ async function begin() {
     } catch {
       banner(t('noMic'));
     }
+  } else if (health.keys.stt) {
+    banner(t(window.isSecureContext ? 'noRecorder' : 'needHttps')); // say why answers are typed
   }
   $('talk').hidden = !voiceInput;
   $('typed').hidden = voiceInput;
@@ -461,7 +486,7 @@ async function begin() {
     });
   } catch (err) {
     releaseMic();
-    banner(t('startFail', err.message));
+    banner(t('startFail', friendly(err)));
     $('begin').disabled = false;
     return;
   }
@@ -559,9 +584,19 @@ function setupTalk() {
     btn.setAttribute('aria-pressed', 'true');
     $('talkLabel').textContent = t('holding');
     clipTimer = setTimeout(stop, MAX_CLIP_MS);
+    // The clip is cut at MAX_CLIP_MS: count down the last seconds so the student can finish the sentence.
+    let left = WARN_SECONDS;
+    const tick = () => {
+      if (recorder?.state !== 'recording') return;
+      $('talkLabel').textContent = t('secondsLeft', left);
+      left -= 1;
+      if (left > 0) warnTimer = setTimeout(tick, 1000);
+    };
+    warnTimer = setTimeout(tick, MAX_CLIP_MS - WARN_SECONDS * 1000);
   };
   const stop = () => {
     clearTimeout(clipTimer);
+    clearTimeout(warnTimer);
     if (!recorder || recorder.state !== 'recording') return;
     releasedAt = performance.now();
     recorder.stop();
@@ -617,7 +652,7 @@ async function sendTurn({ blob, text }) {
   } catch (err) {
     releasedAt = 0;
     if (err.status === 409 && /in progress/.test(err.message)) return; // the first request is still running
-    status(t('error', err.message));
+    status(`${t('sendFail')} ${friendly(err)}`);
     busy = false;
     $('talk').disabled = false;
   }

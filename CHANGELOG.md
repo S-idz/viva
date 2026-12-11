@@ -10,6 +10,10 @@ All notable changes to this project are documented here. The format follows [Kee
 - Dependabot for the AI service's Python dependencies and Docker image.
 - On-screen label for the examiner's move in the viva room: "PROBE · apply it", "GOING BACK → concept" (the progress track flashes), "NEXT → concept", "CHECKING AN IDEA", and "STUCK POINT · concept" at the end, in English and Hindi. `/api/turn` returns it as `move`.
 - The Start button stays disabled until the chapter list has loaded, so an early tap no longer starts a viva with no chapter.
+- Friendly messages when an answer or a viva start fails, in the student's language (too many requests, server busy or waking up, no internet), instead of raw server text and status codes.
+- When the microphone cannot be used, the start of the viva says why: the page needs an https link, or the browser cannot record audio.
+- A countdown on the talk button for the last 5 seconds before a recording is cut at 28 seconds.
+- The Back button in the viva room is translated.
 - Life Processes chapter: 20 concepts (nutrition, respiration, transportation, excretion) with prerequisites, in English, Hindi, Bengali and Marathi.
 
 ### Changed
@@ -17,6 +21,8 @@ All notable changes to this project are documented here. The format follows [Kee
 - `@anthropic-ai/sdk` updated to 1.19.
 
 ### Fixed
+
+- The install manifest's theme colour now matches the page (#0f3d2e).
 
 - A test that checks English questions contain no Hinglish could never fail: its regular expression held literal backspace characters instead of word boundaries.
 - A cookie with malformed percent-encoding no longer turns every request that carries it into a 500; the bad cookie is skipped.
