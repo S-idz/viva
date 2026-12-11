@@ -26,6 +26,7 @@ test('maps a verdict and marks the source; null when no model verdict or service
   assert.equal(await aiJudge(args), null);
 });
 
-test('reads cookies', () => {
+test('reads cookies and skips malformed percent-encoding', () => {
   assert.deepEqual(readCookies({ headers: { cookie: 'a=1; sb_at=x%3Dy' } }), { a: '1', sb_at: 'x=y' });
+  assert.deepEqual(readCookies({ headers: { cookie: 'bad=%E0%A4%A; sb_at=ok%201; broken=%ZZ' } }), { sb_at: 'ok 1' });
 });

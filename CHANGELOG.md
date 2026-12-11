@@ -8,6 +8,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - ESLint for the Node app, browser client and tests (`npm run lint`).
 - Dependabot for the AI service's Python dependencies and Docker image.
+- Life Processes chapter: 20 concepts (nutrition, respiration, transportation, excretion) with prerequisites, in English, Hindi, Bengali and Marathi.
 
 ### Changed
 
@@ -16,6 +17,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Fixed
 
 - A test that checks English questions contain no Hinglish could never fail: its regular expression held literal backspace characters instead of word boundaries.
+- A cookie with malformed percent-encoding no longer turns every request that carries it into a 500; the bad cookie is skipped.
 
 ### Security
 

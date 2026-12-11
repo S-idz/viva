@@ -9,7 +9,7 @@
 
 AI tutors answer students' questions. Viva has the student explain a concept aloud, in English, Hindi or a mix, and examines it. When an answer breaks, Viva walks back through the prerequisites to the point where understanding stops, names the misconception ("you think current gets used up in the bulb"), quotes the student's own words as evidence, and gives the fix. Teachers see which wrong ideas their class holds.
 
-Covers two NCERT Class 10 chapters: Photosynthesis (Life Processes) and Electricity.
+Covers three NCERT Class 10 topics: Photosynthesis, the full Life Processes chapter (20 concepts: nutrition, respiration, transportation, excretion) and Electricity.
 
 ## Contents
 
@@ -216,7 +216,7 @@ More in [Privacy and safety](docs/wiki/Privacy-and-safety.md).
 
 ## Limitations
 
-- Two Class 10 chapters. Only Electricity has a misconception bank, and its 35 entries are drafts until a teacher verifies them.
+- Three Class 10 topics. Only Electricity has a misconception bank, and its 35 entries are drafts until a teacher verifies them. Life Processes has questions in English, Hindi, Bengali and Marathi; none of the three is certified with real students yet.
 - All evaluation data is synthetic; no real students have been tested yet.
 - The keyword fallback in demo mode is crude by design; real judging needs a Groq or Anthropic key.
 - Not yet tested with Bengali or Marathi speakers.

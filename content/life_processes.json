@@ -1,0 +1,1102 @@
+{
+  "id": "life_processes",
+  "class": 10,
+  "subject": "Science",
+  "title": "Life Processes (Class 10)",
+  "root": "life_processes",
+  "opening": "Hello! Today's viva is on Class 10 Life Processes. I will not say right or wrong until the end, so speak freely in your own words. Hold the mic button while you speak, and let go when you finish. First: what basic processes tell us something is alive, and why is simple diffusion not enough for a large human body?",
+  "hi": {
+    "title": "जैव प्रक्रम (कक्षा 10)",
+    "opening": "नमस्ते! आज का वाइवा कक्षा 10 के जैव प्रक्रम अध्याय पर है। सही या गलत अंत में ही बताया जाएगा, इसलिए अपने शब्दों में खुलकर बोलिए। बोलते समय माइक बटन दबाए रखिए और बात पूरी होने पर छोड़ दीजिए। पहला सवाल: किन बुनियादी प्रक्रियाओं से पता चलता है कि कोई जीव ज़िंदा है, और बड़े मानव शरीर के लिए सिर्फ़ विसरण काफ़ी क्यों नहीं है?"
+  },
+  "bn": {
+    "title": "জীবন প্রক্রিয়া (দশম শ্রেণি)",
+    "opening": "নমস্কার! আজকের ভাইভা দশম শ্রেণির জীবন প্রক্রিয়া অধ্যায়ের ওপর। আমি শেষ পর্যন্ত ঠিক বা ভুল বলব না, তাই নিজের ভাষায় নির্ভয়ে বলুন। বলার সময় মাইক বোতাম চেপে ধরে রাখুন এবং কথা শেষ হলে ছেড়ে দিন। প্রথম প্রশ্ন: কোন মৌলিক প্রক্রিয়াগুলো দেখে বোঝা যায় কিছু জীবিত আছে, আর বড় মানবদেহের জন্য শুধু ব্যাপন যথেষ্ট নয় কেন?"
+  },
+  "mr": {
+    "title": "जीवनप्रक्रिया (इयत्ता 10 वी)",
+    "opening": "नमस्कार! आजची तोंडी परीक्षा इयत्ता दहावीच्या जीवनप्रक्रिया या पाठावर आहे. मी शेवटपर्यंत चूक किंवा बरोबर सांगणार नाही, त्यामुळे स्वतःच्या शब्दांत मोकळेपणाने बोला. बोलताना माइक बटण दाबून ठेवा आणि बोलून झाल्यावर सोडा. पहिला प्रश्न: कोणत्या मूलभूत प्रक्रियावरून एखादी गोष्ट सजीव आहे हे समजते, आणि मोठ्या मानवी शरीरासाठी फक्त विसरण पुरेसे का नाही?"
+  },
+  "nodes": [
+    {
+      "id": "life_processes",
+      "name": "Life processes & multicellular needs",
+      "explain_q": "What basic processes keep an organism alive, and why is simple diffusion not enough for a multicellular human body?",
+      "core": "Living organisms perform maintenance processes even when asleep: nutrition, respiration, transportation and excretion. In single-celled organisms the whole surface contacts the environment, so diffusion suffices; in multicellular humans most cells are deep inside and too far from the surface for diffusion alone.",
+      "apply_probe": "A single-celled amoeba has no heart or lungs, yet it stays alive. Why would a human die without a transport system even if our skin touches air?",
+      "probes": {
+        "clarify": "What do you mean by maintenance processes? Name the four main ones that keep a body running.",
+        "apply": "A single-celled amoeba has no heart or lungs, yet it stays alive. Why would a human die without a transport system even if our skin touches air?",
+        "contrast": "How is a visible movement like running different from the hidden molecular movements that define life?"
+      },
+      "revise": "Draw a two-column chart comparing Amoeba and a human body for how food and oxygen reach cells.",
+      "misconceptions": [
+        {
+          "id": "lp_movement_only",
+          "statement": "Only things that visibly move from place to place are alive.",
+          "fix": "Plants are alive without walking; life depends on continuous molecular maintenance inside cells."
+        }
+      ],
+      "prereqs": ["autotrophic_nutrition", "heterotrophic_nutrition", "respiration_overview", "transportation_overview", "excretion_overview"],
+      "hi": {
+        "name": "जैव प्रक्रम और बहुकोशिकीय आवश्यकताएँ",
+        "explain_q": "जीव को ज़िंदा रखने वाली बुनियादी प्रक्रियाएँ क्या हैं, और बहुकोशिकीय मानव शरीर के लिए सिर्फ़ विसरण काफ़ी क्यों नहीं है?",
+        "apply_probe": "एककोशिकीय अमीबा के पास दिल या फेफड़े नहीं होते, फिर भी वह ज़िंदा रहता है। अगर हमारी त्वचा हवा को छूती है, तो भी परिवहन तंत्र के बिना इंसान क्यों नहीं बचेगा?",
+        "probes": {
+          "clarify": "शरीर को चलाने वाली चार मुख्य रखरखाव प्रक्रियाएँ कौन-सी हैं? अपने शब्दों में बताइए।",
+          "apply": "एककोशिकीय अमीबा के पास दिल या फेफड़े नहीं होते, फिर भी वह ज़िंदा रहता है। इंसान को परिवहन तंत्र की ज़रूरत क्यों पड़ती है?",
+          "contrast": "दौड़ने जैसी बाहरी हरकत और कोशिकाओं के अंदर होने वाली अणुओं की हलचल में क्या फ़र्क़ है?"
+        },
+        "revise": "अमीबा और इंसान में भोजन तथा ऑक्सीजन कोशिकाओं तक कैसे पहुँचते हैं, इसकी तुलना तालिका बनाइए।"
+      },
+      "bn": {
+        "name": "জীবন প্রক্রিয়া ও বহুকোষী চাহিদা",
+        "explain_q": "কোন মৌলিক প্রক্রিয়াগুলো একটি জীবকে বাঁচিয়ে রাখে, আর বহুকোষী মানবদেহের জন্য শুধু ব্যাপন যথেষ্ট নয় কেন?",
+        "apply_probe": "এককোষী অ্যামিবার হৃৎপিণ্ড বা ফুসফুস নেই, তবুও সে বাঁচে। মানুষের ত্বক বাতাসের সংস্পর্শে থাকলেও পরিবহন তন্ত্র ছাড়া মানুষ বাঁচবে না কেন?",
+        "probes": {
+          "clarify": "দেহ সচল রাখার চারটি প্রধান প্রক্রিয়া কী কী? নিজের ভাষায় বলুন।",
+          "apply": "অ্যামিবার কোনো পরিবহন তন্ত্র নেই, তবুও সে বাঁচে; কিন্তু মানুষের ক্ষেত্রে এটি কেন দরকার?",
+          "contrast": "দৌড়ানোর মতো বাহ্যিক নড়াচড়া আর কোষের ভেতরের অণুর চলনের মধ্যে পার্থক্য কী?"
+        },
+        "revise": "অ্যামিবা আর মানবদেহে খাবার ও অক্সিজেন কীভাবে কোষে পৌঁছায় তার একটি তুলনামূলক ছক আঁকুন।"
+      },
+      "mr": {
+        "name": "जीवनप्रक्रिया आणि बहुपेशीय गरजा",
+        "explain_q": "सजीवाला जिवंत ठेवणाऱ्या मूलभूत प्रक्रिया कोणत्या आहेत आणि बहुपेशीय मानवी शरीरासाठी फक्त विसरण पुरेसे का नाही?",
+        "apply_probe": "एकपेशीय अमीबाला हृदय किंवा फुफ्फुसे नसतात तरी तो जिवंत राहतो. मानवाची त्वचा हवेच्या संपर्कात असूनही परिवहन संस्थेशिवाय मानव का जगू शकत नाही?",
+        "probes": {
+          "clarify": "शरीर चालू ठेवणाऱ्या चार मुख्य जीवनप्रक्रिया कोणत्या आहेत? स्वतःच्या शब्दांत सांगा.",
+          "apply": "अमीबामध्ये परिवहन संस्था नाही पण मानवामध्ये ती आवश्यक का असते?",
+          "contrast": "धावण्यासारखी बाह्य हालचाल आणि पेशींच्या आत होणारी रेणूंची हालचाल यांत काय फरक आहे?"
+        },
+        "revise": "अमीबा आणि मानवी शरीरात अन्न व ऑक्सिजन पेशींपर्यंत कसे पोहोचते याचा तुलनात्मक तक्ता काढा."
+      }
+    },
+    {
+      "id": "autotrophic_nutrition",
+      "name": "Autotrophic nutrition & photosynthesis",
+      "explain_q": "How do green plants make their own food? Explain the three main events of photosynthesis.",
+      "core": "Green plants use sunlight, carbon dioxide and water to make glucose and release oxygen in three events: (1) chlorophyll absorbs light energy; (2) light energy converts to chemical energy and water splits into hydrogen and oxygen; (3) carbon dioxide is reduced to carbohydrates (glucose).",
+      "apply_probe": "Desert plants open their stomata only at night. How can they still complete photosynthesis during the day?",
+      "probes": {
+        "clarify": "Where does the oxygen released in photosynthesis come from—water or carbon dioxide?",
+        "apply": "Desert plants open their stomata only at night. How can they still complete photosynthesis during the day?",
+        "contrast": "How is autotrophic nutrition in a mango tree different from heterotrophic nutrition in a mushroom?"
+      },
+      "revise": "Write the balanced photosynthesis equation and label which step happens in light versus dark.",
+      "misconceptions": [
+        {
+          "id": "photo_soil_food",
+          "statement": "Plants absorb their food directly from the soil through roots.",
+          "fix": "Roots take in water and minerals, not food; leaves synthesise glucose from carbon dioxide and water."
+        }
+      ],
+      "prereqs": ["light_chlorophyll", "co2_entry", "water_transport", "food_storage"],
+      "hi": {
+        "name": "स्वपोषी पोषण और प्रकाश संश्लेषण",
+        "explain_q": "हरे पौधे अपना खाना खुद कैसे बनाते हैं? प्रकाश संश्लेषण की तीन मुख्य घटनाएँ समझाइए।",
+        "apply_probe": "रेगिस्तानी पौधे अपने रंध्र सिर्फ़ रात में खोलते हैं। फिर भी वे दिन में प्रकाश संश्लेषण कैसे पूरा कर पाते हैं?",
+        "probes": {
+          "clarify": "प्रकाश संश्लेषण में निकलने वाली ऑक्सीजन कहाँ से आती है—पानी से या कार्बन डाइऑक्साइड से?",
+          "apply": "रेगिस्तानी पौधे अपने रंध्र सिर्फ़ रात में खोलते हैं। फिर भी वे दिन में प्रकाश संश्लेषण कैसे पूरा कर पाते हैं?",
+          "contrast": "आम के पेड़ के स्वपोषी पोषण और मशरूम के विषमपोषी पोषण में क्या फ़र्क़ है?"
+        },
+        "revise": "प्रकाश संश्लेषण का संतुलित समीकरण लिखिए और हर चरण का क्रम दिखाइए।"
+      },
+      "bn": {
+        "name": "স্বভোজী পুষ্টি ও সালোকসংশ্লেষ",
+        "explain_q": "সবুজ উদ্ভিদ কীভাবে নিজের খাবার তৈরি করে? সালোকসংশ্লেষের তিনটি প্রধান ধাপ বুঝিয়ে বলুন।",
+        "apply_probe": "মরুভূমির উদ্ভিদ কেবল রাতে পত্ররন্ধ্র খোলে। তবুও তারা দিনে কীভাবে সালোকসংশ্লেষ সম্পন্ন করে?",
+        "probes": {
+          "clarify": "সালোকসংশ্লেষে উৎপন্ন অক্সিজেন কোথা থেকে আসে—জল না কার্বন ডাইঅক্সাইড থেকে?",
+          "apply": "মরুভূমির উদ্ভিদ কেবল রাতে পত্ররন্ধ্র খোলে। তবুও দিনে কীভাবে খাবার তৈরি হয়?",
+          "contrast": "আম গাছের স্বভোজী পুষ্টি আর ছত্রাকের পরভোজী পুষ্টির মধ্যে পার্থক্য কী?"
+        },
+        "revise": "সালোকসংশ্লেষের সমীকরণ লিখে আলোক ও অন্ধকার দশার ধাপগুলো আলাদা করে দেখান।"
+      },
+      "mr": {
+        "name": "स्वयंपोषी पोषण आणि प्रकाशसंश्लेषण",
+        "explain_q": "हिरव्या वनस्पती स्वतःचे अन्न कसे तयार करतात? प्रकाशसंश्लेषणाच्या तीन मुख्य घटना स्पष्ट करा.",
+        "apply_probe": "वाळवंटी वनस्पती त्यांचे पर्णरंध्र फक्त रात्री उघडतात. तरीही त्या दिवसा प्रकाशसंश्लेषण कसे पूर्ण करू शकतात?",
+        "probes": {
+          "clarify": "प्रकाशसंश्लेषणात बाहेर पडणारा ऑक्सिजन नेमका कशातून येतो—पाण्यातून की कार्बन डायऑक्साइडमधून?",
+          "apply": "वाळवंटी वनस्पती फक्त रात्री पर्णरंध्र उघडून दिवसा प्रकाशसंश्लेषण कसे करतात?",
+          "contrast": "आंब्याच्या झाडाचे स्वयंपोषी पोषण आणि बुरशीचे परपोषी पोषण यांत काय फरक आहे?"
+        },
+        "revise": "प्रकाशसंश्लेषणाचे संतुलित समीकरण लिहून त्यातील तीन टप्पे वेगळे दाखवा."
+      }
+    },
+    {
+      "id": "light_chlorophyll",
+      "name": "Light energy & chlorophyll",
+      "explain_q": "What roles do sunlight and chlorophyll play inside a leaf?",
+      "core": "Chlorophyll inside chloroplasts traps light energy, which splits water molecules into hydrogen and oxygen and converts light energy into chemical energy.",
+      "apply_probe": "Why does a variegated leaf show no starch in its white patches after staying in sunlight?",
+      "probes": {
+        "clarify": "Is chlorophyll food for the plant, or does it do a different job? Explain.",
+        "apply": "Why does a variegated leaf show no starch in its white patches after staying in sunlight?",
+        "contrast": "If you shine light on water in a glass bottle without chlorophyll, why does no glucose form?"
+      },
+      "revise": "Review the variegated leaf (croton or money plant) iodine experiment in NCERT Activity 5.1.",
+      "misconceptions": [
+        {
+          "id": "chloro_is_food",
+          "statement": "Chlorophyll itself is food or provides green colour only.",
+          "fix": "Chlorophyll is a light-absorbing pigment inside chloroplasts, not food."
+        }
+      ],
+      "prereqs": ["energy_conversion"],
+      "hi": {
+        "name": "प्रकाश ऊर्जा और क्लोरोफ़िल",
+        "explain_q": "पत्ती के अंदर सूरज की रोशनी और क्लोरोफ़िल क्या भूमिका निभाते हैं?",
+        "apply_probe": "धूप में रखने के बाद भी चितकबरी पत्ती के सफ़ेद हिस्सों में स्टार्च क्यों नहीं मिलता?",
+        "probes": {
+          "clarify": "क्या क्लोरोफ़िल पौधे का खाना है या वह कोई और काम करता है? समझाइए।",
+          "apply": "धूप में रखने के बाद भी चितकबरी पत्ती के सफ़ेद हिस्सों में स्टार्च क्यों नहीं मिलता?",
+          "contrast": "क्लोरोफ़िल के बिना बोतल में पानी और धूप रखने से ग्लूकोज़ क्यों नहीं बनता?"
+        },
+        "revise": "चितकबरी पत्ती पर आयोडीन परीक्षण का चित्र और निष्कर्ष दोहराइए।"
+      },
+      "bn": {
+        "name": "আলোক শক্তি ও ক্লোরোফিল",
+        "explain_q": "পাতার ভেতরে সূর্যালোক ও ক্লোরোফিলের ভূমিকা কী?",
+        "apply_probe": "রোদে রাখার পরও বিচিত্রবর্ণ পাতার সাদা অংশে শ্বেতসার পাওয়া যায় না কেন?",
+        "probes": {
+          "clarify": "ক্লোরোফিল কি উদ্ভিদের খাবার, নাকি এর কাজ আলাদা? বুঝিয়ে বলুন।",
+          "apply": "রোদে রাখার পরও বিচিত্রবর্ণ পাতার সাদা অংশে শ্বেতসার তৈরি হয় না কেন?",
+          "contrast": "ক্লোরোফিল ছাড়া কাচের বোতলে জল ও রোদ রাখলে গ্লুকোজ তৈরি হয় না কেন?"
+        },
+        "revise": "বিচিত্রবর্ণ পাতায় আয়োডিন পরীক্ষার কার্যকলাপটি খাতায় এঁকে অভ্যাস করুন।"
+      },
+      "mr": {
+        "name": "प्रकाश ऊर्जा आणि हरितद्रव्य",
+        "explain_q": "पानाच्या आत सूर्यप्रकाश आणि हरितद्रव्याची नेमकी भूमिका काय असते?",
+        "apply_probe": "उन्हात ठेवल्यानंतरही चित्रविचित्र पानाच्या पांढऱ्या भागात पिष्ट का आढळत नाही?",
+        "probes": {
+          "clarify": "हरितद्रव्य हे झाडाचे अन्न आहे का, की त्याचे काम वेगळे आहे? स्पष्ट करा.",
+          "apply": "उन्हात ठेवलेल्या चित्रविचित्र पानाच्या पांढऱ्या भागात पिष्ट का तयार होत नाही?",
+          "contrast": "हरितद्रव्याशिवाय बाटलीत पाणी आणि ऊन दिल्यास ग्लुकोज का तयार होत नाही?"
+        },
+        "revise": "चित्रविचित्र पानावरील आयोडीन चाचणीचा प्रयोग आणि निष्कर्ष पुन्हा वाचा."
+      }
+    },
+    {
+      "id": "energy_conversion",
+      "name": "Energy conversion in life",
+      "explain_q": "How does energy change form during photosynthesis and then inside our body?",
+      "core": "Energy is neither created nor destroyed; it changes form. Plants convert solar light energy into chemical energy stored in glucose bonds, which respiration later converts into cellular energy (ATP).",
+      "apply_probe": "Think of the chapati or rice you eat for lunch. Where did that energy originally come from?",
+      "probes": {
+        "clarify": "Does a plant create new energy out of nothing, or transform existing energy?",
+        "apply": "Think of the chapati or rice you eat for lunch. Where did that energy originally come from?",
+        "contrast": "How is light energy different from the chemical energy stored inside a grain of rice?"
+      },
+      "revise": "Trace the energy arrow from the Sun to wheat leaf to chapati to your muscles.",
+      "misconceptions": [
+        {
+          "id": "sun_becomes_glucose",
+          "statement": "Sunlight itself turns into glucose mass.",
+          "fix": "Sunlight supplies energy to bond carbon dioxide and water; matter comes from CO2 and H2O."
+        }
+      ],
+      "prereqs": [],
+      "hi": {
+        "name": "ऊर्जा का रूपांतरण",
+        "explain_q": "प्रकाश संश्लेषण के दौरान और फिर हमारे शरीर के अंदर ऊर्जा का रूप कैसे बदलता है?",
+        "apply_probe": "आप जो रोटी या चावल खाते हैं, उसकी ऊर्जा असल में कहाँ से आई?",
+        "probes": {
+          "clarify": "क्या पौधा नई ऊर्जा पैदा करता है या किसी मौजूदा ऊर्जा का रूप बदलता है?",
+          "apply": "आप जो रोटी या चावल खाते हैं, उसकी ऊर्जा असल में कहाँ से आई?",
+          "contrast": "सूरज की प्रकाश ऊर्जा और चावल के दाने में जमा रासायनिक ऊर्जा में क्या अंतर है?"
+        },
+        "revise": "सूरज से गेहूँ की पत्ती, फिर रोटी और आपकी मांसपेशियों तक ऊर्जा का प्रवाह तीर से बनाइए।"
+      },
+      "bn": {
+        "name": "শক্তির রূপান্তর",
+        "explain_q": "সালোকসংশ্লেষের সময় এবং পরে আমাদের দেহের ভেতরে শক্তির রূপ কীভাবে বদলায়?",
+        "apply_probe": "আপনি দুপুরে যে ভাত বা রুটি খান, তার শক্তি মূলত কোথা থেকে এসেছে?",
+        "probes": {
+          "clarify": "উদ্ভিদ কি নতুন শক্তি তৈরি করে, নাকি একটি রূপ থেকে অন্য রূপে বদলায়?",
+          "apply": "আপনি যে ভাত বা রুটি খান, তার শক্তি আসল উৎস কী?",
+          "contrast": "সূর্যালোকের শক্তি আর চালের দানায় সঞ্চিত রাসায়নিক শক্তির মধ্যে তফাৎ কী?"
+        },
+        "revise": "সূর্য থেকে পাতা, সেখান থেকে খাদ্য ও পেশিতে শক্তির প্রবাহের একটি ধাপচিত্র আঁকুন।"
+      },
+      "mr": {
+        "name": "ऊर्जेचे रूपांतरण",
+        "explain_q": "प्रकाशसंश्लेषणादरम्यान आणि नंतर आपल्या शरीरात ऊर्जेचे रूप कसे बदलते?",
+        "apply_probe": "तुम्ही दुपारी जी भाकरी किंवा भात खाता, त्यातील ऊर्जा मूळची कोठून आली आहे?",
+        "probes": {
+          "clarify": "वनस्पती शून्यातून नवीन ऊर्जा तयार करते का, की उपलब्ध ऊर्जेचे रूप बदलते?",
+          "apply": "तुम्ही खात असलेल्या भाकरी किंवा भातातील ऊर्जा मूळची कोठून आली?",
+          "contrast": "सूर्याची प्रकाश ऊर्जा आणि तांदळाच्या दाण्यात साठलेली रासायनिक ऊर्जा यांत काय फरक आहे?"
+        },
+        "revise": "सूर्य ते पानातील अन्न आणि पुढे तुमच्या स्नायूंपर्यंत ऊर्जेच्या रूपांतरणाचा मार्ग काढा."
+      }
+    },
+    {
+      "id": "co2_entry",
+      "name": "Stomata & gas exchange",
+      "explain_q": "How does carbon dioxide enter a leaf, and how does the plant prevent too much water loss?",
+      "core": "Carbon dioxide enters through stomata, tiny pores mostly on the underside of leaves. Guard cells swell with water to open the pore and shrink when losing water to close it, limiting transpiration.",
+      "apply_probe": "If you coat the underside of a leaf with Vaseline, how will it affect photosynthesis and why?",
+      "probes": {
+        "clarify": "What causes guard cells to open or close the stomatal pore?",
+        "apply": "If you coat the underside of a leaf with Vaseline, how will it affect photosynthesis and why?",
+        "contrast": "How does gas entry through stomata differ from water entry through roots?"
+      },
+      "revise": "Draw an open and closed stoma with labelled guard cells and chloroplasts.",
+      "misconceptions": [
+        {
+          "id": "co2_via_roots",
+          "statement": "Plants take in carbon dioxide through their roots with water.",
+          "fix": "Roots absorb water and dissolved minerals; carbon dioxide gas enters from air via leaf stomata."
+        }
+      ],
+      "prereqs": ["diffusion"],
+      "hi": {
+        "name": "रंध्र और गैसों का आदान-प्रदान",
+        "explain_q": "कार्बन डाइऑक्साइड पत्ती के अंदर कैसे जाती है, और पौधा ज़्यादा पानी बहने से कैसे बचाता है?",
+        "apply_probe": "अगर पत्ती की निचली सतह पर वैसलीन लगा दें, तो प्रकाश संश्लेषण पर क्या असर होगा और क्यों?",
+        "probes": {
+          "clarify": "रक्षक कोशिकाएँ रंध्र को कब और कैसे खोलती या बंद करती हैं?",
+          "apply": "अगर पत्ती की निचली सतह पर वैसलीन लगा दें, तो प्रकाश संश्लेषण पर क्या असर होगा?",
+          "contrast": "रंध्रों से गैस के प्रवेश और जड़ों से पानी के अवशोषण में क्या अंतर है?"
+        },
+        "revise": "खुले और बंद रंध्र का नामांकित चित्र बनाइए जिसमें रक्षक कोशिकाएँ दिखें।"
+      },
+      "bn": {
+        "name": "পত্ররন্ধ্র ও গ্যাসীয় বিনিময়",
+        "explain_q": "কার্বন ডাইঅক্সাইড পাতার ভেতরে কীভাবে ঢোকে, আর উদ্ভিদ অতিরিক্ত জলক্ষয় কীভাবে আটকায়?",
+        "apply_probe": "পাতার নিচের পিঠে ভ্যাসলিন মাখিয়ে দিলে সালোকসংশ্লেষের ওপর কী প্রভাব পড়বে এবং কেন?",
+        "probes": {
+          "clarify": "রক্ষীকোষ কীভাবে পত্ররন্ধ্র খোলে বা বন্ধ করে?",
+          "apply": "পাতার নিচের দিকে ভ্যাসলিন লাগালে সালোকসংশ্লেষে কী সমস্যা হবে?",
+          "contrast": "পত্ররন্ধ্র দিয়ে গ্যাস ঢোকা আর মূল দিয়ে জল শোষণের মধ্যে পার্থক্য কী?"
+        },
+        "revise": "খোলা ও বন্ধ পত্ররন্ধ্রের চিহ্নিত চিত্র এঁকে রক্ষীকোষের কাজ লিখুন।"
+      },
+      "mr": {
+        "name": "पर्णरंध्रे आणि वायूंची देवाणघेवाण",
+        "explain_q": "कार्बन डायऑक्साइड पानाच्या आत कसा शिरतो आणि वनस्पती जास्त पाणी वाहून जाणे कसे टाळते?",
+        "apply_probe": "पानाच्या खालच्या बाजूला व्हॅसलीन लावले तर प्रकाशसंश्लेषणावर काय परिणाम होईल आणि का?",
+        "probes": {
+          "clarify": "रक्षक पेशी पर्णरंध्र केव्हा आणि कसे उघडतात किंवा बंद करतात?",
+          "apply": "पानाच्या खालच्या पृष्ठभागावर व्हॅसलीन लावल्यास प्रकाशसंश्लेषणावर काय परिणाम होईल?",
+          "contrast": "पर्णरंध्रांतून वायू आत येणे आणि मुळांतून पाणी शोषणे यांत काय फरक आहे?"
+        },
+        "revise": "उघडलेल्या आणि बंद पर्णरंध्राची नामनिर्देशित आकृती काढून रक्षक पेशींचे कार्य लिहा."
+      }
+    },
+    {
+      "id": "diffusion",
+      "name": "Diffusion",
+      "explain_q": "What is diffusion? Explain how it helps gases move in leaves and lungs.",
+      "core": "Diffusion is the passive movement of molecules from a region of higher concentration to a region of lower concentration until balanced. Because leaves use up CO2, outside concentration stays higher so more CO2 diffuses in.",
+      "apply_probe": "If you light an incense stick in one corner of a closed room, why does the scent reach the opposite corner without a fan?",
+      "probes": {
+        "clarify": "Does diffusion need the cell to spend ATP energy, or does it happen naturally?",
+        "apply": "If you light an incense stick in one corner of a closed room, why does the scent reach the opposite corner without a fan?",
+        "contrast": "Why does oxygen diffuse out of a sunlit leaf while carbon dioxide diffuses in at the same time?"
+      },
+      "revise": "Draw arrows showing high-to-low concentration for CO2 entering a leaf and O2 leaving.",
+      "misconceptions": [
+        {
+          "id": "diffusion_needs_pump",
+          "statement": "Leaves actively pump or suck in carbon dioxide using energy.",
+          "fix": "Gas exchange happens by passive diffusion down the concentration gradient."
+        }
+      ],
+      "prereqs": [],
+      "hi": {
+        "name": "विसरण",
+        "explain_q": "विसरण क्या होता है? बताइए यह पत्तियों और फेफड़ों में गैसों की आवाजाही में कैसे मदद करता है।",
+        "apply_probe": "बंद कमरे के एक कोने में अगरबत्ती जलाने पर बिना पंखे के खुशबू दूसरे कोने तक कैसे पहुँचती है?",
+        "probes": {
+          "clarify": "क्या विसरण के लिए कोशिका को ऊर्जा खर्च करनी पड़ती है, या यह अपने आप होता है?",
+          "apply": "कमरे के एक कोने में अगरबत्ती जलाने पर खुशबू पूरे कमरे में अपने आप कैसे फैलती है?",
+          "contrast": "दिन के समय पत्ती से ऑक्सीजन बाहर और कार्बन डाइऑक्साइड अंदर एक साथ कैसे जा पाती हैं?"
+        },
+        "revise": "अधिक सांद्रता से कम सांद्रता की ओर गैसों के जाने के तीर वाला चित्र बनाइए।"
+      },
+      "bn": {
+        "name": "ব্যাপন",
+        "explain_q": "ব্যাপন কী? পাতা ও ফুসফুসে গ্যাস চলাচলে এটি কীভাবে সাহায্য করে বুঝিয়ে বলুন।",
+        "apply_probe": "বন্ধ ঘরের এক কোণে ধূপকাঠি জ্বালালে পাখা ছাড়াই গন্ধ অন্য কোণে পৌঁছায় কেন?",
+        "probes": {
+          "clarify": "ব্যাপনের জন্য কি কোষকে শক্তি খরচ করতে হয়, নাকি এটি আপনাআপনি ঘটে?",
+          "apply": "ঘরের এক কোণে ধূপ জ্বালালে পাখা ছাড়াই সুগন্ধ ছড়িয়ে পড়ে কেন?",
+          "contrast": "দিনের বেলায় পাতা থেকে অক্সিজেন বেরিয়ে যায় আর কার্বন ডাইঅক্সাইড ভেতরে ঢোকে কীভাবে?"
+        },
+        "revise": "বেশি ঘনত্ব থেকে কম ঘনত্বের দিকে গ্যাসের চলাচলের দিক তীর দিয়ে এঁকে দেখান।"
+      },
+      "mr": {
+        "name": "विसरण",
+        "explain_q": "विसरण म्हणजे काय? पाने आणि फुफ्फुसांत वायूंच्या हालचालीस ते कशी मदत करते ते सांगा.",
+        "apply_probe": "बंद खोलीच्या एका कोपऱ्यात अगरबत्ती लावली तर पंख्याशिवाय सुगंध दुसऱ्या कोपऱ्यापर्यंत कसा पोहोचतो?",
+        "probes": {
+          "clarify": "विसरणासाठी पेशीला ऊर्जा खर्च करावी लागते का, की ते नैसर्गिकरीत्या घडते?",
+          "apply": "खोलीच्या एका कोपऱ्यात अगरबत्ती लावली तर संपूर्ण खोलीत वास कसा पसरतो?",
+          "contrast": "दिवसा पानातून ऑक्सिजन बाहेर पडतो आणि त्याच वेळी कार्बन डायऑक्साइड आत कसा जातो?"
+        },
+        "revise": "जास्त संहतीकडून कमी संहतीकडे वायू कसे जातात याचे बाण असलेले चित्र काढा."
+      }
+    },
+    {
+      "id": "water_transport",
+      "name": "Xylem & transpiration pull",
+      "explain_q": "How does water reach the top of a tall tree from the soil without a heart?",
+      "core": "Roots absorb water by osmosis and active ion uptake creating root pressure, while xylem vessels form continuous tubes up to the leaves. Evaporation of water from stomata (transpiration) creates a suction pull that draws the water column upward.",
+      "apply_probe": "If you place a white flower stem in blue ink water for a few hours, what changes will you observe and why?",
+      "probes": {
+        "clarify": "Which pulls water higher in a tall tree during daytime—root pressure or transpiration pull?",
+        "apply": "If you place a white flower stem in blue ink water for a few hours, what changes will you observe and why?",
+        "contrast": "How is xylem transport different from phloem transport in direction and energy use?"
+      },
+      "revise": "Compare root pressure (night) and transpiration pull (day) using NCERT Figure 5.10.",
+      "misconceptions": [
+        {
+          "id": "phloem_carries_water",
+          "statement": "Phloem carries water upward and xylem carries food.",
+          "fix": "Xylem carries water and minerals upward; phloem translocates prepared food in both directions."
+        }
+      ],
+      "prereqs": [],
+      "hi": {
+        "name": "जाइलम और वाष्पोत्सर्जन खिंचाव",
+        "explain_q": "बिना दिल के भी मिट्टी से पानी ऊँचे पेड़ की चोटी तक कैसे पहुँचता है?",
+        "apply_probe": "अगर सफ़ेद फूल की डंडी को नीली स्याही वाले पानी में कुछ घंटे रखें, तो क्या बदलाव दिखेगा और क्यों?",
+        "probes": {
+          "clarify": "दिन में ऊँचे पेड़ में पानी ऊपर ले जाने में जड़ दाब बड़ा है या वाष्पोत्सर्जन खिंचाव?",
+          "apply": "सफ़ेद फूल को नीली स्याही वाले पानी में रखने पर पंखुड़ियों में क्या दिखेगा और क्यों?",
+          "contrast": "जाइलम और फ़्लोएम के परिवहन में दिशा और ऊर्जा के इस्तेमाल का क्या अंतर है?"
+        },
+        "revise": "जाइलम में ऊपर की ओर पानी चढ़ने और वाष्पोत्सर्जन खिंचाव का चित्र बनाइए।"
+      },
+      "bn": {
+        "name": "জাইলেম ও বাষ্পমোচন টান",
+        "explain_q": "হৃৎপিণ্ড ছাড়াই মাটি থেকে জল লম্বা গাছের মাথায় পৌঁছায় কীভাবে?",
+        "apply_probe": "সাদা ফুলের ডাঁটা কয়েক ঘণ্টা নীল কালির জলে রাখলে কী পরিবর্তন দেখবেন এবং কেন?",
+        "probes": {
+          "clarify": "দিনের বেলায় লম্বা গাছে জল তুলতে মূলজ চাপ বেশি কাজ করে নাকি বাষ্পমোচন টান?",
+          "apply": "সাদা ফুল নীল কালির জলে রাখলে কী দেখা যাবে এবং এর কারণ কী?",
+          "contrast": "জাইলেম ও ফ্লোয়েম পরিবহনের দিক এবং শক্তির ব্যবহারে পার্থক্য কী?"
+        },
+        "revise": "জাইলেম বাহিকা দিয়ে জল ওঠা ও বাষ্পমোচন টানের একটি চিত্র এঁকে অভ্যাস করুন।"
+      },
+      "mr": {
+        "name": "जलवाहिनी आणि बाष्पोत्सर्जन ताण",
+        "explain_q": "हृदय नसतानाही मातीतील पाणी उंच झाडाच्या शेंड्यापर्यंत कसे पोहोचते?",
+        "apply_probe": "पांढऱ्या फुलाची देठ काही तास निळ्या शाईच्या पाण्यात ठेवल्यास काय बदल दिसेल आणि का?",
+        "probes": {
+          "clarify": "दिवसा उंच झाडात पाणी वर नेण्यासाठी मुळांचा दाब महत्त्वाचा असतो की बाष्पोत्सर्जन ताण?",
+          "apply": "पांढरे फूल निळ्या शाईच्या पाण्यात ठेवल्यास पाकळ्यांवर काय दिसेल आणि का?",
+          "contrast": "जलवाहिनी आणि रसवाहिनी यांच्या वहनाच्या दिशेत व ऊर्जेच्या वापरात काय फरक आहे?"
+        },
+        "revise": "जलवाहिनीतून पाणी वर चढण्याची आणि बाष्पोत्सर्जन ताणाची आकृती काढून सराव करा."
+      }
+    },
+    {
+      "id": "food_storage",
+      "name": "Glucose to starch & translocation",
+      "explain_q": "What happens to the glucose made by leaves, how does it reach roots, and how do we test for it?",
+      "core": "Extra glucose is stored as starch. Phloem translocates soluble food (sucrose) to growing parts and roots using ATP energy. To test a leaf for starch, boil in water, then alcohol to remove chlorophyll, and add iodine which turns blue-black.",
+      "apply_probe": "If half a leaf is covered with black paper in sunlight and then tested with iodine, what colours will the two halves show?",
+      "probes": {
+        "clarify": "Why do we boil the leaf in alcohol before adding iodine solution?",
+        "apply": "If half a leaf is covered with black paper in sunlight and then tested with iodine, what colours will the two halves show?",
+        "contrast": "Does iodine turn blue-black for glucose or for starch? How do phloem and xylem differ here?"
+      },
+      "revise": "Write the 4 steps of the starch iodine test and why each liquid (water, alcohol, iodine) is used.",
+      "misconceptions": [
+        {
+          "id": "iodine_tests_glucose",
+          "statement": "Iodine turns blue-black directly with glucose.",
+          "fix": "Iodine specifically detects starch, the stored polymer of glucose."
+        }
+      ],
+      "prereqs": [],
+      "hi": {
+        "name": "स्टार्च भंडारण और फ़्लोएम परिवहन",
+        "explain_q": "पत्तियों में बने ग्लूकोज़ का क्या होता है, वह जड़ों तक कैसे पहुँचता है, और इसकी जाँच कैसे करते हैं?",
+        "apply_probe": "धूप में रखी पत्ती का आधा हिस्सा काले कागज़ से ढककर आयोडीन टेस्ट करें, तो दोनों हिस्सों में क्या रंग दिखेगा?",
+        "probes": {
+          "clarify": "आयोडीन डालने से पहले पत्ती को अल्कोहल में क्यों उबालते हैं?",
+          "apply": "पत्ती का आधा हिस्सा काले कागज़ से ढकने पर आयोडीन टेस्ट का क्या नतीजा आएगा?",
+          "contrast": "आयोडीन से ग्लूकोज़ की जाँच होती है या स्टार्च की? फ़्लोएम का परिवहन जाइलम से अलग कैसे है?"
+        },
+        "revise": "आयोडीन स्टार्च टेस्ट के चारों चरण और हर घोल का कारण लिखकर दोहराइए।"
+      },
+      "bn": {
+        "name": "শ্বেতসার সঞ্চয় ও ফ্লোয়েম পরিবহন",
+        "explain_q": "পাতায় তৈরি গ্লুকোজের কী হয়, সেটি মূলে পৌঁছায় কীভাবে, আর এটি পরীক্ষা করা হয় কীভাবে?",
+        "apply_probe": "রোদে রাখা পাতার অর্ধেক কালো কাগজে ঢেকে আয়োডিন পরীক্ষা করলে দুই অংশে কী রং দেখা যাবে?",
+        "probes": {
+          "clarify": "আয়োডিন দেওয়ার আগে পাতাটিকে অ্যালকোহলে ফোটানো হয় কেন?",
+          "apply": "পাতার অর্ধেক কালো কাগজে ঢাকা থাকলে আয়োডিন পরীক্ষায় কী ফল পাওয়া যাবে?",
+          "contrast": "আয়োডিন কি গ্লুকোজ শনাক্ত করে নাকি শ্বেতসার? ফ্লোয়েম পরিবহন কীভাবে জাইলেম থেকে আলাদা?"
+        },
+        "revise": "পাতার শ্বেতসার পরীক্ষার চারটি ধাপ ও প্রতিটির কারণ খাতায় লিখে অনুশীলন করুন।"
+      },
+      "mr": {
+        "name": "पिष्ट साठा आणि रसवाहिनी वहन",
+        "explain_q": "पानात तयार झालेल्या ग्लुकोजचे काय होते, ते मुळांपर्यंत कसे पोहोचते आणि त्याची चाचणी कशी करतात?",
+        "apply_probe": "उन्हात ठेवलेल्या पानाचा अर्धा भाग काळ्या कागदाने झाकून आयोडीन चाचणी केल्यास दोन्ही भागांत कोणते रंग दिसतील?",
+        "probes": {
+          "clarify": "आयोडीन टाकण्यापूर्वी पान अल्कोहोलमध्ये का उकळले जाते?",
+          "apply": "पानाचा अर्धा भाग काळ्या कागदाने झाकल्यास आयोडीन चाचणीत काय फरक दिसेल?",
+          "contrast": "आयोडीन चाचणीने ग्लुकोज तपासले जाते की पिष्ट? रसवाहिनीचे वहन जलवाहिनीपेक्षा वेगळे कसे असते?"
+        },
+        "revise": "पानातील पिष्ट तपासणीच्या चार पायऱ्या आणि प्रत्येक द्रावणाचा उपयोग लिहून काढा."
+      }
+    },
+    {
+      "id": "heterotrophic_nutrition",
+      "name": "Human digestive tract",
+      "explain_q": "Trace what happens to a bite of food from the mouth to the small intestine.",
+      "core": "Food is chewed in the mouth and mixed with saliva, pushed down the oesophagus by peristalsis into the acidic stomach, then enters the small intestine where bile, pancreatic juice and intestinal juice complete digestion and villi absorb nutrients.",
+      "apply_probe": "If a person's gall bladder is removed, why do doctors advise them to eat less oily food?",
+      "probes": {
+        "clarify": "What is peristalsis, and why does food still reach the stomach even if you lie down?",
+        "apply": "If a person's gall bladder is removed, why do doctors advise them to eat less oily food?",
+        "contrast": "How does Amoeba digest its food compared to the human alimentary canal?"
+      },
+      "revise": "Sketch the human alimentary canal and label mouth, stomach, liver, pancreas, small and large intestine.",
+      "misconceptions": [
+        {
+          "id": "stomach_main_absorption",
+          "statement": "Most digestion and absorption finish inside the stomach.",
+          "fix": "The small intestine is the main site of complete digestion and nutrient absorption."
+        }
+      ],
+      "prereqs": ["enzymes_digestion", "absorption_villi"],
+      "hi": {
+        "name": "मानव पाचन तंत्र",
+        "explain_q": "मुँह में लिए खाने के निवाले के साथ मुँह से लेकर छोटी आंत तक क्या-क्या होता है?",
+        "apply_probe": "अगर किसी का पित्ताशय निकाल दिया जाए, तो डॉक्टर कम तला-भुना खाना खाने की सलाह क्यों देते हैं?",
+        "probes": {
+          "clarify": "क्रमानुकुंचन क्या है, और लेटे होने पर भी खाना पेट तक कैसे पहुँच जाता है?",
+          "apply": "पित्ताशय निकलने के बाद वसा वाला खाना पचाने में दिक्कत क्यों आती है?",
+          "contrast": "अमीबा में पाचन और इंसान की आहार नाल में पाचन किस तरह अलग हैं?"
+        },
+        "revise": "मानव आहार नाल का चित्र बनाकर मुँह, आमाशय, यकृत, अग्न्याशय और छोटी आंत दर्शाइए।"
+      },
+      "bn": {
+        "name": "মানব পরিপাকতন্ত্র",
+        "explain_q": "মুখ থেকে ক্ষুদ্রান্ত্র পর্যন্ত এক গ্রাস খাবারের কী কী পরিবর্তন ঘটে তা বলুন।",
+        "apply_probe": "কারও পিত্তথলি কেটে বাদ দিলে চিকিৎসক তেল-মশলাদার খাবার কম খেতে বলেন কেন?",
+        "probes": {
+          "clarify": "পেরিস্ট্যালসিস কী, আর শুয়ে থাকলেও খাবার পাকস্থলীতে পৌঁছায় কীভাবে?",
+          "apply": "পিত্তথলি না থাকলে চর্বিযুক্ত খাবার হজমে অসুবিধা হয় কেন?",
+          "contrast": "অ্যামিবার পরিপাক আর মানুষের পৌষ্টিকনালির পরিপাকের মধ্যে পার্থক্য কী?"
+        },
+        "revise": "মানব পৌষ্টিকতন্ত্রের চিত্র এঁকে মুখ, পাকস্থলী, যকৃৎ, অগ্ন্যাশয় ও ক্ষুদ্রান্ত্র চিহ্নিত করুন।"
+      },
+      "mr": {
+        "name": "मानवी पचनसंस्था",
+        "explain_q": "तोंडात घेतलेल्या अन्नाच्या घासाचे तोंडापासून लहान आतड्यापर्यंत काय काय होते ते सांगा.",
+        "apply_probe": "एखाद्याचे पित्ताशय शस्त्रक्रियेने काढले तर डॉक्टर तेलकट पदार्थ कमी खाण्याचा सल्ला का देतात?",
+        "probes": {
+          "clarify": "पेरिस्टाल्सिस म्हणजे काय, आणि झोपलेले असतानाही अन्न जठरापर्यंत कसे पोहोचते?",
+          "apply": "पित्ताशय काढल्यानंतर चरबीयुक्त अन्न पचवण्यास अडचण का येते?",
+          "contrast": "अमीबातील पचन आणि मानवी अन्ननलिकेतील पचन यांत काय फरक आहे?"
+        },
+        "revise": "मानवी पचनसंस्थेची आकृती काढून तोंड, जठर, यकृत, स्वादुपिंड आणि लहान आतडे दाखवा."
+      }
+    },
+    {
+      "id": "enzymes_digestion",
+      "name": "Digestive enzymes & bile",
+      "explain_q": "Name the main digestive juices and what each enzyme breaks down.",
+      "core": "Salivary amylase breaks starch into sugar; stomach HCl kills germs and activates pepsin to digest proteins; bile emulsifies fats and makes food alkaline; pancreatic trypsin digests proteins and lipase breaks down emulsified fats.",
+      "apply_probe": "If you chew plain bread or rice slowly for a minute, why does it start tasting slightly sweet?",
+      "probes": {
+        "clarify": "Does bile contain enzymes, or how does it help lipase break down fats?",
+        "apply": "If you chew plain bread or rice slowly for a minute, why does it start tasting slightly sweet?",
+        "contrast": "Why does pepsin work only in acidic stomach juice while trypsin needs alkaline medium in the small intestine?"
+      },
+      "revise": "Make a 4-row table: Organ, Juice/Enzyme, Medium (acid/alkaline), and Food changed.",
+      "misconceptions": [
+        {
+          "id": "bile_is_enzyme",
+          "statement": "Bile juice contains an enzyme that chemically digests fats.",
+          "fix": "Bile has no enzymes; bile salts emulsify large fat globules into small droplets for lipase."
+        }
+      ],
+      "prereqs": [],
+      "hi": {
+        "name": "पाचक एंजाइम और पित्त रस",
+        "explain_q": "मुख्य पाचक रसों के नाम बताइए और हर एंजाइम खाने के किस हिस्से को तोड़ता है?",
+        "apply_probe": "सादी रोटी या चावल को एक मिनट तक धीरे-धीरे चबाने पर वह हल्का मीठा क्यों लगने लगता है?",
+        "probes": {
+          "clarify": "क्या पित्त रस में कोई एंजाइम होता है, या यह वसा तोड़ने में अलग तरह से मदद करता है?",
+          "apply": "रोटी या चावल को देर तक चबाने से मीठा स्वाद क्यों आता है?",
+          "contrast": "पेप्सिन अम्लीय माध्यम में और ट्रिप्सिन क्षारीय माध्यम में ही क्यों काम करते हैं?"
+        },
+        "revise": "अंग, एंजाइम, माध्यम और पचने वाले पोषक तत्व की चार पंक्तियों की तालिका बनाइए।"
+      },
+      "bn": {
+        "name": "পাচক উৎসেচক ও পিত্তরস",
+        "explain_q": "প্রধান পাচক রসগুলোর নাম বলুন এবং কোন উৎসেচক কী ধরনের খাবার ভাঙে বুঝিয়ে বলুন।",
+        "apply_probe": "এক টুকরো সাদা রুটি বা ভাত এক মিনিট ধরে ধীরে ধীরে চিবোলে হালকা মিষ্টি লাগে কেন?",
+        "probes": {
+          "clarify": "পিত্তরসে কি কোনো উৎসেচক থাকে, নাকি এটি অন্যভাবে চর্বি ভাঙতে সাহায্য করে?",
+          "apply": "ভাত বা রুটি অনেকক্ষণ চিবোলে মিষ্টি স্বাদ লাগে কেন?",
+          "contrast": "পেপসিন আম্লিক মাধ্যমে আর ট্রিপসিন ক্ষারীয় মাধ্যমে কাজ করে কেন?"
+        },
+        "revise": "অঙ্গ, উৎসেচক, মাধ্যম ও পরিপাককৃত খাদ্য উপাদানের একটি সারণি তৈরি করুন।"
+      },
+      "mr": {
+        "name": "पाचक विकरे आणि पित्तरस",
+        "explain_q": "मुख्य पाचक रसांची नावे सांगा आणि प्रत्येक विकर अन्नातील कोणत्या घटकाचे पचन करते ते स्पष्ट करा.",
+        "apply_probe": "साधी पोळी किंवा भात एक मिनिट हळूहळू चावल्यास तो थोडा गोड का लागतो?",
+        "probes": {
+          "clarify": "पित्तरसामध्ये कोणतेही विकर असते का, की तो चरबीच्या पचनास वेगळ्या प्रकारे मदत करतो?",
+          "apply": "भाकरी किंवा भात जास्त वेळ चावल्यास गोड चव का येते?",
+          "contrast": "पेप्सिन आम्लधर्मी माध्यमात आणि ट्रिप्सिन अल्कधर्मी माध्यमात का काम करतात?"
+        },
+        "revise": "अवयव, विकर, माध्यम आणि पचन होणारा घटक यांचा चार ओळींचा तक्ता तयार करा."
+      }
+    },
+    {
+      "id": "absorption_villi",
+      "name": "Small intestine villi & absorption",
+      "explain_q": "How is the inner wall of the small intestine built to absorb digested food quickly?",
+      "core": "The small intestine has millions of tiny finger-like projections called villi. Villi greatly increase surface area and are richly supplied with blood vessels to absorb digested nutrients into the bloodstream.",
+      "apply_probe": "Why is a herbivore like a cow's small intestine much longer than a tiger's?",
+      "probes": {
+        "clarify": "What happens inside a villus right after glucose and amino acids pass through its wall?",
+        "apply": "Why is a herbivore like a cow's small intestine much longer than a tiger's?",
+        "contrast": "How do the roles of the small intestine and the large intestine differ at the end of digestion?"
+      },
+      "revise": "Compare villi in the small intestine with alveoli in the lungs: both maximise surface area.",
+      "misconceptions": [
+        {
+          "id": "large_intestine_food",
+          "statement": "Large intestine absorbs most nutrients from food.",
+          "fix": "Villi in the small intestine absorb nutrients; the large intestine mainly absorbs water from undigested residue."
+        }
+      ],
+      "prereqs": [],
+      "hi": {
+        "name": "दीर्घरोम और भोजन का अवशोषण",
+        "explain_q": "पचे हुए भोजन को तेज़ी से सोखने के लिए छोटी आंत की भीतरी दीवार कैसी बनी होती है?",
+        "apply_probe": "गाय जैसे शाकाहारी की छोटी आंत बाघ की छोटी आंत से बहुत लंबी क्यों होती है?",
+        "probes": {
+          "clarify": "दीर्घरोम की दीवार से पार होने के बाद ग्लूकोज़ और अमीनो अम्ल कहाँ जाते हैं?",
+          "apply": "गाय की छोटी आंत बाघ की तुलना में ज़्यादा लंबी क्यों होती है?",
+          "contrast": "छोटी आंत और बड़ी आंत के अवशोषण के काम में क्या अंतर है?"
+        },
+        "revise": "छोटी आंत के दीर्घरोम और फेफड़ों की कूपिकाओं की सतह क्षेत्रफल वाली समानता लिखिए।"
+      },
+      "bn": {
+        "name": "ভিলাই ও খাদ্য শোষণ",
+        "explain_q": "হজম হওয়া খাবার দ্রুত শোষণ করার জন্য ক্ষুদ্রান্ত্রের ভেতরের দেয়াল কীভাবে গঠিত?",
+        "apply_probe": "বাঘের তুলনায় গোরুর মতো তৃণভোজী প্রাণীর ক্ষুদ্রান্ত্র অনেক বেশি লম্বা হয় কেন?",
+        "probes": {
+          "clarify": "ভিলাইয়ের প্রাচীর ভেদ করে গ্লুকোজ ও অ্যামিনো অ্যাসিড কোথায় মিশে যায়?",
+          "apply": "তৃণভোজী প্রাণীর ক্ষুদ্রান্ত্র মাংসাশী প্রাণীর চেয়ে লম্বা হয় কেন?",
+          "contrast": "খাদ্য শোষণে ক্ষুদ্রান্ত্র আর বৃহদন্ত্রের কাজের মধ্যে তফাৎ কী?"
+        },
+        "revise": "ক্ষুদ্রান্ত্রের ভিলাই ও ফুসফুসের অ্যালভিওলাইয়ের পৃষ্ঠতল বৃদ্ধির মিলটি খাতায় লিখুন।"
+      },
+      "mr": {
+        "name": "रसांकुर आणि अन्नाचे शोषण",
+        "explain_q": "पचलेले अन्न वेगाने शोषण्यासाठी लहान आतड्याची आतील भिंत कशी बनलेली असते?",
+        "apply_probe": "गायीसारख्या शाकाहारी प्राण्याचे लहान आतडे वाघाच्या लहान आतड्यापेक्षा खूप लांब का असते?",
+        "probes": {
+          "clarify": "रसांकुराच्या भिंतीतून आरपार गेल्यानंतर ग्लुकोज आणि अमिनो आम्ल कोठे जातात?",
+          "apply": "गायीचे लहान आतडे वाघापेक्षा जास्त लांब का असते?",
+          "contrast": "शोषणाच्या बाबतीत लहान आतडे आणि मोठे आतडे यांच्या कामात काय फरक आहे?"
+        },
+        "revise": "लहान आतड्यातील रसांकुर आणि फुफ्फुसातील वायुकोश यांचे पृष्ठभाग वाढवण्याचे साम्य लिहा."
+      }
+    },
+    {
+      "id": "respiration_overview",
+      "name": "Cellular respiration & ATP",
+      "explain_q": "What is respiration, and why do we call ATP the energy currency of the cell?",
+      "core": "Respiration is the breakdown of food (glucose) inside cells to release energy. The released energy synthesises ATP from ADP and inorganic phosphate; cells break ATP whenever they need energy for muscle contraction, nerve impulses or synthesis.",
+      "apply_probe": "If someone stops eating for a day yet keeps breathing, why do they still need respiration inside every cell?",
+      "probes": {
+        "clarify": "How is cellular respiration different from simply breathing air in and out?",
+        "apply": "If someone stops eating for a day yet keeps breathing, why do they still need respiration inside every cell?",
+        "contrast": "How are photosynthesis and respiration opposite in terms of energy and gases?"
+      },
+      "revise": "Write the ATP cycle: ADP + P + energy -> ATP -> work + heat.",
+      "misconceptions": [
+        {
+          "id": "respiration_is_breathing",
+          "statement": "Respiration means only inhaling oxygen and exhaling carbon dioxide.",
+          "fix": "Breathing exchanges gases in the lungs; respiration breaks down glucose in cells to make ATP."
+        }
+      ],
+      "prereqs": ["aerobic_anaerobic", "human_breathing"],
+      "hi": {
+        "name": "कोशिकीय श्वसन और एटीपी",
+        "explain_q": "श्वसन क्या है, और हम एटीपी को कोशिका की ऊर्जा मुद्रा क्यों कहते हैं?",
+        "apply_probe": "अगर कोई व्यक्ति एक दिन खाना न खाए पर साँस लेता रहे, तो भी हर कोशिका में श्वसन क्यों ज़रूरी है?",
+        "probes": {
+          "clarify": "कोशिकीय श्वसन और सिर्फ़ साँस अंदर-बाहर लेने में क्या फ़र्क़ है?",
+          "apply": "एक दिन उपवास रखने पर भी शरीर की हर कोशिका में श्वसन क्यों चलता रहता है?",
+          "contrast": "प्रकाश संश्लेषण और श्वसन ऊर्जा तथा गैसों के मामले में उलटे कैसे हैं?"
+        },
+        "revise": "एडीपी से एटीपी बनने और टूटने का चक्र लिखकर दोहराइए।"
+      },
+      "bn": {
+        "name": "কোষীয় শ্বসন ও এটিপি",
+        "explain_q": "শ্বসন কাকে বলে, আর এটিপিকে কোষের শক্তি মুদ্রা বলা হয় কেন?",
+        "apply_probe": "কেউ এক দিন না খেয়ে থাকলেও শ্বাস নিলে প্রতিটি কোষে শ্বসন চালু রাখা দরকার কেন?",
+        "probes": {
+          "clarify": "কোষীয় শ্বসন আর কেবল শ্বাস নেওয়া-ছাড়ার মধ্যে পার্থক্য কী?",
+          "apply": "এক দিন উপবাসে থাকলেও শরীরের প্রতিটি কোষে শ্বসন চলতে থাকে কেন?",
+          "contrast": "শক্তি ও গ্যাসের দিক থেকে সালোকসংশ্লেষ ও শ্বসন কীভাবে পরস্পরের বিপরীত?"
+        },
+        "revise": "এডিপি থেকে এটিপি তৈরি ও ভাঙার চক্রটি খাতায় লিখে অভ্যাস করুন।"
+      },
+      "mr": {
+        "name": "पेशीय श्वसन आणि एटीपी",
+        "explain_q": "श्वसन म्हणजे काय, आणि आपण एटीपीला पेशीचे ऊर्जा चलन का म्हणतो?",
+        "apply_probe": "एखाद्याने एक दिवस अन्न खाल्ले नाही पण श्वासोच्छ्वास चालू ठेवला, तरीही प्रत्येक पेशीत श्वसन का आवश्यक असते?",
+        "probes": {
+          "clarify": "पेशीय श्वसन आणि फक्त श्वास आत-बाहेर घेणे यांत काय फरक आहे?",
+          "apply": "एक दिवस उपवास केला तरी प्रत्येक पेशीत श्वसन प्रक्रिया का चालू राहते?",
+          "contrast": "ऊर्जा आणि वायूंच्या बाबतीत प्रकाशसंश्लेषण आणि श्वसन एकमेकांविरुद्ध कसे आहेत?"
+        },
+        "revise": "एडीपीपासून एटीपी तयार होणे आणि वापरले जाणे हे चक्र लिहून काढा."
+      }
+    },
+    {
+      "id": "aerobic_anaerobic",
+      "name": "Pathways of glucose breakdown",
+      "explain_q": "Describe the first step of glucose breakdown and the three different pathways pyruvate can take.",
+      "core": "First, in cytoplasm, 6-carbon glucose breaks into 3-carbon pyruvate. With oxygen (mitochondria), pyruvate yields CO2, water and much energy; without oxygen in yeast it gives ethanol and CO2; with lack of oxygen in human muscle it forms lactic acid causing cramps.",
+      "apply_probe": "After sprinting fast in a 400-metre race, a runner gets painful leg cramps. What happened inside their muscle cells?",
+      "probes": {
+        "clarify": "Where in the cell does glucose turn into pyruvate, and where does aerobic breakdown finish?",
+        "apply": "After sprinting fast in a 400-metre race, a runner gets painful leg cramps. What happened inside their muscle cells?",
+        "contrast": "Compare the end products of anaerobic respiration in yeast versus in tired human muscles."
+      },
+      "revise": "Draw NCERT Figure 5.8 showing the three pathways branching out from pyruvate.",
+      "misconceptions": [
+        {
+          "id": "muscle_makes_ethanol",
+          "statement": "Tired human muscles produce alcohol or CO2 during anaerobic respiration.",
+          "fix": "Yeast produces ethanol and CO2; human muscle cells produce lactic acid without CO2."
+        }
+      ],
+      "prereqs": [],
+      "hi": {
+        "name": "ग्लूकोज़ विखंडन के पथ",
+        "explain_q": "ग्लूकोज़ टूटने का पहला चरण बताइए और पायरुवेट के तीनों संभावित रास्ते समझाइए।",
+        "apply_probe": "400 मीटर की तेज़ दौड़ के बाद धावक के पैरों में ऐंठन क्यों हो जाती है? मांसपेशी कोशिकाओं में क्या हुआ?",
+        "probes": {
+          "clarify": "ग्लूकोज़ से पायरुवेट कोशिका के किस भाग में बनता है और ऑक्सी श्वसन कहाँ पूरा होता है?",
+          "apply": "तेज़ दौड़ के बाद पैरों की मांसपेशियों में दर्द और ऐंठन क्यों होती है?",
+          "contrast": "यीस्ट और थकी हुई मानव मांसपेशियों में अवायवीय श्वसन के अंतिम उत्पादों की तुलना कीजिए।"
+        },
+        "revise": "पायरुवेट से निकलने वाले तीनों श्वसन पथों का आरेख बनाइए।"
+      },
+      "bn": {
+        "name": "গ্লুকোজ ভাঙার পথসমূহ",
+        "explain_q": "গ্লুকোজ ভাঙার প্রথম ধাপটি বলুন এবং পাইরুভেট যে তিনটি পথে ভাঙতে পারে তা বুঝিয়ে দিন।",
+        "apply_probe": "৪০০ মিটার দ্রুত দৌড়ানোর পর দৌড়বিদের পায়ে টান ধরে কেন? পেশিকোষে কী ঘটেছে?",
+        "probes": {
+          "clarify": "কোষের কোথায় গ্লুকোজ থেকে পাইরুভেট তৈরি হয় এবং সবাত শ্বসন কোথায় সম্পূর্ণ হয়?",
+          "apply": "দ্রুত দৌড়ানোর পর পায়ের পেশিতে ব্যথা ও টান ধরে কেন?",
+          "contrast": "ইস্ট আর ক্লান্ত মানব পেশিতে অবাত শ্বসনের শেষ উৎপাদগুলোর তুলনা করুন।"
+        },
+        "revise": "পাইরুভেট থেকে তিনটি শ্বসন পথের শাখাচিত্রটি খাতায় এঁকে অভ্যাস করুন।"
+      },
+      "mr": {
+        "name": "ग्लुकोज विघटनाचे मार्ग",
+        "explain_q": "ग्लुकोज तुटण्याचा पहिला टप्पा सांगा आणि पायरुव्हेटचे तीन वेगवेगळे मार्ग स्पष्ट करा.",
+        "apply_probe": "४०० मीटर वेगाने धावल्यानंतर धावपटूच्या पायात पेटके का येतात? स्नायू पेशींत नेमके काय घडले?",
+        "probes": {
+          "clarify": "पेशीतील कोणत्या भागात ग्लुकोजचे पायरुव्हेट बनते आणि ऑक्सिश्वसन कोठे पूर्ण होते?",
+          "apply": "वेगाने धावल्यानंतर पायांमध्ये गोळे का येतात किंवा पेटके का येतात?",
+          "contrast": "यीस्ट आणि थकलेल्या मानवी स्नायूंमधील विनॉक्सि श्वसनाच्या अंतिम उत्पादनांची तुलना करा."
+        },
+        "revise": "पायरुव्हेटपासून फुटणाऱ्या तीन श्वसन मार्गांची आकृती काढून सराव करा."
+      }
+    },
+    {
+      "id": "human_breathing",
+      "name": "Lungs, alveoli & haemoglobin",
+      "explain_q": "How does air reach the alveoli, and why do we need haemoglobin instead of just blood plasma to carry oxygen?",
+      "core": "Inhaling flattens the diaphragm and lifts ribs to draw air through trachea and bronchi into balloon-like alveoli, which have thin walls and blood capillaries for gas exchange. Because oxygen is poorly soluble in water, RBC haemoglobin binds oxygen to transport it efficiently.",
+      "apply_probe": "Why do fish breathe much faster in water than humans breathe in air?",
+      "probes": {
+        "clarify": "What prevents the trachea (windpipe) from collapsing when there is little air inside?",
+        "apply": "Why do fish breathe much faster in water than humans breathe in air?",
+        "contrast": "How is oxygen transported in blood compared to how most carbon dioxide is transported?"
+      },
+      "revise": "Review alveoli structure and why diffusion alone would take years for oxygen to reach your toes.",
+      "misconceptions": [
+        {
+          "id": "o2_dissolves_plasma",
+          "statement": "Oxygen travels dissolved in blood plasma just like carbon dioxide.",
+          "fix": "Oxygen barely dissolves in plasma and needs haemoglobin; CO2 is more soluble and travels mostly dissolved."
+        }
+      ],
+      "prereqs": ["diffusion"],
+      "hi": {
+        "name": "फेफड़े, कूपिका और हीमोग्लोबिन",
+        "explain_q": "हवा कूपिकाओं तक कैसे पहुँचती है, और ऑक्सीजन ले जाने के लिए सिर्फ़ प्लाज़्मा के बजाय हीमोग्लोबिन की ज़रूरत क्यों है?",
+        "apply_probe": "मछलियाँ पानी में इंसान की तुलना में इतनी तेज़ी से साँस क्यों लेती हैं?",
+        "probes": {
+          "clarify": "कम हवा होने पर भी श्वासनली आपस में चिपकती या सिकुड़ती क्यों नहीं?",
+          "apply": "मछलियाँ पानी में ज़मीन के जीवों से कहीं तेज़ साँस क्यों लेती हैं?",
+          "contrast": "रक्त में ऑक्सीजन के परिवहन और कार्बन डाइऑक्साइड के परिवहन में क्या अंतर है?"
+        },
+        "revise": "कूपिका के गुब्बारे जैसे ढाँचे और हीमोग्लोबिन की भूमिका को दोहराइए।"
+      },
+      "bn": {
+        "name": "ফুসফুস, অ্যালভিওলাই ও হিমোগ্লোবিন",
+        "explain_q": "বাতাস কীভাবে অ্যালভিওলাইয়ে পৌঁছায়, আর শুধু রক্তরসের বদলে অক্সিজেন বইতে হিমোগ্লোবিন লাগে কেন?",
+        "apply_probe": "মাছ জলের মধ্যে মানুষের চেয়ে অনেক দ্রুত শ্বাস নেয় কেন?",
+        "probes": {
+          "clarify": "বাতাস কম থাকলেও শ্বাসনালী চুপসে যায় না কেন?",
+          "apply": "মাছের শ্বাস নেওয়ার হার স্থলচর প্রাণীর চেয়ে অনেক বেশি কেন?",
+          "contrast": "রক্তে অক্সিজেন পরিবহন আর কার্বন ডাইঅক্সাইড পরিবহনের মধ্যে তফাৎ কী?"
+        },
+        "revise": "অ্যালভিওলাইয়ের গঠন ও হিমোগ্লোবিনের কাজ চিত্রসহ অভ্যাস করুন।"
+      },
+      "mr": {
+        "name": "फुफ्फुसे, वायुकोश आणि हिमोग्लोबिन",
+        "explain_q": "हवा वायुकोशांपर्यंत कशी पोहोचते आणि ऑक्सिजन वाहून नेण्यासाठी फक्त रक्तद्रवाऐवजी हिमोग्लोबिनची गरज का असते?",
+        "apply_probe": "मासे पाण्यामध्ये मानवापेक्षा खूप वेगाने श्वासोच्छ्वास का करतात?",
+        "probes": {
+          "clarify": "कमी हवा असतानाही श्वासनलिका आतल्या बाजूने चिकटून बसत का नाही?",
+          "apply": "माशांचा श्वासोच्छ्वासाचा वेग जमिनीवरील प्राण्यांपेक्षा जास्त का असतो?",
+          "contrast": "रक्तात ऑक्सिजनचे वहन आणि कार्बन डायऑक्साइडचे वहन यांत काय फरक आहे?"
+        },
+        "revise": "वायुकोशांची रचना आणि हिमोग्लोबिनचे कार्य आकृतीसह पुन्हा अभ्यासा."
+      }
+    },
+    {
+      "id": "transportation_overview",
+      "name": "Circulatory system overview",
+      "explain_q": "What are the main parts of the human transport system, and what does blood carry?",
+      "core": "The human transport system consists of the heart (pump), blood vessels (tubes), blood and lymph. Blood plasma carries food, CO2 and nitrogenous wastes, while red blood cells carry oxygen via haemoglobin.",
+      "apply_probe": "Why does a person with very low haemoglobin feel tired even after eating plenty of food?",
+      "probes": {
+        "clarify": "Which component of blood carries digested food and wastes, and which carries oxygen?",
+        "apply": "Why does a person with very low haemoglobin feel tired even after eating plenty of food?",
+        "contrast": "What are the roles of blood versus lymph in transporting substances?"
+      },
+      "revise": "List the four blood components (plasma, RBC, WBC, platelets) and one job of each.",
+      "misconceptions": [
+        {
+          "id": "rbc_carries_food",
+          "statement": "Red blood cells carry digested food and carbon dioxide.",
+          "fix": "RBCs carry oxygen; plasma transports dissolved food, CO2 and salts."
+        }
+      ],
+      "prereqs": ["heart_double_circulation", "blood_vessels_lymph"],
+      "hi": {
+        "name": "परिसंचरण तंत्र की रूपरेखा",
+        "explain_q": "मानव परिवहन तंत्र के मुख्य हिस्से क्या हैं, और खून किन चीज़ों को ले जाता है?",
+        "apply_probe": "जिस व्यक्ति में हीमोग्लोबिन बहुत कम हो, वह अच्छा खाना खाने के बाद भी थकान क्यों महसूस करता है?",
+        "probes": {
+          "clarify": "खून का कौन-सा हिस्सा पचा भोजन और अपशिष्ट ले जाता है, और कौन-सा ऑक्सीजन?",
+          "apply": "कम हीमोग्लोबिन वाले व्यक्ति को जल्दी थकान क्यों आती है?",
+          "contrast": "पदार्थों के परिवहन में खून और लसीका की भूमिका में क्या अंतर है?"
+        },
+        "revise": "रक्त के चारों घटकों—प्लाज़्मा, लाल रक्त कण, श्वेत रक्त कण, प्लेटलेट्स—के एक-एक काम लिखिए।"
+      },
+      "bn": {
+        "name": "সংবহন তন্ত্রের সারসংক্ষেপ",
+        "explain_q": "মানব সংবহন তন্ত্রের প্রধান অংশগুলো কী কী, এবং রক্ত কী কী বহন করে?",
+        "apply_probe": "যার শরীরে হিমোগ্লোবিন খুব কম, সে পর্যাপ্ত খাবার খেলেও দ্রুত ক্লান্ত হয়ে পড়ে কেন?",
+        "probes": {
+          "clarify": "রক্তের কোন অংশ পাচিত খাদ্য ও বর্জ্য বহন করে আর কোন অংশ অক্সিজেন?",
+          "apply": "হিমোগ্লোবিন কম থাকলে পর্যাপ্ত খেলেও ক্লান্তি আসে কেন?",
+          "contrast": "পদার্থ পরিবহনে রক্ত ও লসিকার ভূমিকার মধ্যে তফাৎ কী?"
+        },
+        "revise": "রক্তের চারটি উপাদান ও প্রত্যেকের একটি করে কাজ খাতায় লিখে রাখুন।"
+      },
+      "mr": {
+        "name": "रक्ताभिसरण संस्थेची ओळख",
+        "explain_q": "मानवी परिवहन संस्थेचे मुख्य भाग कोणते आहेत आणि रक्त कोणकोणते पदार्थ वाहून नेते?",
+        "apply_probe": "ज्या व्यक्तीमध्ये हिमोग्लोबिन खूप कमी असते, तिला भरपूर अन्न खाऊनही थकवा का जाणवतो?",
+        "probes": {
+          "clarify": "रक्तातील कोणता घटक पचलेले अन्न व टाकाऊ पदार्थ नेतो आणि कोणता ऑक्सिजन नेतो?",
+          "apply": "हिमोग्लोबिन कमी असलेल्या व्यक्तीला लवकर थकवा का येतो?",
+          "contrast": "पदार्थांच्या वहनामध्ये रक्त आणि लसिका यांच्या कार्यात काय फरक आहे?"
+        },
+        "revise": "रक्ताचे चार घटक आणि प्रत्येकाचे एक मुख्य कार्य वहीत लिहून काढा."
+      }
+    },
+    {
+      "id": "heart_double_circulation",
+      "name": "Heart & double circulation",
+      "explain_q": "Trace blood flow through the four chambers of the human heart, and explain why it is called double circulation.",
+      "core": "Deoxygenated blood enters the right atrium, goes to the right ventricle, and is pumped to the lungs. Oxygenated blood returns to the left atrium, moves to the left ventricle, and is pumped to the body. Because blood passes through the heart twice in one complete cycle, it is double circulation, keeping oxygen-rich and oxygen-poor blood separate.",
+      "apply_probe": "Why do birds and mammals need four chambers in their heart, whereas fish manage with two?",
+      "probes": {
+        "clarify": "Why do ventricles have thicker muscular walls than atria, and why are valves present?",
+        "apply": "Why do birds and mammals need four chambers in their heart, whereas fish manage with two?",
+        "contrast": "Compare the blood going through the left side of the heart with the right side."
+      },
+      "revise": "Trace NCERT Figure 5.11 with blue (deoxygenated) and red (oxygenated) pencils.",
+      "misconceptions": [
+        {
+          "id": "pulmonary_artery_o2",
+          "statement": "All arteries carry oxygenated blood and all veins carry deoxygenated blood.",
+          "fix": "Pulmonary artery carries deoxygenated blood to lungs; pulmonary vein carries oxygenated blood to heart."
+        }
+      ],
+      "prereqs": [],
+      "hi": {
+        "name": "हृदय और दोहरा परिसंचरण",
+        "explain_q": "मानव हृदय के चारों कोष्ठों से खून कैसे गुज़रता है, और इसे दोहरा परिसंचरण क्यों कहते हैं?",
+        "apply_probe": "पक्षियों और स्तनधारियों को चार कोष्ठ वाले हृदय की ज़रूरत क्यों होती है, जबकि मछलियाँ दो कोष्ठ से काम चला लेती हैं?",
+        "probes": {
+          "clarify": "आलिंद के मुकाबले निलय की दीवारें मोटी क्यों होती हैं, और हृदय में वाल्व का क्या काम है?",
+          "apply": "पक्षियों और स्तनधारियों में ऑक्सीजन युक्त और ऑक्सीजन रहित खून को अलग रखना क्यों ज़रूरी है?",
+          "contrast": "हृदय के बाएँ हिस्से और दाएँ हिस्से से गुज़रने वाले खून में क्या अंतर है?"
+        },
+        "revise": "हृदय के चारों कोष्ठों में खून के रास्ते को दो रंगों से तीर लगाकर बनाइए।"
+      },
+      "bn": {
+        "name": "হৃৎপিণ্ড ও দ্বিসংবহন",
+        "explain_q": "মানব হৃৎপিণ্ডের চারটি প্রকোষ্ঠ দিয়ে রক্ত কীভাবে প্রবাহিত হয় এবং একে দ্বিসংবহন বলা হয় কেন?",
+        "apply_probe": "পাখি ও স্তন্যপায়ীদের চার প্রকোষ্ঠযুক্ত হৃৎপিণ্ড দরকার হয় কেন, যেখানে মাছের দুটি প্রকোষ্ঠেই চলে?",
+        "probes": {
+          "clarify": "অলিন্দের চেয়ে নিলয়ের প্রাচীর পুরু হয় কেন এবং হৃৎপিণ্ডে কপাটিকার কাজ কী?",
+          "apply": "পাখি ও স্তন্যপায়ীদের দেহে অক্সিজেনযুক্ত ও অক্সিজেনবিহীন রক্ত আলাদা রাখা জরুরি কেন?",
+          "contrast": "হৃৎপিণ্ডের বাম পাশ আর ডান পাশ দিয়ে প্রবাহিত রক্তের মধ্যে তফাৎ কী?"
+        },
+        "revise": "হৃৎপিণ্ডের চারটি প্রকোষ্ঠে রক্তপ্রবাহের পথটি নীল ও লাল কালি দিয়ে এঁকে অভ্যাস করুন।"
+      },
+      "mr": {
+        "name": "हृदय आणि दुहेरी रक्ताभिसरण",
+        "explain_q": "मानवी हृदयाच्या चार कप्प्यांतून रक्त कसे वाहते आणि याला दुहेरी रक्ताभिसरण का म्हणतात?",
+        "apply_probe": "पक्षी आणि सस्तन प्राण्यांना चार कप्प्यांच्या हृदयाची गरज का असते, तर माशांचे दोन कप्प्यांवर का भागते?",
+        "probes": {
+          "clarify": "अलिंदापेक्षा निलयाची भिंत जाड का असते आणि हृदयात झडपांचे काम काय?",
+          "apply": "पक्षी आणि सस्तन प्राण्यांमध्ये शुद्ध आणि अशुद्ध रक्त वेगळे ठेवणे का गरजेचे असते?",
+          "contrast": "हृदयाच्या डाव्या बाजूने आणि उजव्या बाजूने वाहणाऱ्या रक्तात काय फरक आहे?"
+        },
+        "revise": "हृदयाच्या चार कप्प्यांतील रक्तप्रवाहाचा मार्ग दोन रंगांच्या पेनाने काढून सराव करा."
+      }
+    },
+    {
+      "id": "blood_vessels_lymph",
+      "name": "Vessels, platelets & lymph",
+      "explain_q": "Compare arteries, veins and capillaries, and explain how platelets and lymph protect the body.",
+      "core": "Arteries carry blood away from the heart under high pressure and have thick elastic walls; veins bring blood back with valves to prevent backflow; capillaries are one-cell-thick for exchange. Platelets clot blood at wounds; lymph drains excess tissue fluid and carries digested fat.",
+      "apply_probe": "If a person has very few platelets after dengue fever, what danger happens if they get a small cut?",
+      "probes": {
+        "clarify": "Why do veins have valves while arteries usually do not?",
+        "apply": "If a person has very few platelets after dengue fever, what danger happens if they get a small cut?",
+        "contrast": "How do capillaries allow food and oxygen to leave the blood when arteries and veins cannot?"
+      },
+      "revise": "Sketch artery vs vein wall thickness and mark valves in the vein.",
+      "misconceptions": [
+        {
+          "id": "arteries_have_valves",
+          "statement": "Arteries have valves inside them to pump blood.",
+          "fix": "Blood in arteries moves under high heart pressure; veins have valves to stop backflow under low pressure."
+        }
+      ],
+      "prereqs": [],
+      "hi": {
+        "name": "रक्त वाहिकाएँ, प्लेटलेट्स और लसीका",
+        "explain_q": "धमनी, शिरा और केशिकाओं की तुलना कीजिए, और बताइए प्लेटलेट्स तथा लसीका क्या काम करते हैं।",
+        "apply_probe": "डेंगू के बाद अगर किसी के प्लेटलेट्स बहुत कम हो जाएँ, तो छोटी-सी चोट लगने पर क्या ख़तरा होगा?",
+        "probes": {
+          "clarify": "शिराओं में वाल्व होते हैं पर धमनियों में आम तौर पर क्यों नहीं होते?",
+          "apply": "प्लेटलेट्स बहुत कम होने पर चोट लगने से लगातार खून क्यों बह सकता है?",
+          "contrast": "धमनी और शिरा की तुलना में केशिकाएँ पदार्थों का आदान-प्रदान कैसे कर पाती हैं?"
+        },
+        "revise": "धमनी और शिरा की दीवार की मोटाई और शिरा के वाल्व का तुलनात्मक चित्र बनाइए।"
+      },
+      "bn": {
+        "name": "রক্তবাহ, অণুচক্রিকা ও লসিকা",
+        "explain_q": "ধমনী, শিরা ও রক্তজালকের তুলনা করুন এবং অণুচক্রিকা ও লসিকার কাজ বলুন।",
+        "apply_probe": "ডেঙ্গুর পর কারও অণুচক্রিকা খুব কমে গেলে সামান্য কেটে গেলে কী বিপদ হতে পারে?",
+        "probes": {
+          "clarify": "শিরার ভেতরে কপাটিকা থাকে কিন্তু ধমনীতে সাধারণত থাকে না কেন?",
+          "apply": "অণুচক্রিকা খুব কম থাকলে ছোট ক্ষত থেকেও বিপদ হয় কেন?",
+          "contrast": "ধমনী বা শিরা না পারলেও রক্তজালক কীভাবে কোষের সাথে পদার্থের আদান-প্রদান করে?"
+        },
+        "revise": "ধমনী ও শিরার প্রাচীরের পুরুত্ব এবং শিরার কপাটিকার একটি চিত্র এঁকে দেখান।"
+      },
+      "mr": {
+        "name": "रक्तवाहिन्या, रक्तबिंबिका आणि लसिका",
+        "explain_q": "रोहिणी, नीला आणि केशवाहिन्यांची तुलना करा आणि रक्तबिंबिका व लसिकांचे कार्य सांगा.",
+        "apply_probe": "डेंग्यूनंतर एखाद्याच्या शरीरातील रक्तबिंबिका खूप कमी झाल्यास लहान जखम झाल्यावर कोणता धोका निर्माण होतो?",
+        "probes": {
+          "clarify": "नीलांमध्ये झडपा असतात पण रोहिण्यांमध्ये साधारणपणे का नसतात?",
+          "apply": "रक्तबिंबिका कमी झाल्यास जखमेतून रक्तस्त्राव थांबण्यास अडचण का येते?",
+          "contrast": "रोहिणी आणि नीलेऐवजी फक्त केशवाहिन्यांतूनच पदार्थांची देवाणघेवाण का होऊ शकते?"
+        },
+        "revise": "रोहिणी व नीलेच्या भिंतीची जाडी आणि नीलेतील झडपांची आकृती काढा."
+      }
+    },
+    {
+      "id": "excretion_overview",
+      "name": "Human excretory system",
+      "explain_q": "What is excretion, and how do kidneys, ureters, bladder and urethra work together?",
+      "core": "Excretion removes harmful nitrogenous metabolic wastes like urea from the body. Two kidneys filter blood to form urine, ureters carry urine to the urinary bladder for storage, and the urethra releases it.",
+      "apply_probe": "Why is undigested solid waste (faeces) not considered true excretion, whereas urine is?",
+      "probes": {
+        "clarify": "Where is urine actually formed, and which organ only stores it temporarily?",
+        "apply": "Why is undigested solid waste (faeces) not considered true excretion, whereas urine is?",
+        "contrast": "How does a dialysis machine mimic a kidney when both kidneys fail?"
+      },
+      "revise": "Label kidneys, renal artery/vein, ureters, bladder and urethra in NCERT Figure 5.13.",
+      "misconceptions": [
+        {
+          "id": "egestion_is_excretion",
+          "statement": "Passing undigested food waste is excretion.",
+          "fix": "Removing undigested food is egestion; excretion removes chemical metabolic wastes like urea."
+        }
+      ],
+      "prereqs": ["nephron_filtration", "plant_excretion"],
+      "hi": {
+        "name": "मानव उत्सर्जन तंत्र",
+        "explain_q": "उत्सर्जन क्या है, और वृक्क, मूत्रवाहिनी, मूत्राशय तथा मूत्रमार्ग मिलकर कैसे काम करते हैं?",
+        "apply_probe": "बिना पचा ठोस मल त्यागना असली उत्सर्जन क्यों नहीं कहलाता, जबकि मूत्र उत्सर्जन है?",
+        "probes": {
+          "clarify": "मूत्र असल में कहाँ बनता है, और कौन-सा अंग इसे सिर्फ़ अस्थायी रूप से जमा रखता है?",
+          "apply": "बिना पचे भोजन के बाहर निकलने और वृक्क द्वारा यूरिया निकालने में क्या फ़र्क़ है?",
+          "contrast": "दोनों वृक्क खराब होने पर डायलिसिस मशीन वृक्क जैसा काम कैसे करती है?"
+        },
+        "revise": "मानव उत्सर्जन तंत्र के चारों मुख्य अंगों का नामांकित चित्र बनाइए।"
+      },
+      "bn": {
+        "name": "মানব রেচন তন্ত্র",
+        "explain_q": "রেচন কী, এবং বৃক্ক, গবিনী, মূত্রথলি ও মূত্রনালি কীভাবে একসাথে কাজ করে?",
+        "apply_probe": "অপাচ্য মলত্যাগকে কেন প্রকৃত রেচন বলা হয় না, অথচ মূত্রত্যাগ রেচন?",
+        "probes": {
+          "clarify": "মূত্র আসলে কোথায় তৈরি হয়, আর কোন অঙ্গটি শুধু সাময়িকভাবে তা জমা রাখে?",
+          "apply": "অপাচ্য খাবার বের করে দেওয়া আর বৃক্কের মাধ্যমে ইউরিয়া বের করার মধ্যে তফাৎ কী?",
+          "contrast": "দুটি বৃক্ক নষ্ট হলে ডায়ালিসিস যন্ত্র কীভাবে বৃক্কের মতো কাজ করে?"
+        },
+        "revise": "মানব রেচন তন্ত্রের চিত্র এঁকে বৃক্ক, গবিনী, মূত্রথলি ও মূত্রনালি চিহ্নিত করুন।"
+      },
+      "mr": {
+        "name": "मानवी उत्सर्जन संस्था",
+        "explain_q": "उत्सर्जन म्हणजे काय आणि वृक्क, मूत्रवाहिनी, मूत्राशय व मूत्रमार्ग मिळून कसे काम करतात?",
+        "apply_probe": "न पचलेले घन अन्न बाहेर टाकणे हे खरे उत्सर्जन का मानले जात नाही, तर लघवी हे उत्सर्जन का आहे?",
+        "probes": {
+          "clarify": "लघवी नेमकी कोठे तयार होते आणि कोणता अवयव ती फक्त तात्पुरती साठवतो?",
+          "apply": "न पचलेले अन्न बाहेर टाकणे आणि वृक्काद्वारे युरिया काढणे यांत काय फरक आहे?",
+          "contrast": "दोन्ही वृक्क निकामी झाल्यास डायलिसिस यंत्र वृक्कासारखे काम कसे करते?"
+        },
+        "revise": "मानवी उत्सर्जन संस्थेची नामनिर्देशित आकृती काढून सर्व भाग दाखवा."
+      }
+    },
+    {
+      "id": "nephron_filtration",
+      "name": "Nephron & selective reabsorption",
+      "explain_q": "How does a nephron filter blood and still avoid losing useful glucose and water in urine?",
+      "core": "Each kidney has millions of nephrons. Blood is filtered under pressure in Bowman's capsule (glomerulus). As the filtrate moves along the renal tubule, useful glucose, amino acids, salts and needed water are selectively reabsorbed into surrounding capillaries.",
+      "apply_probe": "On a hot summer day when you drink very little water, why is urine darker and smaller in amount?",
+      "probes": {
+        "clarify": "Which useful substances are filtered into Bowman's capsule at first and must be taken back?",
+        "apply": "On a hot summer day when you drink very little water, why is urine darker and smaller in amount?",
+        "contrast": "How does selective reabsorption change depending on how much water is in the body?"
+      },
+      "revise": "Draw a nephron and mark (1) filtration at glomerulus and (2) reabsorption along the tubule.",
+      "misconceptions": [
+        {
+          "id": "nephron_filters_waste_only",
+          "statement": "Bowman's capsule filters out only urea and leaves glucose in the blood.",
+          "fix": "Initial filtration lets water, glucose, salts and urea through; the tubule reabsorbs useful substances."
+        }
+      ],
+      "prereqs": [],
+      "hi": {
+        "name": "नेफ़्रॉन और चयनात्मक पुनरावशोषण",
+        "explain_q": "नेफ़्रॉन खून को छानता कैसे है, और यह उपयोगी ग्लूकोज़ तथा पानी को मूत्र में बहने से कैसे रोकता है?",
+        "apply_probe": "गर्मी के दिन में जब आप बहुत कम पानी पीते हैं, तो मूत्र की मात्रा कम और रंग गाढ़ा क्यों होता है?",
+        "probes": {
+          "clarify": "बोमन संपुट में छनने के बाद कौन-से उपयोगी पदार्थ वापस खून में सोख लिए जाते हैं?",
+          "apply": "कम पानी पीने पर शरीर मूत्र में से ज़्यादा पानी वापस क्यों सोख लेता है?",
+          "contrast": "शरीर में पानी की मात्रा के हिसाब से नलिका में पुनरावशोषण कैसे बदलता है?"
+        },
+        "revise": "नेफ़्रॉन का चित्र बनाकर केशिका गुच्छ में छनन और नलिका में पुनरावशोषण दिखाइए।"
+      },
+      "bn": {
+        "name": "নেফ্রন ও নির্বাচনী পুনঃশোষণ",
+        "explain_q": "নেফ্রন কীভাবে রক্ত ছাঁকে এবং দরকারি গ্লুকোজ ও জলকে মূত্রের সাথে বেরিয়ে যাওয়া থেকে বাঁচায়?",
+        "apply_probe": "গরমের দিনে খুব কম জল খেলে মূত্রের পরিমাণ কম ও রং গাঢ় হয় কেন?",
+        "probes": {
+          "clarify": "বোম্যান্স ক্যাপসুলে ছাঁকার পর কোন কোন দরকারি পদার্থ আবার রক্তে ফিরে যায়?",
+          "apply": "কম জল খেলে শরীর মূত্রনালিকা থেকে বেশি জল পুনঃশোষণ করে কেন?",
+          "contrast": "শরীরে জলের পরিমাণের ওপর নির্ভর করে পুনঃশোষণ কীভাবে বদলায়?"
+        },
+        "revise": "নেফ্রনের চিত্র এঁকে গ্লোমেরুলাসে পরিস্রাবণ ও নালিকায় পুনঃশোষণ চিহ্নিত করুন।"
+      },
+      "mr": {
+        "name": "नेफ्रॉन आणि निवडक पुनर्शोषण",
+        "explain_q": "नेफ्रॉन रक्त कसे गाळतो आणि उपयुक्त ग्लुकोज व पाणी लघवीवाटे वाया जाण्यापासून कसे वाचवतो?",
+        "apply_probe": "उन्हाळ्यात तुम्ही खूप कमी पाणी प्यायल्यास लघवीचे प्रमाण कमी आणि रंग गडद का होतो?",
+        "probes": {
+          "clarify": "बोमनच्या संपुटात गाळले गेल्यानंतर कोणते उपयुक्त पदार्थ पुन्हा रक्तात शोषले जातात?",
+          "apply": "कमी पाणी प्यायल्यावर शरीर नलिकेतून जास्त पाणी परत का शोषून घेते?",
+          "contrast": "शरीरातील पाण्याच्या प्रमाणानुसार पुनर्शोषण कसे बदलते?"
+        },
+        "revise": "नेफ्रॉनची आकृती काढून गाळण्याची क्रिया आणि निवडक पुनर्शोषण दाखवा."
+      }
+    },
+    {
+      "id": "plant_excretion",
+      "name": "Excretion in plants",
+      "explain_q": "Plants have no kidneys or bladder. How do they get rid of waste products?",
+      "core": "Plants release oxygen from photosynthesis and CO2 from respiration through stomata, lose excess water by transpiration, store wastes in cellular vacuoles or old leaves that fall off, store resins and gums in old xylem, and excrete some wastes into surrounding soil.",
+      "apply_probe": "Sticky gum oozing from a babul or neem trunk and yellow leaves dropping in autumn—how are both linked to plant excretion?",
+      "probes": {
+        "clarify": "How can a plant treat oxygen as a waste during the day?",
+        "apply": "Sticky gum oozing from a babul or neem trunk and yellow leaves dropping in autumn—how are both linked to plant excretion?",
+        "contrast": "Compare plant waste removal strategies with animal kidney excretion."
+      },
+      "revise": "List five ways plants remove wastes without any special excretory organ.",
+      "misconceptions": [
+        {
+          "id": "plants_no_waste",
+          "statement": "Plants do not produce waste at all because they make their own food.",
+          "fix": "Plants produce oxygen, CO2, excess water, resins, gums and leaf-stored wastes."
+        }
+      ],
+      "prereqs": [],
+      "hi": {
+        "name": "पौधों में उत्सर्जन",
+        "explain_q": "पौधों के पास वृक्क या मूत्राशय नहीं होते। फिर वे अपने अपशिष्ट पदार्थ कैसे बाहर निकालते हैं?",
+        "apply_probe": "बबूल या नीम के तने से निकलने वाला गोंद और पतझड़ में गिरते पीले पत्ते—दोनों पौधे के उत्सर्जन से कैसे जुड़े हैं?",
+        "probes": {
+          "clarify": "दिन में पौधे के लिए ऑक्सीजन भी अपशिष्ट कैसे बन जाती है?",
+          "apply": "गोंद, रेजिन और पुराने पत्तों का गिरना पौधों के अपशिष्ट हटाने में कैसे मदद करता है?",
+          "contrast": "पौधों और जानवरों के अपशिष्ट निकालने के तरीकों में क्या अंतर है?"
+        },
+        "revise": "पौधों द्वारा अपशिष्ट हटाने के पाँच तरीकों की सूची बनाइए।"
+      },
+      "bn": {
+        "name": "উদ্ভিদের রেচন",
+        "explain_q": "উদ্ভিদের বৃক্ক বা মূত্রথলি নেই। তবুও তারা বর্জ্য পদার্থ কীভাবে ত্যাগ করে?",
+        "apply_probe": "বাবলা বা নিম গাছের কাণ্ড থেকে বেরোনো আঠা আর শরৎকালে হলুদ পাতা ঝরে পড়া—দুটোই কীভাবে উদ্ভিদের রেচনের সাথে যুক্ত?",
+        "probes": {
+          "clarify": "দিনের বেলায় উদ্ভিদ অক্সিজেনকে বর্জ্য হিসেবে ছাড়ে কীভাবে?",
+          "apply": "আঠা, রজন আর পুরোনো পাতা ঝরে পড়া উদ্ভিদের বর্জ্য ত্যাগে কীভাবে সাহায্য করে?",
+          "contrast": "উদ্ভিদ ও প্রাণীর বর্জ্য ত্যাগের পদ্ধতির মধ্যে পার্থক্য কী?"
+        },
+        "revise": "কোনো বিশেষ রেচন অঙ্গ ছাড়াই উদ্ভিদ যে পাঁচ উপায়ে বর্জ্য ছাড়ে তা লিখুন।"
+      },
+      "mr": {
+        "name": "वनस्पतींमधील उत्सर्जन",
+        "explain_q": "वनस्पतींना वृक्क किंवा मूत्राशय नसते. मग त्या टाकाऊ पदार्थ बाहेर कसे टाकतात?",
+        "apply_probe": "बाभूळ किंवा कडुलिंबाच्या खोडातून येणारा डिंक आणि पानगळीत पडणारी पिवळी पाने यांचा वनस्पतींच्या उत्सर्जनाशी संबंध कसा आहे?",
+        "probes": {
+          "clarify": "दिवसा वनस्पतींसाठी ऑक्सिजन हा टाकाऊ वायू कसा असतो?",
+          "apply": "डिंक, राळ आणि जुनी पाने गळून पडणे यांतून वनस्पती टाकाऊ पदार्थ कसे घालवतात?",
+          "contrast": "वनस्पती आणि प्राण्यांच्या उत्सर्जनाच्या पद्धतींची तुलना करा."
+        },
+        "revise": "कोणत्याही विशेष अवयवाशिवाय वनस्पती टाकाऊ पदार्थ बाहेर टाकण्याचे पाच मार्ग लिहा."
+      }
+    }
+  ]
+}

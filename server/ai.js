@@ -61,7 +61,14 @@ export function readCookies(req) {
   const out = {};
   for (const part of String(req.headers.cookie || '').split(';')) {
     const i = part.indexOf('=');
-    if (i > 0) out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+    if (i <= 0) continue;
+    // A malformed value (bad %-encoding) is skipped: decodeURIComponent would throw and turn every
+    // request carrying that cookie into a 500 until the browser drops it.
+    try {
+      out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+    } catch {
+      /* skip this cookie */
+    }
   }
   return out;
 }
