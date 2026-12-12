@@ -15,6 +15,7 @@
       "explain_q": "Explain the three main events that happen during photosynthesis, in your own words.",
       "core": "Green plants use sunlight, carbon dioxide and water to make glucose and release oxygen, in three events: (1) chlorophyll absorbs light energy; (2) light energy is converted to chemical energy and water splits into hydrogen and oxygen; (3) carbon dioxide is reduced to carbohydrates (glucose). 6CO2 + 12H2O -> C6H12O6 + 6O2 + 6H2O, in the presence of light and chlorophyll. For the apply question only (not needed in an explain answer): the events need not happen one straight after another: desert plants take in carbon dioxide at night and make an intermediate, which is acted on in the day by the light energy absorbed by chlorophyll.",
       "apply_probe": "Desert plants open their stomata only at night. How can they still do photosynthesis during the day?",
+      "revise": "Write the balanced photosynthesis equation with sunlight and chlorophyll on the arrow, then list the three main events in order.",
       "prereqs": [
         "light_chlorophyll",
         "co2_entry",
@@ -24,7 +25,8 @@
       "hi": {
         "name": "प्रकाश संश्लेषण (पूरा)",
         "explain_q": "प्रकाश संश्लेषण के दौरान होने वाली तीन मुख्य घटनाएँ अपने शब्दों में समझाइए।",
-        "apply_probe": "रेगिस्तानी पौधे अपने रंध्र सिर्फ़ रात में खोलते हैं। फिर भी वे दिन में प्रकाश संश्लेषण कैसे कर पाते हैं?"
+        "apply_probe": "रेगिस्तानी पौधे अपने रंध्र सिर्फ़ रात में खोलते हैं। फिर भी वे दिन में प्रकाश संश्लेषण कैसे कर पाते हैं?",
+        "revise": "प्रकाश संश्लेषण का संतुलित समीकरण तीर पर सूर्य का प्रकाश और क्लोरोफ़िल दर्शाते हुए लिखिए, फिर तीनों मुख्य घटनाएँ क्रम से लिखिए।"
       }
     },
     {
@@ -33,13 +35,15 @@
       "explain_q": "What do sunlight and chlorophyll do in photosynthesis?",
       "core": "Chlorophyll in chloroplasts absorbs light energy. Light energy is converted to chemical energy and splits water into hydrogen and oxygen. For the apply question only (not needed in an explain answer): parts of a leaf without chlorophyll, like the white patches of a variegated leaf, cannot photosynthesise, so no starch forms there.",
       "apply_probe": "Why is there no starch in the white parts of a variegated leaf?",
+      "revise": "Draw a variegated leaf before and after the iodine test, and mark which parts turn blue-black and why.",
       "prereqs": [
         "energy_conversion"
       ],
       "hi": {
         "name": "प्रकाश ऊर्जा और क्लोरोफ़िल",
         "explain_q": "प्रकाश संश्लेषण में सूरज की रोशनी और क्लोरोफ़िल का क्या काम है?",
-        "apply_probe": "चितकबरी पत्ती के सफ़ेद हिस्से में स्टार्च क्यों नहीं मिलता?"
+        "apply_probe": "चितकबरी पत्ती के सफ़ेद हिस्से में स्टार्च क्यों नहीं मिलता?",
+        "revise": "चितकबरी पत्ती का आयोडीन परीक्षण से पहले और बाद का चित्र बनाइए, और दिखाइए कि कौन-से भाग नीले-काले होते हैं और क्यों।"
       }
     },
     {
@@ -48,11 +52,13 @@
       "explain_q": "How does energy change from one form to another? Give an example.",
       "core": "Energy cannot be created; it changes form. Light energy becomes chemical energy stored in the bonds of glucose.",
       "apply_probe": "Think of the roti you eat. Where did its energy originally come from?",
+      "revise": "Write the chain Sun, wheat leaf, roti, your body, and label each arrow with the form of energy: light energy changing to chemical energy in glucose.",
       "prereqs": [],
       "hi": {
         "name": "ऊर्जा का रूपांतरण",
         "explain_q": "ऊर्जा एक रूप से दूसरे रूप में कैसे बदलती है? एक उदाहरण दीजिए।",
-        "apply_probe": "आप जो रोटी खाते हैं, उसकी ऊर्जा असल में कहाँ से आई?"
+        "apply_probe": "आप जो रोटी खाते हैं, उसकी ऊर्जा असल में कहाँ से आई?",
+        "revise": "सूर्य, गेहूँ की पत्ती, रोटी और आपके शरीर की शृंखला लिखिए, और हर तीर पर ऊर्जा का रूप लिखिए: प्रकाश ऊर्जा से ग्लूकोज़ में रासायनिक ऊर्जा।"
       }
     },
     {
@@ -61,13 +67,15 @@
       "explain_q": "How does carbon dioxide get inside a leaf?",
       "core": "CO2 enters through stomata, tiny pores mostly on the underside of leaves, opened and closed by guard cells.",
       "apply_probe": "If you apply Vaseline to the underside of a leaf, how will it affect photosynthesis?",
+      "revise": "Draw an open and a closed stomatal pore with the guard cells labelled, and write what happens to carbon dioxide intake if the pores are blocked.",
       "prereqs": [
         "diffusion"
       ],
       "hi": {
         "name": "पत्ती में CO2 कैसे जाती है (रंध्र)",
         "explain_q": "कार्बन डाइऑक्साइड पत्ती के अंदर कैसे पहुँचती है?",
-        "apply_probe": "अगर पत्ती की निचली सतह पर वैसलीन लगा दें, तो प्रकाश संश्लेषण पर क्या असर होगा?"
+        "apply_probe": "अगर पत्ती की निचली सतह पर वैसलीन लगा दें, तो प्रकाश संश्लेषण पर क्या असर होगा?",
+        "revise": "खुले और बंद रंध्र का चित्र बनाकर द्वार कोशिकाएँ नामांकित कीजिए, और लिखिए कि रंध्र ढक जाएँ तो कार्बन डाइऑक्साइड के अंदर जाने पर क्या असर होगा।"
       }
     },
     {
@@ -76,11 +84,13 @@
       "explain_q": "What is diffusion? Explain it in your own words.",
       "core": "Molecules move from a region of higher concentration to lower concentration on their own, without energy. CO2 is used up inside the leaf, so more CO2 diffuses in.",
       "apply_probe": "If you light an incense stick in one corner of a room, how does the smell spread through the whole room?",
+      "revise": "Draw a leaf with an arrow showing carbon dioxide moving from higher concentration outside to lower concentration inside, and write why this keeps happening.",
       "prereqs": [],
       "hi": {
         "name": "विसरण",
         "explain_q": "विसरण क्या होता है? अपने शब्दों में समझाइए।",
-        "apply_probe": "कमरे के एक कोने में अगरबत्ती जलाएँ, तो उसकी खुशबू पूरे कमरे में कैसे फैलती है?"
+        "apply_probe": "कमरे के एक कोने में अगरबत्ती जलाएँ, तो उसकी खुशबू पूरे कमरे में कैसे फैलती है?",
+        "revise": "पत्ती का चित्र बनाकर तीर से दिखाइए कि कार्बन डाइऑक्साइड बाहर की अधिक सांद्रता से पत्ती के अंदर की कम सांद्रता की ओर जाती है, और लिखिए कि यह लगातार क्यों होता रहता है।"
       }
     },
     {
@@ -89,11 +99,13 @@
       "explain_q": "How does water travel from the roots to the leaves?",
       "core": "Roots absorb water; xylem vessels carry it up to the leaves. Transpiration from leaves pulls the water column upward.",
       "apply_probe": "If you put a white flower in blue-coloured water, what will you see, and why?",
+      "revise": "Draw a plant with arrows showing water going from the roots up the xylem to the leaves, and mark where transpiration through the stomata creates the upward pull.",
       "prereqs": [],
       "hi": {
         "name": "पानी का परिवहन (जाइलम)",
         "explain_q": "पानी जड़ से पत्ती तक कैसे पहुँचता है?",
-        "apply_probe": "सफ़ेद फूल को नीले रंग वाले पानी में रखें, तो क्या दिखेगा और क्यों?"
+        "apply_probe": "सफ़ेद फूल को नीले रंग वाले पानी में रखें, तो क्या दिखेगा और क्यों?",
+        "revise": "पौधे का चित्र बनाकर तीरों से दिखाइए कि पानी जड़ों से जाइलम द्वारा पत्तियों तक कैसे पहुँचता है, और रंध्रों से होने वाला वाष्पोत्सर्जन पानी को ऊपर कैसे खींचता है।"
       }
     },
     {
@@ -102,11 +114,13 @@
       "explain_q": "What happens to the glucose a plant makes? How do we check that photosynthesis happened in a leaf?",
       "core": "Extra glucose is stored as starch. Iodine turns blue-black where starch is present, which is how we test a leaf for photosynthesis.",
       "apply_probe": "Cover half of a leaf with black paper and keep the plant in sunlight for a few hours, then do the iodine test. What result will you get?",
+      "revise": "List the steps of the iodine test on a leaf, from boiling it in alcohol to adding iodine, and predict the colour of a covered and an uncovered part.",
       "prereqs": [],
       "hi": {
         "name": "ग्लूकोज़ से स्टार्च, और आयोडीन परीक्षण",
         "explain_q": "पौधा जो ग्लूकोज़ बनाता है, उसका क्या होता है? हम कैसे जाँचते हैं कि पत्ती में प्रकाश संश्लेषण हुआ?",
-        "apply_probe": "पत्ती के आधे हिस्से को काले कागज़ से ढककर पौधे को कुछ घंटे धूप में रखें, फिर आयोडीन परीक्षण करें। क्या नतीजा आएगा?"
+        "apply_probe": "पत्ती के आधे हिस्से को काले कागज़ से ढककर पौधे को कुछ घंटे धूप में रखें, फिर आयोडीन परीक्षण करें। क्या नतीजा आएगा?",
+        "revise": "पत्ती में स्टार्च के आयोडीन परीक्षण के चरण, ऐल्कोहॉल में उबालने से आयोडीन डालने तक, क्रम से लिखिए, और ढके तथा खुले भाग का रंग क्या होगा, यह भी लिखिए।"
       }
     }
   ]
