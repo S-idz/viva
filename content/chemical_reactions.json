@@ -1,0 +1,135 @@
+{
+  "id": "chemical_reactions",
+  "class": 10,
+  "subject": "Science",
+  "title": "Chemical Reactions and Equations (Class 10)",
+  "root": "chemical_reactions",
+  "opening": "Hello! This is your science viva on chemical reactions and equations. Just speak after each question; your answer goes when you pause. First question: what happens to substances in a chemical reaction, and what are the main types of chemical reactions?",
+  "hi": {
+    "title": "रासायनिक अभिक्रियाएँ एवं समीकरण (कक्षा 10)",
+    "opening": "नमस्ते! आज रासायनिक अभिक्रियाओं और समीकरणों पर आपका वाइवा है। हर सवाल के बाद बस बोलिए; आपके रुकते ही जवाब चला जाएगा। पहला सवाल: रासायनिक अभिक्रिया में पदार्थों के साथ क्या होता है, और रासायनिक अभिक्रियाओं के मुख्य प्रकार कौन-से हैं?"
+  },
+  "nodes": [
+    {
+      "id": "chemical_reactions",
+      "overview": true,
+      "name": "Chemical reactions: the big picture",
+      "explain_q": "What happens to substances in a chemical reaction, and what are the main types of chemical reactions?",
+      "core": "In a chemical reaction one or more substances (the reactants) change into new substances (the products) with new properties; the atoms are only rearranged, not created or destroyed, so the total mass stays the same and the reaction is written as a balanced chemical equation. The main types are combination, decomposition, displacement, double displacement, and oxidation-reduction (redox) reactions; a good answer names two or three of them correctly, with or without examples. Reactions that give out heat are exothermic and those that take in heat are endothermic. For the apply question only (not needed in an explain answer): the metal powder in a sparkler, such as magnesium, aluminium or iron, combines with oxygen of the air like the magnesium ribbon in the NCERT activity, giving out light and heat and leaving new substances (metal oxides, ash) that cannot be turned back into the sparkler; so it is a chemical change, a combination with oxygen (an oxidation) that is exothermic.",
+      "apply_probe": "When a Diwali sparkler burns, is that a physical change or a chemical change? How can you tell, and what kind of reaction is it?",
+      "revise": "Make a table of the five types of reactions in this chapter: combination, decomposition, displacement, double displacement and oxidation-reduction; write one word equation for each from the NCERT chapter, and mark the ones that give out heat.",
+      "prereqs": ["balanced_equations", "combination_decomposition", "displacement", "oxidation_reduction", "corrosion", "rancidity"],
+      "hi": {
+        "name": "रासायनिक अभिक्रियाएँ: पूरी तस्वीर",
+        "explain_q": "रासायनिक अभिक्रिया में पदार्थों के साथ क्या होता है, और रासायनिक अभिक्रियाओं के मुख्य प्रकार कौन-से हैं?",
+        "apply_probe": "दिवाली पर फुलझड़ी जलती है, तो यह भौतिक परिवर्तन है या रासायनिक परिवर्तन? आप यह कैसे पहचानेंगे, और यह किस प्रकार की अभिक्रिया है?",
+        "revise": "इस अध्याय की पाँच प्रकार की अभिक्रियाओं की तालिका बनाइए: संयोजन, वियोजन, विस्थापन, द्विविस्थापन और ऑक्सीकरण-अपचयन; NCERT अध्याय से हर एक का एक शब्द समीकरण लिखिए, और जिनमें ऊष्मा निकलती है उन पर निशान लगाइए।"
+      }
+    },
+    {
+      "id": "signs_of_reaction",
+      "name": "Signs of a chemical reaction",
+      "explain_q": "How can you tell that a chemical reaction has taken place? Name the signs you look for, with an example.",
+      "core": "A chemical reaction can be recognised by changes we can observe: a change in state, a change in colour, the evolution of a gas, a change in temperature, or the formation of a precipitate. In the NCERT activities, a magnesium ribbon burns with a dazzling white flame and changes into a white powder (magnesium oxide); lead nitrate and potassium iodide solutions give a yellow precipitate of lead iodide; and zinc with dilute acid gives bubbles of hydrogen gas while the flask gets warm. These changes show that new substances with new properties have formed. For the apply question only (not needed in an explain answer): souring of milk is a chemical change, because bacteria change the milk sugar into lactic acid, a new substance; the sour taste, the changed smell and the milk splitting into solid lumps (a change of state) are the signs, and the fresh milk cannot be got back.",
+      "apply_probe": "Milk left out of the fridge on a hot summer day turns sour and splits into lumps. Is this a physical change or a chemical change, and which signs tell you so?",
+      "revise": "Recall the NCERT activities of burning a magnesium ribbon, mixing lead nitrate with potassium iodide solution, and adding zinc to dilute acid; for each one, write what you saw and which sign of a chemical reaction it is.",
+      "prereqs": [],
+      "hi": {
+        "name": "रासायनिक अभिक्रिया की पहचान",
+        "explain_q": "आप कैसे बताएँगे कि कोई रासायनिक अभिक्रिया हुई है? जिन संकेतों को आप देखते हैं, उनके नाम एक उदाहरण के साथ बताइए।",
+        "apply_probe": "गर्मी के दिन में फ्रिज से बाहर छोड़ा गया दूध खट्टा होकर फट जाता है। यह भौतिक परिवर्तन है या रासायनिक परिवर्तन, और कौन-से संकेत यह बताते हैं?",
+        "revise": "मैग्नीशियम रिबन जलाने, लेड नाइट्रेट में पोटैशियम आयोडाइड विलयन मिलाने, और तनु अम्ल में जिंक डालने वाले NCERT क्रियाकलाप याद कीजिए; हर एक के लिए लिखिए कि आपने क्या देखा और वह रासायनिक अभिक्रिया का कौन-सा संकेत है।"
+      }
+    },
+    {
+      "id": "balanced_equations",
+      "name": "Writing and balancing chemical equations",
+      "explain_q": "Why must a chemical equation be balanced? Explain with an example, and tell me what state symbols show.",
+      "core": "A chemical equation shows the reactants on the left and the products on the right of an arrow, using symbols and formulas. It must be balanced, with the same number of atoms of each element on both sides, because of the law of conservation of mass: mass can neither be created nor destroyed in a chemical reaction. We balance by changing the numbers in front of the formulas, never the formulas themselves; for example magnesium + oxygen gives magnesium oxide, balanced as 2Mg + O2 → 2MgO. State symbols (s), (l), (g) and (aq) show whether each substance is a solid, a liquid, a gas or dissolved in water, and conditions such as heat or sunlight are written over the arrow. For the apply question only (not needed in an explain answer): methane has 1 carbon and 4 hydrogen atoms; the 4 hydrogen atoms make 2 water molecules, so the right side has 2 oxygen atoms in carbon dioxide and 2 in water, 4 in all, which needs 2 oxygen molecules: CH4 + 2O2 → CO2 + 2H2O. The atoms are only rearranged, so their number must be the same on both sides.",
+      "apply_probe": "A CNG auto-rickshaw runs on methane, which burns in oxygen to give carbon dioxide and water. In the balanced equation, how many molecules of oxygen and of water are there for one molecule of methane, and why?",
+      "revise": "Write the equation for magnesium burning in oxygen to form magnesium oxide and balance it by counting the atoms of each element on both sides; then do the same for the NCERT example of iron reacting with steam, and add the state symbols for solid, liquid, gas and aqueous solution.",
+      "prereqs": ["signs_of_reaction"],
+      "hi": {
+        "name": "रासायनिक समीकरण लिखना और संतुलित करना",
+        "explain_q": "रासायनिक समीकरण को संतुलित करना क्यों ज़रूरी है? एक उदाहरण से समझाइए, और बताइए कि भौतिक अवस्था के संकेत क्या दर्शाते हैं।",
+        "apply_probe": "सीएनजी ऑटो-रिक्शा मीथेन से चलता है, जो ऑक्सीजन में जलकर कार्बन डाइऑक्साइड और पानी बनाती है। संतुलित समीकरण में मीथेन के एक अणु के लिए ऑक्सीजन और पानी के कितने-कितने अणु होंगे, और क्यों?",
+        "revise": "मैग्नीशियम के ऑक्सीजन में जलकर मैग्नीशियम ऑक्साइड बनने का समीकरण लिखिए और दोनों ओर हर तत्व के परमाणु गिनकर उसे संतुलित कीजिए; फिर भाप के साथ लोहे की अभिक्रिया वाले NCERT उदाहरण के लिए यही कीजिए, और ठोस, द्रव, गैस तथा जलीय विलयन के अवस्था-संकेत जोड़िए।"
+      }
+    },
+    {
+      "id": "combination_decomposition",
+      "name": "Combination and decomposition reactions",
+      "explain_q": "What is a combination reaction, and what is a decomposition reaction? Give an example of each, and say what kinds of energy can make a compound decompose.",
+      "core": "In a combination reaction two or more substances combine to form a single new product, for example calcium oxide (quicklime) + water → calcium hydroxide (slaked lime), which gives out a lot of heat (exothermic), or the burning of coal, carbon + oxygen → carbon dioxide. In a decomposition reaction a single reactant breaks down into two or more simpler products, so it is the opposite of combination and needs energy, usually taking in heat (endothermic). The energy can be heat (thermal decomposition: calcium carbonate → calcium oxide + carbon dioxide), electricity (electrolysis of water into hydrogen and oxygen, 2 : 1 by volume) or light (white silver chloride turns grey in sunlight as it breaks into silver and chlorine, used in black and white photography). For the apply question only (not needed in an explain answer): quicklime combines with water to form slaked lime, a combination reaction that gives out a lot of heat (exothermic), which is why the water hisses and gets hot; on the wall, slaked lime reacts slowly with carbon dioxide in the air to form a thin, shiny layer of calcium carbonate (and water), the same substance that marble is made of.",
+      "apply_probe": "Before Diwali, painters put quicklime in a drum of water; the water hisses and gets very hot. The slaked lime is then painted on the walls, and in two or three days it dries into a shiny white coat. What reactions are happening here?",
+      "revise": "Recall the NCERT activities of adding water to quicklime, heating lead nitrate powder, and leaving silver chloride in sunlight; write in words one combination reaction, and one decomposition each by heat, by electricity and by light.",
+      "prereqs": ["balanced_equations"],
+      "hi": {
+        "name": "संयोजन और वियोजन अभिक्रियाएँ",
+        "explain_q": "संयोजन अभिक्रिया क्या है, और वियोजन अभिक्रिया क्या है? दोनों का एक-एक उदाहरण दीजिए, और बताइए कि किसी यौगिक का वियोजन किन-किन प्रकार की ऊर्जा से हो सकता है।",
+        "apply_probe": "दिवाली से पहले पुताई करने वाले बिना बुझे चूने को पानी के ड्रम में डालते हैं; पानी सनसनाने लगता है और बहुत गर्म हो जाता है। फिर बुझे हुए चूने से दीवारों की पुताई होती है, और दो-तीन दिन में उस पर चमकदार सफ़ेद परत बन जाती है। यहाँ कौन-सी अभिक्रियाएँ हो रही हैं?",
+        "revise": "बिना बुझे चूने में पानी डालने, लेड नाइट्रेट चूर्ण गर्म करने और सिल्वर क्लोराइड को धूप में रखने वाले NCERT क्रियाकलाप याद कीजिए; शब्दों में एक संयोजन अभिक्रिया लिखिए, और ऊष्मा, विद्युत तथा प्रकाश से होने वाली एक-एक वियोजन अभिक्रिया लिखिए।"
+      }
+    },
+    {
+      "id": "displacement",
+      "name": "Displacement and double displacement reactions",
+      "explain_q": "What is a displacement reaction, and how is a double displacement reaction different? Give an example of each.",
+      "core": "In a displacement reaction a more reactive element pushes a less reactive element out of its compound: iron + copper sulphate → iron sulphate + copper, so an iron nail dipped in blue copper sulphate solution gets a brownish coat of copper and the blue colour fades; zinc and lead also displace copper. In a double displacement reaction two compounds exchange their ions, for example sodium sulphate + barium chloride → barium sulphate + sodium chloride; the barium sulphate does not dissolve and forms a white precipitate, so a reaction that gives a precipitate is also called a precipitation reaction. For the apply question only (not needed in an explain answer): iron is more reactive than copper, so it displaces copper from the copper sulphate solution; the iron bucket slowly gets eaten away into iron sulphate, a brown layer of copper forms on it, and the solution loses its copper sulphate and is spoiled as a spray. That is why it is made in plastic, wooden or earthen containers.",
+      "apply_probe": "Farmers who make a copper sulphate solution to spray on grape vines or potato crops are told never to mix it in an iron bucket. Why?",
+      "revise": "Recall the NCERT activity of dipping iron nails in copper sulphate solution and the one of mixing sodium sulphate with barium chloride solution; for each, write the word equation, what you see, and the type of reaction.",
+      "prereqs": ["balanced_equations"],
+      "hi": {
+        "name": "विस्थापन और द्विविस्थापन अभिक्रियाएँ",
+        "explain_q": "विस्थापन अभिक्रिया क्या है, और द्विविस्थापन अभिक्रिया उससे कैसे अलग है? दोनों का एक-एक उदाहरण दीजिए।",
+        "apply_probe": "अंगूर की बेलों या आलू की फ़सल पर छिड़कने के लिए कॉपर सल्फ़ेट यानी नीले थोथे का घोल बनाने वाले किसानों से कहा जाता है कि इसे लोहे की बाल्टी में कभी न बनाएँ। क्यों?",
+        "revise": "कॉपर सल्फ़ेट विलयन में लोहे की कीलें डुबोने वाला और सोडियम सल्फ़ेट में बेरियम क्लोराइड विलयन मिलाने वाला NCERT क्रियाकलाप याद कीजिए; हर एक के लिए शब्द समीकरण, आपको क्या दिखा, और अभिक्रिया का प्रकार लिखिए।"
+      }
+    },
+    {
+      "id": "oxidation_reduction",
+      "name": "Oxidation and reduction",
+      "explain_q": "What is oxidation and what is reduction? Explain with the reaction of hot copper oxide with hydrogen, and say which substance is oxidised and which is reduced.",
+      "core": "Oxidation is the gain of oxygen or the loss of hydrogen by a substance; reduction is the loss of oxygen or the gain of hydrogen. When hydrogen is passed over heated black copper oxide, the copper oxide loses oxygen and is reduced to brown copper, while hydrogen gains oxygen and is oxidised to water: copper oxide + hydrogen → copper + water. Because one substance is oxidised and another is reduced in the same reaction, these are called oxidation-reduction or redox reactions. For the apply question only (not needed in an explain answer): on strong heating in air, copper combines with oxygen to form black copper oxide; copper gains oxygen, so it is oxidised. Passing hydrogen over the heated black coating takes the oxygen away and reduces it back to brown copper, as in the NCERT activity, while the hydrogen is oxidised to water.",
+      "apply_probe": "A shiny copper pot left on a hot gas stove gets a black coating. What is the black coating, has the copper been oxidised or reduced, and how could the coating be turned back into copper?",
+      "revise": "Recall the NCERT activity of heating copper powder in a china dish; write word equations for copper turning into black copper oxide and for hydrogen turning it back into brown copper, and in each one mark which substance gains oxygen and which loses it.",
+      "prereqs": ["balanced_equations"],
+      "hi": {
+        "name": "ऑक्सीकरण (उपचयन) और अपचयन",
+        "explain_q": "ऑक्सीकरण क्या है और अपचयन क्या है? गर्म कॉपर ऑक्साइड और हाइड्रोजन की अभिक्रिया से समझाइए, और बताइए कि किस पदार्थ का ऑक्सीकरण होता है और किसका अपचयन।",
+        "apply_probe": "गर्म गैस चूल्हे पर छोड़े गए चमकदार ताँबे के बर्तन पर काली परत जम जाती है। यह काली परत क्या है, ताँबे का ऑक्सीकरण हुआ है या अपचयन, और इस परत को फिर से ताँबे में कैसे बदला जा सकता है?",
+        "revise": "चाइना डिश में ताँबे का चूर्ण गर्म करने वाला NCERT क्रियाकलाप याद कीजिए; ताँबे के काले कॉपर ऑक्साइड में बदलने और हाइड्रोजन द्वारा उसे फिर से भूरे ताँबे में बदलने के शब्द समीकरण लिखिए, और हर एक में बताइए कि किस पदार्थ ने ऑक्सीजन ली और किसने खोई।"
+      }
+    },
+    {
+      "id": "corrosion",
+      "name": "Corrosion",
+      "explain_q": "What is corrosion? Give examples of how different metals corrode, and explain why the rusting of iron is an oxidation.",
+      "core": "Corrosion is the slow eating away of a metal when it is attacked by substances around it, such as moisture, air and acids. Iron gets a reddish-brown, flaky coat of rust in moist air, silver articles such as anklets turn black, and copper gets a green coating. Rusting is an oxidation because iron combines with oxygen from the air, in the presence of water, to form a hydrated iron oxide (rust); corrosion damages car bodies, bridges, iron railings and ships, so it is a serious problem. For the apply question only (not needed in an explain answer): rusting needs both air (oxygen) and water; the rain and humid air of the monsoon give plenty of moisture, so an unpainted iron gate rusts fast. Paint keeps air and water away from the iron surface, so a painted gate hardly rusts; oiling, greasing or galvanising (a coat of zinc) protect iron in the same way.",
+      "apply_probe": "An unpainted iron gate rusts quickly during the monsoon, while a painted gate next door stays fine for years. Why?",
+      "revise": "Recall the NCERT examples of corrosion: rust on iron, the black coating on silver and the green coating on copper; write one line on each, then write the two things iron needs to rust and three ways to stop it.",
+      "prereqs": ["oxidation_reduction"],
+      "hi": {
+        "name": "संक्षारण",
+        "explain_q": "संक्षारण क्या है? अलग-अलग धातुओं के संक्षारण के उदाहरण दीजिए, और समझाइए कि लोहे पर जंग लगना ऑक्सीकरण क्यों है।",
+        "apply_probe": "बिना पेंट किया लोहे का गेट बरसात में जल्दी जंग खा जाता है, जबकि पड़ोस का पेंट किया हुआ गेट सालों तक ठीक रहता है। ऐसा क्यों?",
+        "revise": "संक्षारण के NCERT उदाहरण याद कीजिए: लोहे पर जंग, चाँदी पर काली परत और ताँबे पर हरी परत; हर एक पर एक पंक्ति लिखिए, फिर लिखिए कि जंग लगने के लिए लोहे को किन दो चीज़ों की ज़रूरत होती है, और उसे रोकने के तीन तरीके।"
+      }
+    },
+    {
+      "id": "rancidity",
+      "name": "Rancidity",
+      "explain_q": "What is rancidity, why is it an oxidation, and how can it be slowed down?",
+      "core": "Rancidity is the spoiling of fats and oils in food when they are oxidised by oxygen in the air, so the food's smell and taste change and it becomes unpleasant to eat. It is an oxidation because the fats and oils react with oxygen. It is slowed down by adding antioxidants to foods that contain fats and oils, by keeping food in airtight containers, and by flushing food packets with nitrogen. For the apply question only (not needed in an explain answer): nitrogen is an unreactive gas, so filling the packet with nitrogen keeps out the oxygen of the air; the oil in the chips cannot get oxidised, so the chips do not turn rancid and keep their taste and smell for longer. The gas cushion also stops the chips from breaking, but keeping out oxygen is the main reason.",
+      "apply_probe": "Why are packets of potato chips filled with nitrogen gas, which makes them look puffed up, instead of ordinary air?",
+      "revise": "Write one line on what rancidity is, then list the three ways the NCERT chapter gives to slow it down, with one food from your kitchen for each.",
+      "prereqs": ["oxidation_reduction"],
+      "hi": {
+        "name": "विकृतगंधिता",
+        "explain_q": "विकृतगंधिता क्या है, यह ऑक्सीकरण क्यों है, और इसे कैसे धीमा किया जा सकता है?",
+        "apply_probe": "आलू के चिप्स के पैकेट में साधारण हवा की जगह नाइट्रोजन गैस क्यों भरी जाती है, जिससे पैकेट फूला हुआ दिखता है?",
+        "revise": "विकृतगंधिता क्या है, इस पर एक पंक्ति लिखिए, फिर NCERT अध्याय में दिए इसे धीमा करने के तीन तरीके लिखिए, हर एक के साथ अपनी रसोई की कोई एक खाने की चीज़।"
+      }
+    }
+  ]
+}
