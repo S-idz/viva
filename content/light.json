@@ -1,0 +1,120 @@
+{
+  "id": "light",
+  "class": 10,
+  "subject": "Science",
+  "title": "Light: Reflection and Refraction (Class 10)",
+  "root": "light",
+  "opening": "Hello! This is your science viva on light: reflection and refraction. Tap the button and speak; your answer goes when you pause. First question: what happens to light when it falls on a mirror, and when it passes through a glass lens? Explain how each one forms an image.",
+  "hi": {
+    "title": "प्रकाश: परावर्तन तथा अपवर्तन (कक्षा 10)",
+    "opening": "नमस्ते! आज प्रकाश के परावर्तन तथा अपवर्तन पर आपका वाइवा है। बटन टैप कीजिए और बोलिए; आपके रुकते ही जवाब चला जाएगा। पहला सवाल: जब प्रकाश किसी दर्पण पर पड़ता है, और जब वह काँच के लेंस से होकर गुज़रता है, तो उसके साथ क्या होता है? समझाइए कि दोनों प्रतिबिंब कैसे बनाते हैं।"
+  },
+  "nodes": [
+    {
+      "id": "light",
+      "overview": true,
+      "name": "Reflection and refraction of light (overall)",
+      "explain_q": "What happens to light when it falls on a mirror, and when it passes through a glass lens? Explain how each one forms an image.",
+      "core": "A mirror forms an image by reflection: light bounces back from its shiny surface, with the angle of reflection equal to the angle of incidence. A lens forms an image by refraction: light bends as it passes from air into glass and out again, because light travels at different speeds in different media. A concave mirror and a convex lens converge parallel rays to a focus and can form real images; a convex mirror and a concave lens diverge (spread out) the rays and form only virtual, erect, diminished images. For the apply question only (not needed in an explain answer): a convex lens converges the parallel rays of sunlight to its principal focus, so the Sun's energy is concentrated on one small spot and the paper heats up and burns; a plane mirror only reflects the rays, which stay parallel and spread over a patch.",
+      "apply_probe": "If you hold a convex lens in sunlight over a piece of paper, the paper can catch fire, but sunlight reflected from a plane mirror only makes a bright patch on the wall. Why the difference?",
+      "revise": "Draw two ray diagrams side by side: parallel rays reflecting off a concave mirror and meeting at its focus, and parallel rays passing through a convex lens and meeting at its focus; label which one is reflection and which is refraction.",
+      "prereqs": ["mirror_formula", "lens_power"],
+      "hi": {
+        "name": "प्रकाश का परावर्तन और अपवर्तन (पूरा)",
+        "explain_q": "जब प्रकाश किसी दर्पण पर पड़ता है, और जब वह काँच के लेंस से होकर गुज़रता है, तो उसके साथ क्या होता है? समझाइए कि दोनों प्रतिबिंब कैसे बनाते हैं।",
+        "apply_probe": "धूप में उत्तल लेंस को कागज़ के ऊपर पकड़ें, तो कागज़ जलने लगता है, लेकिन समतल दर्पण से परावर्तित धूप दीवार पर बस एक चमकीला धब्बा बनाती है। ऐसा क्यों?",
+        "revise": "दो किरण आरेख साथ-साथ बनाइए: अवतल दर्पण से परावर्तित होकर उसके फोकस पर मिलती समांतर किरणें, और उत्तल लेंस से गुज़रकर उसके फोकस पर मिलती समांतर किरणें; हर आरेख पर लिखिए कि वहाँ परावर्तन हो रहा है या अपवर्तन।"
+      }
+    },
+    {
+      "id": "reflection_laws",
+      "name": "Laws of reflection and the plane mirror",
+      "explain_q": "What are the laws of reflection, and what kind of image does a plane mirror form?",
+      "core": "Laws of reflection: the angle of incidence equals the angle of reflection, and the incident ray, the normal at the point of incidence and the reflected ray all lie in the same plane. These laws hold for every reflecting surface, including spherical mirrors. A plane mirror forms a virtual, erect image of the same size as the object, as far behind the mirror as the object is in front of it, and laterally inverted (left and right swapped). For the apply question only (not needed in an explain answer): the word is written reversed so that, after lateral inversion in the rear-view mirror of the vehicle ahead, the driver reads AMBULANCE the right way round.",
+      "apply_probe": "Why is the word AMBULANCE written in reversed, mirror-image letters on the front of an ambulance?",
+      "revise": "Draw a ray falling on a plane mirror, mark the normal, the angle of incidence and the angle of reflection, and list the five features of the image a plane mirror forms.",
+      "prereqs": [],
+      "hi": {
+        "name": "परावर्तन के नियम और समतल दर्पण",
+        "explain_q": "परावर्तन के नियम क्या हैं, और समतल दर्पण कैसा प्रतिबिंब बनाता है?",
+        "apply_probe": "एंबुलेंस के आगे AMBULANCE शब्द दाएँ-बाएँ उलटे अक्षरों में क्यों लिखा होता है?",
+        "revise": "समतल दर्पण पर पड़ती एक किरण का चित्र बनाइए, उस पर अभिलंब, आपतन कोण और परावर्तन कोण दर्शाइए, और समतल दर्पण से बने प्रतिबिंब की पाँच विशेषताएँ लिखिए।"
+      }
+    },
+    {
+      "id": "spherical_mirrors",
+      "name": "Concave and convex mirrors",
+      "explain_q": "How is a concave mirror different from a convex mirror? Say what each does to parallel rays of light and what kind of image each forms.",
+      "core": "A concave mirror is curved inwards and converges parallel rays to its principal focus in front of it; a convex mirror bulges outwards and diverges them, so they seem to come from a focus behind it. The focal length is half the radius of curvature, R = 2f, measured from the pole. A convex mirror always forms a virtual, erect, diminished image; a concave mirror forms a real, inverted image when the object is beyond its focus, and a virtual, erect, enlarged image when the object is between the focus and the pole. For the apply question only (not needed in an explain answer): a convex mirror always gives an erect, smaller image and shows a much wider field of view, so the rider sees more of the traffic behind; a concave mirror would show distant vehicles inverted and only a narrow view.",
+      "apply_probe": "Why do scooters and cars use a convex mirror as the rear-view mirror, and not a concave mirror?",
+      "revise": "Recall the NCERT activity of focusing sunlight on paper with a concave mirror, then draw ray diagrams for a concave mirror with the object beyond C and between F and P, and for a convex mirror, writing the nature of each image.",
+      "prereqs": ["reflection_laws"],
+      "hi": {
+        "name": "अवतल और उत्तल दर्पण",
+        "explain_q": "अवतल दर्पण, उत्तल दर्पण से कैसे अलग है? बताइए कि दोनों समांतर किरणों के साथ क्या करते हैं और कैसा प्रतिबिंब बनाते हैं।",
+        "apply_probe": "स्कूटर और कार में पीछे देखने वाले शीशे (पश्च-दृश्य दर्पण) के रूप में उत्तल दर्पण क्यों लगाया जाता है, अवतल दर्पण क्यों नहीं?",
+        "revise": "अवतल दर्पण से धूप को कागज़ पर केंद्रित करने वाला NCERT क्रियाकलाप याद कीजिए, फिर अवतल दर्पण के लिए बिंब को C से परे और F तथा P के बीच रखकर, और उत्तल दर्पण के लिए किरण आरेख बनाइए, और हर प्रतिबिंब की प्रकृति लिखिए।"
+      }
+    },
+    {
+      "id": "mirror_formula",
+      "name": "Mirror formula, sign convention and magnification",
+      "explain_q": "What is the mirror formula? Tell me what u, v and f stand for, and how the sign convention decides their signs.",
+      "core": "Mirror formula: 1/v + 1/u = 1/f, where u is the object distance, v the image distance and f the focal length, all measured from the pole of the mirror. In the New Cartesian sign convention, distances measured in the direction of the incident light are positive and those against it are negative, so the object distance u is negative, a concave mirror has a negative focal length and a convex mirror a positive one. Magnification m = h'/h = −v/u: a negative m means a real, inverted image and a positive m a virtual, erect image. For the apply question only (not needed in an explain answer): u = −20 cm and f = −10 cm give 1/v = 1/f − 1/u = −1/10 + 1/20 = −1/20, so v = −20 cm; the image forms at the centre of curvature, 20 cm in front of the mirror, real, inverted and the same size (m = −1). Reasoning that the object is at C, twice the focal length, so the image also forms at C with the same size, is equally correct.",
+      "apply_probe": "An object is kept 20 cm in front of a concave mirror of focal length 10 cm. Where will the image form, and will it be bigger, smaller or the same size as the object?",
+      "revise": "Draw a concave mirror with P, F and C marked and the incident light going from left to right, write the signs of u, v and f beside it, then use the mirror formula for an object 15 cm in front of a concave mirror of focal length 10 cm.",
+      "prereqs": ["spherical_mirrors"],
+      "hi": {
+        "name": "दर्पण सूत्र, चिह्न परिपाटी और आवर्धन",
+        "explain_q": "दर्पण सूत्र क्या है? बताइए कि u, v और f किसे दर्शाते हैं, और चिह्न परिपाटी से उनके चिह्न कैसे तय होते हैं।",
+        "apply_probe": "10 सेमी फोकस दूरी वाले अवतल दर्पण के सामने 20 सेमी पर एक बिंब रखा है। प्रतिबिंब कहाँ बनेगा, और वह बिंब से बड़ा, छोटा या उसके बराबर होगा?",
+        "revise": "P, F और C अंकित करके एक अवतल दर्पण बनाइए, आपतित प्रकाश बाएँ से दाएँ जाता दिखाइए, पास में u, v और f के चिह्न लिखिए, फिर 10 सेमी फोकस दूरी वाले अवतल दर्पण से 15 सेमी दूर रखे बिंब के लिए दर्पण सूत्र लगाइए।"
+      }
+    },
+    {
+      "id": "refraction",
+      "name": "Refraction and refractive index",
+      "explain_q": "What is refraction of light, and why does light bend when it goes from air into water or glass?",
+      "core": "Refraction is the bending of light when it passes obliquely from one transparent medium into another, because light travels at different speeds in different media. Going from air into water or glass (rarer to denser) light slows down and bends towards the normal; going from denser to rarer it speeds up and bends away from the normal. The refractive index of a medium, n = speed of light in vacuum / speed of light in the medium, tells how much it slows light, and by Snell's law sin i / sin r is constant for a given pair of media. For the apply question only (not needed in an explain answer): light from the coin bends away from the normal as it leaves the water into air, and the eye traces the rays back in straight lines, so the coin seems to lie at a higher point, raised; the same refraction makes a pencil look bent at the water surface.",
+      "apply_probe": "A coin lying at the bottom of a bucket of water looks raised, closer to the surface than it really is. Why does this happen?",
+      "revise": "Recall the NCERT glass slab activity: trace a ray through a rectangular glass slab, draw the normals at both faces, and see that the emergent ray is parallel to the incident ray but shifted sideways.",
+      "prereqs": [],
+      "hi": {
+        "name": "प्रकाश का अपवर्तन और अपवर्तनांक",
+        "explain_q": "प्रकाश का अपवर्तन क्या है, और हवा से पानी या काँच में जाते समय प्रकाश मुड़ता क्यों है?",
+        "apply_probe": "पानी से भरी बाल्टी की तली में पड़ा सिक्का ऊपर उठा हुआ, यानी सतह के ज़्यादा पास, क्यों दिखाई देता है?",
+        "revise": "काँच के आयताकार स्लैब वाला NCERT क्रियाकलाप याद कीजिए: स्लैब से गुज़रती किरण का पथ बनाइए, दोनों सतहों पर अभिलंब खींचिए, और देखिए कि निर्गत किरण आपतित किरण के समांतर है, पर थोड़ी एक ओर खिसक जाती है।"
+      }
+    },
+    {
+      "id": "lenses",
+      "name": "Convex and concave lenses",
+      "explain_q": "How is a convex lens different from a concave lens? Say what each does to parallel rays of light and what kind of image each forms.",
+      "core": "A lens forms images by refracting light at its two curved surfaces. A convex lens is thicker in the middle and converges parallel rays to its principal focus on the other side; a concave lens is thinner in the middle and diverges them, so they seem to come from a focus on the same side. A concave lens always forms a virtual, erect, diminished image; a convex lens forms a real, inverted image when the object is beyond its focus, and a virtual, erect, enlarged image when the object is between the focus and the optical centre. For the apply question only (not needed in an explain answer): a magnifying glass is a convex lens, and the print must be closer to the lens than its focal length (between the focus and the optical centre) to give a virtual, erect, enlarged image.",
+      "apply_probe": "When you read small print with a magnifying glass, what kind of lens is it, and where must you hold the print to see the letters bigger and upright?",
+      "revise": "Recall the NCERT activity of focusing sunlight on paper with a convex lens, then draw ray diagrams for a convex lens with the object beyond 2F and between F and O, and for a concave lens, writing the nature of each image.",
+      "prereqs": ["refraction"],
+      "hi": {
+        "name": "उत्तल और अवतल लेंस",
+        "explain_q": "उत्तल लेंस, अवतल लेंस से कैसे अलग है? बताइए कि दोनों समांतर किरणों के साथ क्या करते हैं और कैसा प्रतिबिंब बनाते हैं।",
+        "apply_probe": "छोटे अक्षर पढ़ने के लिए आप आवर्धक लेंस इस्तेमाल करते हैं। यह कौन-सा लेंस है, और अक्षर बड़े और सीधे दिखें, इसके लिए कागज़ को लेंस से कितनी दूरी पर रखना होगा?",
+        "revise": "उत्तल लेंस से धूप को कागज़ पर केंद्रित करने वाला NCERT क्रियाकलाप याद कीजिए, फिर उत्तल लेंस के लिए बिंब को 2F से परे और F तथा O के बीच रखकर, और अवतल लेंस के लिए किरण आरेख बनाइए, और हर प्रतिबिंब की प्रकृति लिखिए।"
+      }
+    },
+    {
+      "id": "lens_power",
+      "name": "Power of a lens",
+      "explain_q": "What is the power of a lens, what is its unit, and how is it different for a convex and a concave lens?",
+      "core": "The power of a lens is its ability to converge or diverge light: P = 1/f, with the focal length f in metres. Its SI unit is the dioptre (D); a lens of focal length 1 metre has a power of 1 dioptre. A convex (converging) lens has a positive focal length and positive power; a concave (diverging) lens has a negative focal length and negative power. For the apply question only (not needed in an explain answer): P = −2 D gives f = 1/P = −0.5 m = −50 cm, so the spectacle lens is a concave (diverging) lens of focal length 50 cm.",
+      "apply_probe": "Your friend's spectacles have lenses of power minus 2 dioptre. What kind of lens is it, and what is its focal length?",
+      "revise": "Write P = 1/f with f in metres next to the lens formula 1/v − 1/u = 1/f, then find the power of a convex lens of focal length 50 cm and of a concave lens of focal length 25 cm.",
+      "prereqs": ["lenses"],
+      "hi": {
+        "name": "लेंस की क्षमता",
+        "explain_q": "लेंस की क्षमता क्या है, इसका मात्रक क्या है, और उत्तल तथा अवतल लेंस के लिए यह कैसे अलग होती है?",
+        "apply_probe": "आपके दोस्त के चश्मे के लेंस की क्षमता माइनस 2 डायॉप्टर है। यह कौन-सा लेंस है, और इसकी फोकस दूरी कितनी है?",
+        "revise": "मीटर में फोकस दूरी के साथ P = 1/f को लेंस सूत्र 1/v − 1/u = 1/f के पास लिखिए, फिर 50 सेमी फोकस दूरी वाले उत्तल लेंस और 25 सेमी फोकस दूरी वाले अवतल लेंस की क्षमता निकालिए।"
+      }
+    }
+  ]
+}
