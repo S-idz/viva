@@ -206,3 +206,18 @@ test('mockJudge: too short, not an answer, off topic', () => {
   assert.equal(mockJudge(root, 'kya bola tha aapne?').assessment, 'unclear');
   assert.equal(mockJudge(node('energy_conversion'), 'Mujhe cricket khelna pasand hai, kal match hai').assessment, 'off_topic');
 });
+
+test('an explain marking note reaches the judge on explain turns only; without one, no empty line is added', () => {
+  const base = { name: 'Photosynthesis', core: 'Plants make glucose.' };
+  const node = { ...base, explain_marking: 'Not numbering the events is fine.' };
+  const withNote = buildUser({ node, phase: 'explain', question: 'Q?', transcript: 'abc' });
+  assert.match(withNote, /^Marking note: Not numbering the events is fine\.$/m);
+  assert.doesNotMatch(buildUser({ node, phase: 'apply', question: 'Q?', transcript: 'abc' }), /Marking note/);
+  const without = buildUser({ node: base, phase: 'explain', question: 'Q?', transcript: 'abc' });
+  assert.doesNotMatch(without, /Marking note/);
+  assert.doesNotMatch(without, /\n\n/);
+});
+
+test('judge rules: a wrong answer on the topic is "missing", never "off_topic"', () => {
+  assert.match(SYSTEM, /An answer on the right topic that is wrong is "missing", never "off_topic"/);
+});

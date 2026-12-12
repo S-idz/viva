@@ -10,8 +10,10 @@ import { gzipSync } from 'node:zlib';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 // Gzipped bytes. Measured on demo/finale c195b85 (2026-12-12): app.js 14,773 and style.css 5,006;
-// budgets are about 20% above.
-export const BUDGETS = { 'app.js': 17_700, 'style.css': 6_000 };
+// budgets are about 20% above. Raised on purpose on stage-ui (2026-12-12): style.css 6,519 after the
+// revise-first result and the path trail; strings.js 28,046 for 11 languages' screen text (all loaded
+// up front: splitting it per language is the next saving if the phone budget gets tight).
+export const BUDGETS = { 'app.js': 17_700, 'style.css': 7_200, 'strings.js': 31_000 };
 
 export function measure(dir, budgets = BUDGETS) {
   return readdirSync(dir)

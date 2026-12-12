@@ -90,9 +90,9 @@ Judge against the concept's "core" below. Rules:
 - assessment:
   - "solid": the key idea is correct and complete enough for Class 10, even if the wording is informal or not in English.
   - "shaky": partly right, vague, or right words with a wrong or missing mechanism.
-  - "missing": wrong, or only restates the question.
+  - "missing": wrong (including a wrong idea about this topic, such as a common misconception), or only restates the question.
   - "dont_know": the student says they do not know (pata nahi, nahi pata, I don't know, yaad nahi).
-  - "off_topic": talks about something unrelated to the question.
+  - "off_topic": talks about something unrelated to the question's topic. An answer on the right topic that is wrong is "missing", never "off_topic".
   - "unclear": the transcript is too garbled or too short to judge fairly.
 - For an "apply" question, judge whether the student USED the concept to reason about the new situation. A memorised definition is not enough.
 - heard_clearly: false only if the transcript looks like a recognition error (nonsense words, cut off mid-sentence). Then set assessment "unclear".
@@ -111,6 +111,8 @@ export function buildUser({ node, phase, question, transcript, recent = [] }) {
   return [
     `Concept: ${node.name}`,
     `Core: ${node.core}`,
+    // An explain-only marking note (content's explain_marking), e.g. what counts as complete for an overview.
+    phase === 'explain' && node.explain_marking ? `Marking note: ${node.explain_marking}` : '',
     `Type: ${phase}`,
     `Question: ${question}`,
     earlier.length ? `Earlier turns:\n${earlier.join('\n')}` : '',

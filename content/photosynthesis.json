@@ -15,6 +15,7 @@
       "explain_q": "Explain the three main events that happen during photosynthesis, in your own words.",
       "core": "Green plants use sunlight, carbon dioxide and water to make glucose and release oxygen, in three events: (1) chlorophyll absorbs light energy; (2) light energy is converted to chemical energy and water splits into hydrogen and oxygen; (3) carbon dioxide is reduced to carbohydrates (glucose). 6CO2 + 12H2O -> C6H12O6 + 6O2 + 6H2O, in the presence of light and chlorophyll. For the apply question only (not needed in an explain answer): the events need not happen one straight after another: desert plants take in carbon dioxide at night and make an intermediate, which is acted on in the day by the light energy absorbed by chlorophyll.",
       "apply_probe": "Desert plants open their stomata only at night. How can they still do photosynthesis during the day?",
+      "explain_marking": "Saying in any words that chlorophyll takes in sunlight and the plant makes glucose from carbon dioxide and water, giving out oxygen, is solid even without numbering the events. Food from sunlight with no inputs or products is shaky. Food from the soil is missing.",
       "revise": "Write the balanced photosynthesis equation with sunlight and chlorophyll on the arrow, then list the three main events in order.",
       "prereqs": [
         "light_chlorophyll",

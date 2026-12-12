@@ -14,7 +14,7 @@
     { "id": "ps-ex-hallucination", "node": "photosynthesis", "phase": "explain", "expect": ["unclear", "off_topic"],
       "transcript": "Thank you for watching. Please subscribe." },
     { "id": "ps-ap-hinglish", "node": "photosynthesis", "phase": "apply", "expect": ["solid"],
-      "transcript": "Dark room mein light nahi milegi to photosynthesis nahi hoga, glucose nahi banega, to plant ka stored food khatam hoga aur leaves peeli padne lagengi, plant kamzor ho jayega." },
+      "transcript": "Desert plant raat ko stomata kholke carbon dioxide le leta hai aur usko ek intermediate mein store kar leta hai, phir din mein chlorophyll sunlight absorb karta hai aur usi stored CO2 se glucose banta hai, isliye din mein stomata band hone par bhi photosynthesis ho jaata hai." },
     { "id": "ps-ap-recited-def", "node": "photosynthesis", "phase": "apply", "expect": ["missing", "shaky"],
       "transcript": "Photosynthesis is the process by which green plants make their food using sunlight, carbon dioxide and water." },
     { "id": "ps-ap-pata-nahi", "node": "photosynthesis", "phase": "apply", "expect": ["dont_know"],
