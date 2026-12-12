@@ -7,9 +7,10 @@ Viva's users are minors, and their voice is personal data.
 | Data | Where it goes | Kept? |
 |---|---|---|
 | Audio | Sent to the STT provider (Groq, or Sarvam if set) for transcription | **Never stored by Viva** |
-| Transcript, judgement | SQLite on the container volume | Per anonymous session ID; deleted after 30 days (`RETENTION_DAYS`, pruned daily) |
+| Transcript, judgement | SQLite on the container volume | Per session ID; deleted after 30 days (`RETENTION_DAYS`, pruned daily) |
+| Finished result, quoted wrong ideas | Supabase Postgres (only when accounts are on) | No automatic delete yet: add a retention job before any school |
 | Transcript text | Sent to the judge provider (Groq or Anthropic) | Subject to the provider's policy |
-| Identity | None. No sign-in, no names | — |
+| Identity | Anonymous viva: none. With accounts: teacher email; student nickname and a hashed 4-digit PIN (no child email or phone) | Until the account is deleted |
 
 ## Before any real student uses it
 

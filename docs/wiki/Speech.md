@@ -26,5 +26,5 @@ The browser sends the recorded blob as-is (webm/opus on Android Chrome, mp4 on i
 
 ## Limits to remember
 
-- Only Hindi code-mix can honestly be called "certified" for v0. Don't show Bengali or Marathi on video.
+- No language is certified yet: there is no word-error data from real students. English and Hindi (including Hindi code-mix) are checked by the team. Don't show Bengali or Marathi on video.
 - Sarvam trains on inputs by default. Turn that off before any student uses it (see [Privacy and safety](Privacy-and-safety.md)).

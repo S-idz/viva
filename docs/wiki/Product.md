@@ -53,6 +53,8 @@ Nobody combines a spoken open explanation, prerequisite descent, Indian code-mix
 
 ## First release scope (Round 2)
 
+> Record of the 30 Nov submission. Since then: Life Processes, adult-held accounts with class codes, the Electricity wrong-ideas diagnosis, the teacher heatmap and 2-minute lessons.
+
 | In the first release | Not in the first release |
 |---|---|
 | One chapter (Photosynthesis, 7 concepts) | More chapters, other subjects |

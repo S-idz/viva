@@ -1,5 +1,7 @@
 # Architecture
 
+> This page describes the first release (30 Nov): the basic viva in one container. Since 0.2.0, accounts, lessons and the teacher view add a Python AI service and Supabase Postgres; see the README "Architecture" section.
+
 One container: Node 22.13+ (the image uses Node 24), Fastify 5 and the built-in `node:sqlite`. No build step: the phone client is plain HTML, CSS and JS served from `public/`.
 
 ## Components
