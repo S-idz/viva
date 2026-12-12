@@ -1,0 +1,120 @@
+{
+  "id": "magnetic_effects",
+  "class": 10,
+  "subject": "Science",
+  "title": "Magnetic Effects of Electric Current (Class 10)",
+  "root": "magnetic_effects",
+  "opening": "Hello! This is your science viva on the magnetic effects of electric current. Just speak after each question; your answer goes when you pause. First question: what does an electric current in a wire do to a compass needle kept near it, and what happens to a wire carrying current when it is placed in a magnetic field? Explain how electricity and magnetism are linked.",
+  "hi": {
+    "title": "विद्युत धारा के चुंबकीय प्रभाव (कक्षा 10)",
+    "opening": "नमस्ते! आज विद्युत धारा के चुंबकीय प्रभाव पर आपका वाइवा है। हर सवाल के बाद बस बोलिए; आपके रुकते ही जवाब चला जाएगा। पहला सवाल: किसी तार में बहती विद्युत धारा उसके पास रखी दिक्सूचक सुई पर क्या असर डालती है, और धारावाही तार को चुंबकीय क्षेत्र में रखने पर उसके साथ क्या होता है? समझाइए कि विद्युत और चुंबकत्व आपस में कैसे जुड़े हैं।"
+  },
+  "nodes": [
+    {
+      "id": "magnetic_effects",
+      "overview": true,
+      "name": "Magnetic effects of current: the big picture",
+      "explain_q": "What does an electric current in a wire do to a compass needle kept near it, and what happens to a wire carrying current when it is placed in a magnetic field? Explain how electricity and magnetism are linked.",
+      "core": "An electric current flowing through a wire produces a magnetic field around it, so a compass needle kept near the wire is deflected; this shows that electricity and magnetism are linked. A coil of wire carrying current (a solenoid) behaves like a bar magnet, and with a soft iron core inside it becomes an electromagnet. In turn, a current-carrying conductor placed in a magnetic field experiences a force, whose direction depends on the directions of the current and of the field. For the apply question only (not needed in an explain answer): the crane's electromagnet is a coil with a soft iron core; while current flows it is a strong magnet and attracts the iron scrap, and when the current is switched off its magnetic field disappears, so the scrap drops. A permanent magnet could not be switched off.",
+      "apply_probe": "In a scrapyard, a crane lifts a heap of iron scrap with a big round electromagnet, then drops it when the operator switches off the current. Why does it work this way?",
+      "revise": "Recall the NCERT activity where a compass needle kept near a straight copper wire is deflected as soon as the current is switched on, then write the three main ideas of this chapter: a current makes a magnetic field, a coil carrying current acts like a magnet, and a magnet pushes on a wire carrying current.",
+      "prereqs": ["solenoid", "force_on_conductor", "circuit_safety"],
+      "hi": {
+        "name": "विद्युत धारा के चुंबकीय प्रभाव: पूरी तस्वीर",
+        "explain_q": "किसी तार में बहती विद्युत धारा उसके पास रखी दिक्सूचक सुई पर क्या असर डालती है, और धारावाही तार को चुंबकीय क्षेत्र में रखने पर उसके साथ क्या होता है? समझाइए कि विद्युत और चुंबकत्व आपस में कैसे जुड़े हैं।",
+        "apply_probe": "कबाड़खाने में एक क्रेन बड़े गोल विद्युत चुंबक से लोहे के कबाड़ का ढेर उठाती है, और क्रेन चलाने वाले के धारा बंद करते ही ढेर नीचे गिरा देती है। यह ऐसे क्यों काम करती है?",
+        "revise": "वह NCERT क्रियाकलाप याद कीजिए जिसमें सीधे ताँबे के तार के पास रखी दिक्सूचक सुई धारा चालू करते ही विक्षेपित हो जाती है, फिर इस अध्याय के तीन मुख्य विचार लिखिए: धारा चुंबकीय क्षेत्र बनाती है, धारावाही कुंडली चुंबक की तरह काम करती है, और चुंबक धारावाही तार पर बल लगाता है।"
+      }
+    },
+    {
+      "id": "field_lines",
+      "name": "Magnetic field and field lines",
+      "explain_q": "What is a magnetic field, and what are magnetic field lines? Tell me the main properties of field lines.",
+      "core": "A magnetic field is the region around a magnet in which its force can be detected; it has both direction and magnitude, and its direction at a point is the way the north pole of a compass needle points there. Magnetic field lines, traced with a compass or seen with iron filings, go from the north pole to the south pole outside the magnet and from south to north inside it, so they are closed curves. Field lines never cross each other, because a compass at the crossing point would have to point in two directions at once, and the field is stronger where the lines are closer together, as near the poles. For the apply question only (not needed in an explain answer): the filings crowd near the ends because the field is strongest at the poles, where the lines are closest; near the north pole the north end of a compass needle points away from the pole, along the field lines.",
+      "apply_probe": "In the lab, iron filings sprinkled around a bar magnet crowd together near its two ends and are sparse in the middle. What does this tell you about the magnetic field, and which way does a compass needle point near the north pole of the magnet?",
+      "revise": "Draw the field lines of a bar magnet with arrows going from north to south outside and from south to north inside, and write beside it the three properties: closed curves, never cross, closer lines mean a stronger field.",
+      "prereqs": [],
+      "hi": {
+        "name": "चुंबकीय क्षेत्र और क्षेत्र रेखाएँ",
+        "explain_q": "चुंबकीय क्षेत्र क्या होता है, और चुंबकीय क्षेत्र रेखाएँ क्या हैं? क्षेत्र रेखाओं के मुख्य गुण बताइए।",
+        "apply_probe": "प्रयोगशाला में छड़ चुंबक के चारों ओर छिड़का गया लोह-चूर्ण उसके दोनों सिरों के पास घना जमा हो जाता है और बीच में बहुत कम रहता है। इससे चुंबकीय क्षेत्र के बारे में क्या पता चलता है, और चुंबक के उत्तर ध्रुव के पास दिक्सूचक सुई किस ओर संकेत करती है?",
+        "revise": "छड़ चुंबक की क्षेत्र रेखाएँ बनाइए, बाहर उत्तर ध्रुव से दक्षिण ध्रुव की ओर और भीतर दक्षिण से उत्तर की ओर तीर लगाइए, और पास में तीन गुण लिखिए: बंद वक्र, एक-दूसरे को कभी नहीं काटतीं, और पास-पास रेखाएँ यानी प्रबल क्षेत्र।"
+      }
+    },
+    {
+      "id": "straight_wire",
+      "name": "Magnetic field of a straight current-carrying wire",
+      "explain_q": "What is the pattern of the magnetic field around a straight wire carrying current, and how do you find its direction?",
+      "core": "The field lines around a straight wire carrying current are concentric circles centred on the wire, in a plane perpendicular to it. The direction is given by the right-hand thumb rule: hold the wire in your right hand with the thumb pointing in the direction of the current, and your curled fingers show the direction of the field lines; reversing the current reverses the field. The field is stronger when the current is larger, and weaker farther away from the wire. For the apply question only (not needed in an explain answer): reversing the current reverses the field, so the needle swings the other way; moving the compass farther from the wire makes the field weaker, so the deflection becomes smaller.",
+      "apply_probe": "In the school lab, a compass needle sits just below a straight copper wire. When the current is switched on, the needle swings. What happens to the swing if you reverse the current, and if you move the compass farther from the wire?",
+      "revise": "Recall the NCERT activity with a thick copper wire passed vertically through a cardboard sheet and iron filings sprinkled around it, then draw the concentric circles with arrows and show the right-hand thumb rule beside them.",
+      "prereqs": ["field_lines"],
+      "hi": {
+        "name": "सीधे धारावाही तार का चुंबकीय क्षेत्र",
+        "explain_q": "सीधे धारावाही तार के चारों ओर चुंबकीय क्षेत्र रेखाओं का प्रतिरूप कैसा होता है, और क्षेत्र की दिशा आप कैसे पता करते हैं?",
+        "apply_probe": "विद्यालय की प्रयोगशाला में एक दिक्सूचक सुई सीधे ताँबे के तार के ठीक नीचे रखी है। धारा चालू करते ही सुई घूम जाती है। अगर धारा की दिशा उलट दें, और अगर दिक्सूचक को तार से और दूर ले जाएँ, तो सुई के घूमने पर क्या असर होगा?",
+        "revise": "वह NCERT क्रियाकलाप याद कीजिए जिसमें मोटा ताँबे का तार गत्ते की शीट से ऊर्ध्वाधर गुज़रता है और उसके चारों ओर लोह-चूर्ण छिड़का जाता है, फिर तीरों सहित संकेंद्री वृत्त बनाइए और पास में दक्षिण-हस्त अंगुष्ठ नियम दिखाइए।"
+      }
+    },
+    {
+      "id": "solenoid",
+      "name": "Circular loop, solenoid and electromagnet",
+      "explain_q": "What is a solenoid, and what does the magnetic field of a solenoid carrying current look like?",
+      "core": "Around a circular loop carrying current the field lines are circles near the wire, and at the centre of the loop they are nearly straight; a coil of n turns gives a field n times as strong as a single turn. A solenoid is a coil of many closely wound turns of insulated copper wire in the shape of a cylinder; when current flows, its field pattern is like that of a bar magnet, with one end acting as a north pole and the other as a south pole. Inside the solenoid the field lines are parallel straight lines, so the field is uniform, and it is strong enough to magnetise a piece of soft iron placed inside: this is an electromagnet. For the apply question only (not needed in an explain answer): the coil around the nail is a solenoid and its field magnetises the iron nail; passing a larger current or winding more turns makes the field, and so the electromagnet, stronger, so it lifts more pins.",
+      "apply_probe": "You wind insulated copper wire many times around an iron nail and connect it to a cell, and the nail starts picking up pins. Why does this happen, and what two changes would let it pick up more pins?",
+      "revise": "Draw the field lines of a solenoid carrying current, with parallel straight lines inside and a bar-magnet pattern outside, mark its north and south ends, and write how a piece of soft iron inside it becomes an electromagnet.",
+      "prereqs": ["straight_wire"],
+      "hi": {
+        "name": "वृत्ताकार पाश, परिनालिका और विद्युत चुंबक",
+        "explain_q": "परिनालिका क्या होती है, और धारावाही परिनालिका का चुंबकीय क्षेत्र कैसा दिखता है?",
+        "apply_probe": "आप लोहे की एक कील पर विद्युतरोधी ताँबे का तार कई बार लपेटकर उसे सेल से जोड़ते हैं, और कील पिनें उठाने लगती है। ऐसा क्यों होता है, और कौन-से दो बदलाव करने से यह ज़्यादा पिनें उठा पाएगी?",
+        "revise": "धारावाही परिनालिका की क्षेत्र रेखाएँ बनाइए, भीतर समांतर सीधी रेखाएँ और बाहर छड़ चुंबक जैसा प्रतिरूप, उसके उत्तर और दक्षिण सिरे अंकित कीजिए, और लिखिए कि उसके भीतर रखा नर्म लोहे का टुकड़ा विद्युत चुंबक कैसे बन जाता है।"
+      }
+    },
+    {
+      "id": "force_on_conductor",
+      "name": "Force on a current-carrying conductor",
+      "explain_q": "What happens when a wire carrying current is placed in a magnetic field, and how do you find the direction of the force on it?",
+      "core": "A current-carrying conductor placed in a magnetic field experiences a force, which is largest when the current is at right angles to the field. The direction of the force depends on both the direction of the current and the direction of the field: reversing either one reverses the force. Fleming's left-hand rule gives the direction: stretch the thumb, forefinger and middle finger of the left hand at right angles to each other; if the forefinger points along the field and the middle finger along the current, the thumb points in the direction of the force (motion) on the conductor. For the apply question only (not needed in an explain answer): the coil carries current in the field of the loudspeaker's magnet, so it feels a force and moves; when the current reverses, the force reverses, so the coil and the cone attached to it move back and forth and make sound.",
+      "apply_probe": "The loudspeaker used at your school assembly has a coil of wire placed in the field of a magnet. Why does the coil move when current flows through it, and why does it move back and forth when the current keeps changing direction?",
+      "revise": "Recall the NCERT activity with a small aluminium rod hung between the poles of a horseshoe magnet: note which way the rod moves when the current or the magnet is reversed, and practise Fleming's left-hand rule with your own left hand.",
+      "prereqs": ["straight_wire"],
+      "hi": {
+        "name": "धारावाही चालक पर बल",
+        "explain_q": "जब धारावाही तार को चुंबकीय क्षेत्र में रखा जाता है तो क्या होता है, और उस पर लगने वाले बल की दिशा आप कैसे पता करते हैं?",
+        "apply_probe": "स्कूल की प्रार्थना सभा में लगे लाउडस्पीकर में तार की एक कुंडली किसी चुंबक के क्षेत्र में रखी होती है। धारा बहने पर कुंडली हिलती क्यों है, और धारा की दिशा बार-बार बदलने पर वह आगे-पीछे क्यों हिलती है?",
+        "revise": "वह NCERT क्रियाकलाप याद कीजिए जिसमें ऐलुमिनियम की एक छोटी छड़ नाल चुंबक के ध्रुवों के बीच लटकाई जाती है: देखिए कि धारा या चुंबक की दिशा उलटने पर छड़ किस ओर खिसकती है, और अपने बाएँ हाथ से फ्लेमिंग के वामहस्त नियम का अभ्यास कीजिए।"
+      }
+    },
+    {
+      "id": "domestic_wiring",
+      "name": "Domestic electric circuits and earthing",
+      "explain_q": "How does electricity reach our homes? Tell me what the live wire, the neutral wire and the earth wire each do.",
+      "core": "Electricity comes into a house through the mains: the live wire (usually with red insulation) and the neutral wire (black), with a potential difference of 220 V between them in India. Appliances are connected in parallel across the live and neutral wires, each with its own switch, so each gets the same voltage and can be switched on or off independently. The earth wire (green insulation) is connected to a metal plate buried deep in the ground and to the metal body of appliances such as an electric iron, toaster or refrigerator; if current leaks to the metal body, the earth wire gives it a low-resistance path to the ground, so the body stays at the potential of the earth and the user does not get a severe shock. For the apply question only (not needed in an explain answer): the third, thicker pin connects the metal body of the iron or washing machine to the earth wire; if a loose live wire touches the body, the current flows to the earth instead of through the person who touches it.",
+      "apply_probe": "Why does an electric iron or a washing machine come with a three-pin plug? What does the third, thicker pin do for your safety?",
+      "revise": "Draw a simple domestic circuit with the live, neutral and earth wires, a fuse, and a bulb and a socket connected in parallel, and write the colour and the job of each wire.",
+      "prereqs": [],
+      "hi": {
+        "name": "घरेलू विद्युत परिपथ और भूसंपर्कण",
+        "explain_q": "हमारे घरों तक बिजली कैसे पहुँचती है? बताइए कि विद्युन्मय तार, उदासीन तार और भूसंपर्क तार, तीनों क्या काम करते हैं।",
+        "apply_probe": "विद्युत इस्त्री या वॉशिंग मशीन के साथ तीन पिन वाला प्लग क्यों आता है? तीसरी, मोटी पिन आपकी सुरक्षा के लिए क्या करती है?",
+        "revise": "एक सरल घरेलू परिपथ बनाइए जिसमें विद्युन्मय, उदासीन और भूसंपर्क तार, एक फ़्यूज़, और पार्श्व क्रम में जुड़े एक बल्ब और एक सॉकेट हों, और हर तार का रंग और काम लिखिए।"
+      }
+    },
+    {
+      "id": "circuit_safety",
+      "name": "Fuse, overloading and short circuit",
+      "explain_q": "What are overloading and a short circuit, and how does a fuse or an MCB protect the wiring of a house?",
+      "core": "Overloading happens when too many appliances are connected to one socket or circuit, or the supply voltage rises suddenly, so the current drawn becomes more than the wiring can safely carry. A short circuit happens when the live and neutral wires come into direct contact, for example when the insulation is damaged or an appliance is faulty; the resistance becomes very small and the current increases suddenly. In both cases the wires heat up and can cause a fire, so a fuse in series with the live wire melts when the current goes above its rating (by the heating effect of current) and breaks the circuit; an MCB trips and does the same job. For the apply question only (not needed in an explain answer): the geyser, iron and heater together draw more current than the circuit is rated for, so the MCB trips before the wiring overheats; a thick copper wire would not melt even at a dangerous current, so the wiring could overheat and catch fire.",
+      "apply_probe": "At home, the MCB trips every time the geyser, the iron and a room heater are switched on together. Why does this happen, and why is it dangerous to replace a fuse with a thick copper wire?",
+      "revise": "Write the difference between overloading and a short circuit in two lines each, and recall from the electricity chapter why a fuse wire melts when too much current flows.",
+      "prereqs": ["domestic_wiring"],
+      "hi": {
+        "name": "फ़्यूज़, अतिभारण और लघुपथन",
+        "explain_q": "अतिभारण और लघुपथन क्या होते हैं, और फ़्यूज़ या एमसीबी घर की वायरिंग को कैसे बचाता है?",
+        "apply_probe": "घर में जब भी गीज़र, इस्त्री और रूम हीटर एक साथ चालू होते हैं, एमसीबी ट्रिप हो जाता है। ऐसा क्यों होता है, और फ़्यूज़ की जगह मोटा ताँबे का तार लगा देना ख़तरनाक क्यों है?",
+        "revise": "अतिभारण और लघुपथन का अंतर दो-दो पंक्तियों में लिखिए, और विद्युत अध्याय से याद कीजिए कि बहुत अधिक धारा बहने पर फ़्यूज़ का तार क्यों पिघल जाता है।"
+      }
+    }
+  ]
+}
