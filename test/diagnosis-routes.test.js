@@ -155,6 +155,6 @@ describe('teacher heatmap and labels (AI service mocked)', () => {
   test('health marks which chapters support diagnosis', async () => {
     const h = await call(s.base, '/api/health');
     const byId = Object.fromEntries(h.body.chapters.map((c) => [c.id, c.diagnosis]));
-    assert.deepEqual(byId, { electricity: true, life_processes: false, photosynthesis: false });
+    assert.deepEqual(byId, { acids_bases_salts: false, electricity: true, life_processes: false, photosynthesis: false });
   });
 });

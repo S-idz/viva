@@ -1,0 +1,135 @@
+{
+  "id": "acids_bases_salts",
+  "class": 10,
+  "subject": "Science",
+  "title": "Acids, Bases and Salts (Class 10)",
+  "root": "acids_bases_salts",
+  "opening": "Hello! This is your science viva on acids, bases and salts. Tap the button and speak; your answer goes when you pause. First question: how is an acid different from a base, and what is formed when an acid reacts with a base?",
+  "hi": {
+    "title": "अम्ल, क्षारक एवं लवण (कक्षा 10)",
+    "opening": "नमस्ते! आज अम्ल, क्षारक और लवण पर आपका वाइवा है। बटन टैप कीजिए और बोलिए; आपके रुकते ही जवाब चला जाएगा। पहला सवाल: अम्ल और क्षारक में क्या अंतर है, और जब अम्ल किसी क्षारक से अभिक्रिया करता है तो क्या बनता है?"
+  },
+  "nodes": [
+    {
+      "id": "acids_bases_salts",
+      "overview": true,
+      "name": "Acids, bases and salts (overall)",
+      "explain_q": "How is an acid different from a base, and what is formed when an acid reacts with a base?",
+      "core": "Acids taste sour, turn blue litmus red and give hydrogen ions (H+, present as H3O+) in water; bases taste bitter, feel soapy, turn red litmus blue and give hydroxide ions (OH-) in water. When an acid reacts with a base they cancel each other's effect (neutralisation) and form a salt and water, for example hydrochloric acid + sodium hydroxide -> sodium chloride + water. Acidic solutions have pH less than 7 and basic solutions more than 7. For the apply question only (not needed in an explain answer): an antacid such as milk of magnesia (magnesium hydroxide) is a mild base; it neutralises the extra hydrochloric acid in the stomach, which relieves the pain and burning of acidity.",
+      "apply_probe": "When someone has acidity after a heavy, spicy meal, why does an antacid like milk of magnesia give relief?",
+      "revise": "Make a two-column table for acids and bases: taste, effect on litmus, ion given in water and pH range, and below it write the neutralisation reaction of hydrochloric acid with sodium hydroxide.",
+      "prereqs": ["indicators", "acid_base_reactions", "ph_scale", "salts", "salt_chemicals", "crystallisation"],
+      "hi": {
+        "name": "अम्ल, क्षारक और लवण (पूरा)",
+        "explain_q": "अम्ल और क्षारक में क्या अंतर है, और जब अम्ल किसी क्षारक से अभिक्रिया करता है तो क्या बनता है?",
+        "apply_probe": "भारी और मसालेदार खाना खाने के बाद किसी को पेट में अम्लता (एसिडिटी) हो जाए, तो मिल्क ऑफ़ मैग्नीशिया जैसा प्रति-अम्ल (ऐन्टैसिड) लेने से आराम क्यों मिलता है?",
+        "revise": "अम्ल और क्षारक की दो कॉलम वाली तालिका बनाइए: स्वाद, लिटमस पर असर, जल में दिया जाने वाला आयन और pH का मान; उसके नीचे हाइड्रोक्लोरिक अम्ल और सोडियम हाइड्रॉक्साइड की उदासीनीकरण अभिक्रिया लिखिए।"
+      }
+    },
+    {
+      "id": "indicators",
+      "name": "Indicators",
+      "explain_q": "How can you test whether a solution is acidic or basic? Name some indicators and the colour change each one shows.",
+      "core": "Indicators tell acids from bases by changing colour or smell. Blue litmus turns red in an acid and red litmus turns blue in a base; phenolphthalein is colourless in an acid and pink in a base; methyl orange is red in an acid and yellow in a base; turmeric turns reddish-brown in a base. Olfactory indicators such as onion and vanilla essence lose their smell in a base. For the apply question only (not needed in an explain answer): turmeric (haldi) in the curry is a natural indicator and soap is basic, so the stain turns reddish-brown; washing with plenty of water makes it yellow again.",
+      "apply_probe": "A yellow turmeric (haldi) curry stain on a white shirt turns reddish-brown when you scrub soap on it. Why does this happen?",
+      "revise": "Make a table of litmus, phenolphthalein, methyl orange and turmeric with the colour of each in an acid and in a base, and add one line on olfactory indicators like onion and vanilla essence.",
+      "prereqs": [],
+      "hi": {
+        "name": "सूचक",
+        "explain_q": "आप कैसे जाँचेंगे कि कोई विलयन अम्लीय है या क्षारकीय? कुछ सूचकों के नाम और हर एक में होने वाला रंग परिवर्तन बताइए।",
+        "apply_probe": "सफ़ेद कमीज़ पर लगा हल्दी वाली सब्ज़ी का पीला दाग़ साबुन रगड़ने पर लाल-भूरा क्यों हो जाता है?",
+        "revise": "लिटमस, फ़ीनॉल्फ़्थेलिन, मेथिल ऑरेंज और हल्दी की तालिका बनाइए जिसमें अम्ल और क्षारक में हर एक का रंग हो, और प्याज़ व वैनिला एसेंस जैसे गंधीय सूचकों पर एक पंक्ति जोड़िए।"
+      }
+    },
+    {
+      "id": "acid_base_reactions",
+      "name": "Reactions of acids and bases",
+      "explain_q": "What is produced when an acid reacts with a metal, with a metal carbonate, and with a base?",
+      "core": "Acid + metal gives a salt and hydrogen gas, which burns with a pop sound (zinc + dilute sulphuric acid -> zinc sulphate + hydrogen). Acid + metal carbonate or metal hydrogencarbonate gives a salt, carbon dioxide and water; the carbon dioxide turns lime water milky. Acid + base gives a salt and water; this is neutralisation. For the apply question only (not needed in an explain answer): curd, lemon and pickles contain acids, which react with the metal of brass (copper and zinc) and copper vessels to form harmful, even poisonous, compounds that spoil the food, so sour food is kept in steel, glass or clay vessels.",
+      "apply_probe": "Why are curd and lemon pickle not stored in brass or copper vessels at home?",
+      "revise": "Recall the NCERT activity of zinc granules with dilute sulphuric acid: draw the set-up with the soap bubbles and the burning candle, and write the word equations for acid + metal, acid + metal carbonate and acid + base.",
+      "prereqs": ["ions_in_water"],
+      "hi": {
+        "name": "अम्लों और क्षारकों की अभिक्रियाएँ",
+        "explain_q": "जब अम्ल किसी धातु से, किसी धातु कार्बोनेट से और किसी क्षारक से अभिक्रिया करता है, तो क्या बनता है?",
+        "apply_probe": "घर में दही और नींबू का अचार पीतल या ताँबे के बर्तन में क्यों नहीं रखा जाता?",
+        "revise": "तनु सल्फ़्यूरिक अम्ल और जिंक के दानों वाला NCERT क्रियाकलाप याद कीजिए: साबुन के बुलबुलों और जलती मोमबत्ती के साथ उपकरण का चित्र बनाइए, और अम्ल + धातु, अम्ल + धातु कार्बोनेट तथा अम्ल + क्षारक के शब्द समीकरण लिखिए।"
+      }
+    },
+    {
+      "id": "ions_in_water",
+      "name": "Acids and bases in water",
+      "explain_q": "When they are dissolved in water, what do all acids have in common, and what do all bases have in common?",
+      "core": "In water, acids produce hydrogen ions, H+(aq), which combine with water to form hydronium ions (H3O+); bases produce hydroxide ions, OH-(aq). These ions are why acid and base solutions conduct electricity, and an acid shows no acidic behaviour without water (dry HCl gas does not change dry litmus). Bases that dissolve in water are called alkalis. For the apply question only (not needed in an explain answer): mixing a concentrated acid with water is highly exothermic, so the acid must always be added slowly to water with constant stirring, never water to the acid; if water is added to concentrated acid, the heat can make the mixture splash out and cause burns, and the glass container may crack.",
+      "apply_probe": "In the school lab, concentrated sulphuric acid has to be diluted. Should the acid be added to water, or water to the acid, and why?",
+      "revise": "Write the equations showing hydrochloric acid giving hydronium ions in water and sodium hydroxide giving hydroxide ions in water, and beside them draw a beaker labelled: acid into water, slowly, with stirring.",
+      "prereqs": [],
+      "hi": {
+        "name": "जल में अम्ल और क्षारक",
+        "explain_q": "जल में घुलने पर सभी अम्लों में कौन-सी बात समान होती है, और सभी क्षारकों में कौन-सी?",
+        "apply_probe": "स्कूल की प्रयोगशाला में सांद्र सल्फ़्यूरिक अम्ल को तनु करना है। अम्ल को पानी में डालना चाहिए या पानी को अम्ल में, और क्यों?",
+        "revise": "जल में हाइड्रोक्लोरिक अम्ल से हाइड्रोनियम आयन और सोडियम हाइड्रॉक्साइड से हाइड्रॉक्साइड आयन बनने के समीकरण लिखिए, और उनके पास एक बीकर बनाकर लिखिए: अम्ल को पानी में, धीरे-धीरे, लगातार हिलाते हुए।"
+      }
+    },
+    {
+      "id": "ph_scale",
+      "name": "The pH scale and why it matters",
+      "explain_q": "What is the pH scale, and what does a pH of 2, 7 or 12 tell you about a solution?",
+      "core": "pH is a scale from 0 to 14 that tells how acidic or basic a solution is; it can be found with universal indicator. pH 7 is neutral (pure water), below 7 is acidic and above 7 is basic; the further below 7, the more strongly acidic (more hydrogen ions), and the further above 7, the more strongly basic. So pH 2 is strongly acidic, 7 is neutral and 12 is strongly basic; an answer that says this is complete even if it does not mention ions. For the apply question only (not needed in an explain answer): bacteria in the mouth break down sugar and food bits left on the teeth into acids; when the pH in the mouth falls below 5.5, tooth enamel starts to corrode. Toothpastes are generally basic, so brushing after eating removes the food and neutralises the extra acid.",
+      "apply_probe": "Why does a dentist tell you to brush your teeth after eating sweets and chocolates?",
+      "revise": "Draw the pH scale from 0 to 14, mark neutral at 7, and place lemon juice, pure water, milk of magnesia and the 5.5 tooth-decay line on it.",
+      "prereqs": ["ions_in_water", "indicators"],
+      "hi": {
+        "name": "pH स्केल और इसका महत्व",
+        "explain_q": "pH स्केल क्या है, और किसी विलयन का pH 2, 7 या 12 होने से उसके बारे में क्या पता चलता है?",
+        "apply_probe": "दाँतों के डॉक्टर मिठाई और चॉकलेट खाने के बाद ब्रश करने को क्यों कहते हैं?",
+        "revise": "0 से 14 तक pH स्केल बनाइए, 7 पर उदासीन लिखिए, और उस पर नींबू का रस, शुद्ध पानी, मिल्क ऑफ़ मैग्नीशिया और दंत-क्षय वाली 5.5 की रेखा अंकित कीजिए।"
+      }
+    },
+    {
+      "id": "salts",
+      "name": "Salts and their pH",
+      "explain_q": "How is a salt formed, and why are some salt solutions neutral while others are acidic or basic?",
+      "core": "A salt is formed when an acid and a base neutralise each other, for example sodium chloride from hydrochloric acid and sodium hydroxide. A salt of a strong acid and a strong base is neutral (pH 7, like sodium chloride); a salt of a strong acid and a weak base is acidic (pH below 7, like ammonium chloride); a salt of a weak acid and a strong base is basic (pH above 7, like sodium carbonate or baking soda). For the apply question only (not needed in an explain answer): a bee sting leaves an acid in the skin that causes pain and irritation; baking soda is a basic salt, so its paste neutralises the acid and gives relief.",
+      "apply_probe": "When a honeybee stings someone, why does putting a paste of baking soda on the spot give relief?",
+      "revise": "For sodium chloride, ammonium chloride and sodium carbonate, write the acid and the base each salt comes from, and whether its solution is neutral, acidic or basic.",
+      "prereqs": ["acid_base_reactions", "ph_scale"],
+      "hi": {
+        "name": "लवण और उनका pH",
+        "explain_q": "लवण कैसे बनता है, और कुछ लवणों के विलयन उदासीन तो कुछ अम्लीय या क्षारकीय क्यों होते हैं?",
+        "apply_probe": "मधुमक्खी के डंक मारने पर उस जगह बेकिंग सोडा का लेप लगाने से आराम क्यों मिलता है?",
+        "revise": "सोडियम क्लोराइड, अमोनियम क्लोराइड और सोडियम कार्बोनेट के लिए लिखिए कि हर लवण किस अम्ल और किस क्षारक से बनता है, और उसका विलयन उदासीन, अम्लीय या क्षारकीय होगा।"
+      }
+    },
+    {
+      "id": "salt_chemicals",
+      "name": "Chemicals from common salt",
+      "explain_q": "Name some useful chemicals that are made from common salt, and say what each one is used for.",
+      "core": "Common salt (sodium chloride) is the raw material for many chemicals; a good answer names two or three with a correct use. Electrolysis of brine (the chlor-alkali process) gives sodium hydroxide, chlorine and hydrogen; chlorine with dry slaked lime gives bleaching powder, used to bleach cloth and disinfect drinking water. Baking soda (sodium hydrogencarbonate) is used in cooking, baking and antacids, and washing soda (sodium carbonate) is used for cleaning and to remove the permanent hardness of water. For the apply question only (not needed in an explain answer): baking soda gives carbon dioxide when heated or when it reacts with an acid; baking powder is baking soda mixed with a mild edible acid such as tartaric acid, and the carbon dioxide bubbles make the dhokla or cake rise and become soft and spongy.",
+      "apply_probe": "Why does adding baking soda or baking powder make dhokla or a cake soft and spongy?",
+      "revise": "Make a table for sodium hydroxide, bleaching powder, baking soda and washing soda: how each is obtained from common salt, and two uses of each.",
+      "prereqs": ["salts"],
+      "hi": {
+        "name": "साधारण नमक से बनने वाले रसायन",
+        "explain_q": "साधारण नमक से बनने वाले कुछ उपयोगी रसायनों के नाम बताइए, और हर एक किस काम आता है?",
+        "apply_probe": "बेकिंग सोडा या बेकिंग पाउडर डालने से ढोकला या केक नरम और फूला हुआ क्यों बनता है?",
+        "revise": "सोडियम हाइड्रॉक्साइड, विरंजक चूर्ण, बेकिंग सोडा और धोने के सोडे की तालिका बनाइए: हर एक साधारण नमक से कैसे प्राप्त होता है, और उसके दो उपयोग।"
+      }
+    },
+    {
+      "id": "crystallisation",
+      "name": "Water of crystallisation and plaster of Paris",
+      "explain_q": "What is water of crystallisation? Explain with the example of copper sulphate crystals.",
+      "core": "Water of crystallisation is the fixed number of water molecules present in one formula unit of a salt crystal. Blue copper sulphate crystals (CuSO4·5H2O) look dry but contain five water molecules; on heating they lose this water and turn white, and a few drops of water make them blue again. Washing soda (Na2CO3·10H2O) and gypsum (CaSO4·2H2O) also contain water of crystallisation. For the apply question only (not needed in an explain answer): plaster of Paris (CaSO4·½H2O) is made by heating gypsum at 373 K; mixed with water it changes back into gypsum and sets into a hard solid mass, which holds a broken bone in place. It is stored in a moisture-proof container because it would otherwise take up moisture from the air and set hard.",
+      "apply_probe": "A doctor uses plaster of Paris to make a cast on a broken arm. Why does the wet plaster become hard, and why is plaster of Paris kept in an airtight container?",
+      "revise": "Recall the NCERT activity of heating copper sulphate crystals in a dry boiling tube: write the colour before heating, after heating and after adding water, and write the names and formulas of three salts that have water of crystallisation.",
+      "prereqs": ["salts"],
+      "hi": {
+        "name": "क्रिस्टलन का जल और प्लास्टर ऑफ़ पेरिस",
+        "explain_q": "क्रिस्टलन का जल क्या होता है? कॉपर सल्फ़ेट के क्रिस्टलों के उदाहरण से समझाइए।",
+        "apply_probe": "टूटी हुई बाँह पर डॉक्टर प्लास्टर ऑफ़ पेरिस का प्लास्टर चढ़ाते हैं। गीला प्लास्टर सख़्त क्यों हो जाता है, और प्लास्टर ऑफ़ पेरिस को हवाबंद डिब्बे में क्यों रखा जाता है?",
+        "revise": "सूखी क्वथन नली में कॉपर सल्फ़ेट के क्रिस्टल गर्म करने वाला NCERT क्रियाकलाप याद कीजिए: गर्म करने से पहले, गर्म करने के बाद और पानी डालने के बाद का रंग लिखिए, और क्रिस्टलन के जल वाले तीन लवणों के नाम और सूत्र लिखिए।"
+      }
+    }
+  ]
+}
