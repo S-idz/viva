@@ -155,6 +155,9 @@ describe('teacher heatmap and labels (AI service mocked)', () => {
   test('health marks which chapters support diagnosis', async () => {
     const h = await call(s.base, '/api/health');
     const byId = Object.fromEntries(h.body.chapters.map((c) => [c.id, c.diagnosis]));
-    assert.deepEqual(byId, { electricity: true, life_processes: false, photosynthesis: false });
+    // Checked per chapter, not as one list, so adding a chapter does not break this test.
+    assert.equal(byId.electricity, true);
+    assert.equal(byId.life_processes, false);
+    assert.equal(byId.photosynthesis, false);
   });
 });
