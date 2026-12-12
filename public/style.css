@@ -331,3 +331,16 @@ select, input {
   .result > #again { grid-area: again; justify-self: center; min-width: 320px; }
 }
 .checked-note { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+/* ---------- language picker, draft note, chapter language note ---------- */
+.lang-pick {
+  margin-left: auto; width: auto; max-width: min(56vw, 240px); min-height: 40px;
+  padding: 6px 10px; font-size: 14px; font-weight: 600;
+  border-radius: 999px; background: var(--card); color: var(--ink); border: 1px solid var(--line);
+  text-overflow: ellipsis; cursor: pointer;
+}
+.draft-note {
+  text-align: left; margin-top: -6px; padding: 8px 12px; border-radius: 12px;
+  background: color-mix(in srgb, var(--shaky) 12%, var(--card)); color: var(--ink);
+}
+.chapter-tile .cn { grid-column: 2; font-size: 12.5px; line-height: 1.35; margin-top: 4px; color: #8a5300; }
+@media (prefers-color-scheme: dark) { .chapter-tile .cn { color: var(--shaky); } }

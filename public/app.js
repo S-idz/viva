@@ -1,5 +1,6 @@
 // Viva client: hold-to-talk recorder, one <audio> element for server voice, the phone's own voice
 // otherwise, three screens. No framework, no build step.
+import { STR, LANGUAGES } from './strings.js';
 const $ = (id) => document.getElementById(id);
 const MAX_CLIP_MS = 28_000; // speech-to-text REST rejects clips over 30 s
 const WARN_SECONDS = 5; // countdown shown on the talk button before the cut
@@ -8,144 +9,14 @@ const NUDGE_MS = 10_000;
 const DEBUG = new URLSearchParams(location.search).has('debug'); // ?debug shows per-stage timings
 
 // ---- language ----
-// The student picks English or Hindi on the start screen; screen text, the examiner's lines and the
-// device voice all follow it. Rules: one language per string, Hindi in Devanagari (never Latin
-// script), gender-neutral, and Hindi addresses the student as "आप". Answers can be in any mix.
-const STR = {
-  en: {
-    pill: 'Class 9–10 · Science',
-    h1a: 'Explain it out loud.',
-    h1b: 'See what you really understand.',
-    lede: 'A 10-minute spoken science viva. Listen to each question and answer in your own words, in English, Hindi or a mix.',
-    chip1: '10 minutes', chip2: 'Answer by voice', chip3: 'Hindi, English or both',
-    howTitle: 'How it works',
-    s1: 'Hold the button and speak', s1d: 'Explain the topic in your own words. Let go when you finish.',
-    s2: 'Answer the follow-up questions', s2d: 'If an answer is weak, the next questions go back to the basics behind it.',
-    s3: 'See your result', s3d: 'Two scores, the topic you found hardest, and what to revise.',
-    chapter: 'Pick a chapter', begin: 'Start viva', concepts: (n) => `${n} concepts`,
-    privacy: 'Your voice is used only to understand your answer. It is not saved.',
-    examiner: 'Examiner', youSaid: 'You said',
-    hold: 'Hold to speak', holding: 'Speaking… let go when you finish',
-    typedPh: 'Demo mode: type your answer', send: 'Send',
-    listening: 'Listening', thinking: 'Checking your answer', speaking: 'Listen to the question…',
-    yourTurn: 'Your turn. Hold the button and speak.',
-    yourTurnTyped: 'Your turn. Type your answer and press Send.',
-    tooShort: 'That was too short. Keep holding the button while you speak.',
-    nudge: 'Take your time. It is fine to say "I don’t know".',
-    nothingHeard: '(nothing heard)',
-    error: (m) => `Something went wrong: ${m}. Please try again.`,
-    question: (n) => `Question ${n}`, explain: 'Explain', apply: 'Apply it',
-    moveApply: 'PROBE · apply it', moveBack: (n) => `GOING BACK → ${n}`, moveNext: (n) => `NEXT → ${n}`,
-    moveCheck: 'CHECKING AN IDEA', moveReadback: 'CHECKING WHAT WAS HEARD', moveStuck: (n) => `STUCK POINT · ${n}`,
-    noServer: 'Could not reach the server. Please reload the page.',
-    noMic: 'Microphone permission was denied. Allow the mic in your browser settings (it needs an HTTPS link). You can type your answers for now.',
-    startFail: (m) => `Could not start the viva. ${m}`,
-    sendFail: 'Your answer was not sent.', tryAgain: 'Please try again.',
-    tooMany: 'Too many requests right now. Wait a few seconds and try again.',
-    serverBusy: 'The server is busy or waking up. Wait a few seconds and try again.',
-    notHeard: 'We could not make out the recording. Please speak again.',
-    demoTyped: 'Demo mode: type your answers.',
-    demoKeywords: 'Demo mode: answers are scored by keywords, not by the AI examiner.',
-    demoBoth: 'Demo mode: type your answers; they are scored by keywords, not by the AI examiner.',
-    needHttps: 'The microphone needs a secure (https://) link. Open the https link to speak; for now, type your answers.',
-    noRecorder: 'This browser cannot record audio. Type your answers, or open the link in Chrome.',
-    back: '← Back', secondsLeft: (n) => `${n} s left: finish your sentence`,
-    offline: 'No internet connection',
-    result: 'Your result', understanding: 'Understanding', ownWords: 'In your own words',
-    checkedOn: (n) => `On the ${n} idea${n === 1 ? '' : 's'} checked in this viva`, notEnough: 'Not enough evidence yet',
-    stuck: (n) => `Start revising here: ${n}`, noGap: 'No major gaps found.',
-    feedback: 'Examiner’s feedback', map: 'Concept map', badge: 'Hardest',
-    solid: 'Strong', assumed: 'Not checked (skipped after a strong answer above)', shaky: 'Weak', missing: 'Gap', not_reached: 'Not asked',
-    again: 'Try again',
-    student: 'Student', teacher: 'Teacher or parent',
-    codePh: 'Class code (6 letters)', nickPh: 'Nickname', pinPh: '4-digit PIN', join: 'Join class',
-    joinNote: 'No email or phone needed. Remember your PIN: you need it on another device.',
-    emailPh: 'Email', passPh: 'Password (8+ characters)', signIn: 'Sign in', signUp: 'Create account', signOut: 'Sign out',
-    classPh: 'New class name, e.g. 10A', createClass: 'Create', history: 'Past vivas', noHistory: 'No vivas yet.',
-    hello: (n) => `Hi, ${n}`, classCode: 'code', checkEmail: 'Check your email to confirm the account, then sign in.',
-    lesson: '2-minute lesson', learn: 'Learn the hardest topic', learning: 'Writing your lesson…',
-    sources: (s) => `From Viva's checked notes: ${s}`,
-    wrongIdeas: 'Wrong ideas to fix', confirmed: 'Confirmed', suspected: 'Possible',
-    youSaidQ: (q) => `You said: “${q}”`,
-    misconceptions: 'Misconceptions', close: 'Close',
-    heatTitle: (c, ch) => `${c} · ${ch}`,
-    heatSummary: (n, novel) => `${n} student${n === 1 ? '' : 's'} assessed.${novel ? ` ${novel} answer${novel === 1 ? '' : 's'} with a wrong idea not in our list.` : ''}`,
-    heatEmpty: 'No vivas on this chapter yet.',
-    heatCounts: (c, s, n) => `${c} of ${n} confirmed${s ? `, ${s} possible` : ''}`,
-    labels: (a, d) => (a || d ? ` · you agreed ${a}, disagreed ${d}` : ''),
-    evidence: 'What students said',
-    agree: 'Agree', disagree: 'Disagree', noEvidence: 'No quotes recorded.',
-  },
-  hi: {
-    pill: 'कक्षा 9–10 · विज्ञान',
-    h1a: 'बोलकर समझाइए।',
-    h1b: 'जानिए, असल में कितना समझ आया।',
-    lede: '10 मिनट का बोलकर देने वाला विज्ञान वाइवा। हर सवाल सुनिए और अपने शब्दों में जवाब दीजिए, हिंदी, अंग्रेज़ी या दोनों में।',
-    chip1: '10 मिनट', chip2: 'बोलकर जवाब', chip3: 'हिंदी, अंग्रेज़ी या दोनों',
-    howTitle: 'यह कैसे काम करता है',
-    s1: 'बटन दबाकर रखिए और बोलिए', s1d: 'विषय को अपने शब्दों में समझाइए। बात पूरी होने पर बटन छोड़ दीजिए।',
-    s2: 'आगे के सवालों के जवाब दीजिए', s2d: 'जवाब कमज़ोर हो, तो अगले सवाल उसकी बुनियादी बातों पर आते हैं।',
-    s3: 'अपना नतीजा देखिए', s3d: 'दो स्कोर, सबसे मुश्किल विषय, और क्या दोहराना है।',
-    chapter: 'अध्याय चुनिए', begin: 'वाइवा शुरू करें', concepts: (n) => `${n} अवधारणाएँ`,
-    privacy: 'आपकी आवाज़ सिर्फ़ जवाब समझने के लिए इस्तेमाल होती है। यह सेव नहीं होती।',
-    examiner: 'परीक्षक', youSaid: 'आपने कहा',
-    hold: 'दबाकर बोलिए', holding: 'बोलिए… पूरा होने पर छोड़ दीजिए',
-    typedPh: 'डेमो मोड: जवाब टाइप कीजिए', send: 'भेजें',
-    listening: 'सुना जा रहा है', thinking: 'जवाब जाँचा जा रहा है', speaking: 'सवाल सुनिए…',
-    yourTurn: 'अब आपकी बारी। बटन दबाकर रखिए और बोलिए।',
-    yourTurnTyped: 'अब आपकी बारी। जवाब टाइप कीजिए और भेजें दबाइए।',
-    tooShort: 'यह बहुत छोटा था। बोलते समय बटन दबाए रखिए।',
-    nudge: 'आराम से सोचिए। "पता नहीं" कहना भी ठीक है।',
-    nothingHeard: '(कुछ सुनाई नहीं दिया)',
-    error: (m) => `कुछ गड़बड़ हुई: ${m}। कृपया फिर से कोशिश कीजिए।`,
-    question: (n) => `सवाल ${n}`, explain: 'समझाइए', apply: 'इस्तेमाल कीजिए',
-    moveApply: 'जाँच · इस्तेमाल', moveBack: (n) => `पीछे चलते हैं → ${n}`, moveNext: (n) => `अगला → ${n}`,
-    moveCheck: 'एक धारणा की जाँच', moveReadback: 'सुनी हुई बात की जाँच', moveStuck: (n) => `अटकने का बिंदु · ${n}`,
-    noServer: 'सर्वर से जुड़ नहीं पाए। कृपया पेज दोबारा लोड कीजिए।',
-    noMic: 'माइक की अनुमति नहीं मिली। ब्राउज़र की सेटिंग में माइक की अनुमति दीजिए (इसके लिए HTTPS लिंक चाहिए)। तब तक जवाब टाइप कर सकते हैं।',
-    startFail: (m) => `वाइवा शुरू नहीं हो पाया। ${m}`,
-    sendFail: 'आपका जवाब नहीं भेजा जा सका।', tryAgain: 'कृपया फिर से कोशिश कीजिए।',
-    tooMany: 'अभी बहुत ज़्यादा अनुरोध आ रहे हैं। कुछ सेकंड रुककर फिर से कोशिश कीजिए।',
-    serverBusy: 'सर्वर अभी व्यस्त है या शुरू हो रहा है। कुछ सेकंड रुककर फिर से कोशिश कीजिए।',
-    notHeard: 'रिकॉर्डिंग साफ़ समझ नहीं आई। कृपया फिर से बोलिए।',
-    demoTyped: 'डेमो मोड: जवाब टाइप कीजिए।',
-    demoKeywords: 'डेमो मोड: जवाब AI परीक्षक के बजाय कीवर्ड से जाँचे जाते हैं।',
-    demoBoth: 'डेमो मोड: जवाब टाइप कीजिए; उन्हें AI परीक्षक के बजाय कीवर्ड से जाँचा जाता है।',
-    needHttps: 'माइक के लिए सुरक्षित (https://) लिंक चाहिए। बोलने के लिए https लिंक खोलिए; तब तक जवाब टाइप कर सकते हैं।',
-    noRecorder: 'यह ब्राउज़र आवाज़ रिकॉर्ड नहीं कर सकता। जवाब टाइप कीजिए, या लिंक क्रोम में खोलिए।',
-    back: '← वापस', secondsLeft: (n) => `${n} सेकंड बाकी: अपनी बात पूरी कीजिए`,
-    offline: 'इंटरनेट कनेक्शन नहीं मिला',
-    result: 'आपका नतीजा', understanding: 'समझ', ownWords: 'अपने शब्दों में',
-    checkedOn: (n) => `इस वाइवा में जाँचे गए ${n} विचारों पर`, notEnough: 'अभी पर्याप्त जानकारी नहीं',
-    stuck: (n) => `यहाँ से दोहराना शुरू कीजिए: ${n}`, noGap: 'कोई बड़ी कमी नहीं मिली।',
-    feedback: 'परीक्षक की राय', map: 'विषयों का नक्शा', badge: 'सबसे मुश्किल',
-    solid: 'पक्का', assumed: 'जाँचा नहीं (ऊपर के अच्छे जवाब के बाद छोड़ा)', shaky: 'कच्चा', missing: 'कमी', not_reached: 'पूछा नहीं',
-    again: 'फिर से करें',
-    student: 'विद्यार्थी', teacher: 'शिक्षक या अभिभावक',
-    codePh: 'क्लास कोड (6 अक्षर)', nickPh: 'उपनाम', pinPh: '4 अंकों का पिन', join: 'क्लास से जुड़ें',
-    joinNote: 'ईमेल या फ़ोन नंबर की ज़रूरत नहीं। अपना पिन याद रखिए: दूसरे डिवाइस पर इसकी ज़रूरत होगी।',
-    emailPh: 'ईमेल', passPh: 'पासवर्ड (कम से कम 8 अक्षर)', signIn: 'साइन इन', signUp: 'खाता बनाएँ', signOut: 'साइन आउट',
-    classPh: 'नई क्लास का नाम, जैसे 10A', createClass: 'बनाएँ', history: 'पिछले वाइवा', noHistory: 'अभी कोई वाइवा नहीं।',
-    hello: (n) => `नमस्ते, ${n}`, classCode: 'कोड', checkEmail: 'खाता पक्का करने के लिए अपना ईमेल देखिए, फिर साइन इन कीजिए।',
-    lesson: '2 मिनट का पाठ', learn: 'सबसे मुश्किल विषय सीखें', learning: 'आपका पाठ तैयार हो रहा है…',
-    sources: (s) => `Viva के जाँचे हुए नोट्स से: ${s}`,
-    wrongIdeas: 'ठीक करने लायक गलत धारणाएँ', confirmed: 'पुष्टि हुई', suspected: 'संभावित',
-    youSaidQ: (q) => `आपने कहा: “${q}”`,
-    misconceptions: 'गलत धारणाएँ', close: 'बंद करें',
-    heatTitle: (c, ch) => `${c} · ${ch}`,
-    heatSummary: (n, novel) => `${n} ${n === 1 ? 'विद्यार्थी' : 'विद्यार्थियों'} का आकलन हुआ।${novel ? ` ${novel} ${novel === 1 ? 'जवाब' : 'जवाबों'} में ऐसी गलत धारणा है जो हमारी सूची में नहीं है।` : ''}`,
-    heatEmpty: 'इस अध्याय पर अभी कोई वाइवा नहीं।',
-    heatCounts: (c, s, n) => `${n} में से ${c} में पुष्टि${s ? `, ${s} संभावित` : ''}`,
-    labels: (a, d) => (a || d ? ` · आप सहमत ${a}, असहमत ${d}` : ''),
-    evidence: 'विद्यार्थियों ने क्या कहा',
-    agree: 'सहमत', disagree: 'असहमत', noEvidence: 'कोई उद्धरण दर्ज नहीं।',
-  },
-};
+// The student picks one of 11 languages on the start screen; screen text, the examiner's lines and the
+// device voice all follow it. The strings and their rules are in strings.js. Answers can be in any mix.
+const LANG = Object.fromEntries(LANGUAGES.map((l) => [l.code, l]));
 const storage = {
   get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
   set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
 };
-let lang = storage.get('viva.lang') === 'hi' ? 'hi' : 'en';
+let lang = LANG[storage.get('viva.lang')] ? storage.get('viva.lang') : 'en';
 const t = (key, ...args) => {
   const v = STR[lang][key] ?? STR.en[key];
   return typeof v === 'function' ? v(...args) : v;
@@ -157,10 +28,16 @@ function applyLang(next) {
   document.documentElement.lang = lang;
   for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);
   for (const el of document.querySelectorAll('[data-t-placeholder]')) el.placeholder = t(el.dataset.tPlaceholder);
-  for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+  renderLangPicker();
+  $('draftNote').hidden = LANG[lang].checked;
+  $('exit').setAttribute('aria-label', t('leave'));
+  $('exit').title = t('leave');
   $('talk').setAttribute('aria-label', t('hold'));
   if (!$('talk').classList.contains('rec')) $('talkLabel').textContent = t('hold');
-  for (const o of $('chapter').options) o.textContent = lang === 'hi' ? o.dataset.hi : o.dataset.en;
+  for (const o of $('chapter').options) {
+    const c = health.chapters.find((ch) => ch.id === o.value);
+    if (c) o.textContent = chapterTitle(c);
+  }
   renderChapters();
   // Account lines are built in code, not data-t: rebuild them. An open heatmap closes (reopen = new language).
   if (me.role) {
@@ -170,11 +47,18 @@ function applyLang(next) {
   if (demoBanner) banner(demoText(), true);
 }
 
+// One <select> with all 11 languages by their own names, each marked checked or draft in the screen language.
+function renderLangPicker() {
+  const pick = $('langPick');
+  pick.setAttribute('aria-label', t('language'));
+  pick.replaceChildren(...LANGUAGES.map((l) => new Option(`${l.name} · ${t(l.checked ? 'checked' : 'draft')}`, l.code, false, l.code === lang)));
+}
+
 // Which keys are missing, in words a student can read (the key names are in the README and server log).
 const demoText = () => t(!health.keys.stt && !health.keys.judge ? 'demoBoth' : health.keys.stt ? 'demoKeywords' : 'demoTyped');
 
-// "Viva" is the English word (वाइवा); Hindi voices otherwise say "विवाह" (marriage).
-const forSpeech = (text) => String(text).replace(/\bviva\b/gi, lang === 'hi' ? 'वाइवा' : 'vaiva');
+// "Viva" is the English word; each language has its own spelling (Hindi voices read "विवा" as "विवाह").
+const forSpeech = (text) => String(text).replace(/\bviva\b/gi, LANG[lang].viva);
 
 const player = $('player');
 let health = { keys: {}, chapters: [] };
@@ -208,7 +92,7 @@ async function init() {
     location.reload();
   };
   $('timing').hidden = !DEBUG;
-  for (const b of document.querySelectorAll('[data-lang]')) b.onclick = () => applyLang(b.dataset.lang);
+  $('langPick').onchange = (e) => applyLang(e.target.value);
   applyLang(lang);
   setupTalk();
   $('typed').onsubmit = (e) => {
@@ -227,12 +111,7 @@ async function init() {
     $('begin').disabled = true;
     return;
   }
-  for (const c of health.chapters) {
-    const o = new Option(lang === 'hi' ? c.title_hi : c.title, c.id);
-    o.dataset.en = c.title;
-    o.dataset.hi = c.title_hi || c.title;
-    $('chapter').append(o);
-  }
+  for (const c of health.chapters) $('chapter').append(new Option(chapterTitle(c), c.id));
   const saved = storage.get('viva.chapter');
   if (health.chapters.some((c) => c.id === saved)) $('chapter').value = saved;
   renderChapters();
@@ -367,7 +246,8 @@ async function renderAccount() {
 // ---------- Teacher: class heatmap and one-tap labels ----------
 // All text goes in via textContent: quotes are students' transcribed words, never markup.
 
-const chapterTitle = (c) => (lang === 'hi' ? c.title_hi : c.title);
+// The title in the screen language when the chapter has one, else English.
+const chapterTitle = (c) => c.titles?.[lang] || (lang === 'hi' && c.title_hi) || c.title;
 
 // Chapter cards drive the hidden <select>, which stays the one source of the chosen chapter.
 const SUBJECT = { electricity: 'physics', photosynthesis: 'biology', life_processes: 'biology' };
@@ -385,8 +265,17 @@ function renderChapters() {
     b.className = `chapter-tile ${subject}`;
     b.setAttribute('aria-pressed', String($('chapter').value === c.id));
     b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[subject]}</svg><span class="ct"></span><span class="cm"></span>`;
-    b.querySelector('.ct').textContent = chapterTitle(c).replace(/\s*\(.*\)\s*$/, '');
-    b.querySelector('.cm').textContent = [chapterTitle(c).match(/\(([^)]*)\)/)?.[1], c.concepts && t('concepts', c.concepts)].filter(Boolean).join(' · ');
+    const title = chapterTitle(c);
+    const inLang = Boolean(c.titles?.[lang] || (lang === 'hi' && c.title_hi)); // else the English title stands in
+    b.querySelector('.ct').textContent = title.replace(/\s*\(.*\)\s*$/, '');
+    b.querySelector('.cm').textContent = [inLang && title.match(/\(([^)]*)\)/)?.[1], c.concepts && t('concepts', c.concepts)].filter(Boolean).join(' · ');
+    // Questions not written in this language yet: the server asks them in English. Say so before the start.
+    if (c.langs && !c.langs.includes(lang)) {
+      const note = document.createElement('span');
+      note.className = 'cn';
+      note.textContent = t('qEnglish');
+      b.append(note);
+    }
     b.onclick = () => {
       $('chapter').value = c.id;
       storage.set('viva.chapter', c.id);
@@ -801,13 +690,15 @@ function warmVoices() {
 
 function pickVoice() {
   if (!voices.length) voices = speechSynthesis.getVoices();
-  // A voice in the chosen language: Hindi -> hi-IN; English -> Indian English first, then any English.
+  // A voice in the chosen language: Indian locale first (hi-IN, ta-IN, ...); English -> Indian English
+  // first, then any English.
   // Within a language, natural/neural voices (Edge "Online (Natural)", Chrome "Google …") beat old
   // robotic local ones (e.g. Windows Kalpana).
   const score = (v) => {
     const l = (v.lang || '').replace('_', '-');
-    const base = lang === 'hi'
-      ? (l === 'hi-IN' ? 30 : l.startsWith('hi') ? 20 : 0)
+    const want = LANG[lang].bcp47;
+    const base = lang !== 'en'
+      ? (l === want ? 30 : l.startsWith(lang) ? 20 : 0)
       : (l === 'en-IN' ? 30 : l === 'en-GB' || l === 'en-US' ? 20 : l.startsWith('en') ? 10 : 0);
     return base && base + (/natural|neural|online|google/i.test(v.name) ? 5 : 0);
   };
@@ -820,7 +711,7 @@ function speakOnDevice(text, done) {
   const u = new SpeechSynthesisUtterance(forSpeech(text));
   const voice = pickVoice();
   if (voice) u.voice = voice;
-  u.lang = voice?.lang || (lang === 'hi' ? 'hi-IN' : 'en-IN');
+  u.lang = voice?.lang || LANG[lang].bcp47;
   u.rate = 0.95;
   let finished = false;
   const end = () => {
