@@ -295,3 +295,37 @@ select, input {
 .chip-btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 14px; min-height: 36px; font-weight: 600; cursor: pointer; }
 .chip-btn.agree[aria-pressed="true"] { background: var(--solid); border-color: var(--solid); color: var(--brand-ink); }
 .chip-btn.disagree[aria-pressed="true"] { background: var(--missing); border-color: var(--missing); color: #fff; }
+
+/* Laptop and projector: use the width instead of a phone column */
+@media (min-width: 1024px) {
+  .screen { padding-inline: 40px; }
+  .screen.start {
+    max-width: 1160px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: 64px; row-gap: 20px; align-content: start;
+    grid-template-areas: "brand brand" "hero pick" "hero begin" "hero account" "how how" "fine fine";
+  }
+  .start > .brand { grid-area: brand; }
+  .start > .hero { grid-area: hero; padding-top: 16px; }
+  .start > .chapter-pick { grid-area: pick; padding-top: 16px; }
+  .start > #begin { grid-area: begin; }
+  .start > #account { grid-area: account; }
+  .start > .how { grid-area: how; }
+  .start > .fine { grid-area: fine; }
+  .hero h1 { font-size: 56px; }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .screen.room { max-width: 860px; }
+  #say { font-size: 26px; }
+  .screen.result {
+    max-width: 1160px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 40px; row-gap: 18px; align-content: start;
+    grid-template-areas: "brand brand" "dials map" "stuck map" "debrief map" "wrong map" "lesson map" "again again";
+  }
+  .result > .brand { grid-area: brand; }
+  .result > .dials { grid-area: dials; }
+  .result > .stuck { grid-area: stuck; }
+  .result > .debrief-card { grid-area: debrief; }
+  .result > .wrong-card { grid-area: wrong; }
+  .result > .map { grid-area: map; align-self: start; }
+  .result > .lesson-card { grid-area: lesson; }
+  .result > #again { grid-area: again; justify-self: center; min-width: 320px; }
+}
