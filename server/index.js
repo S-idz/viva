@@ -304,6 +304,7 @@ async function runTurn(req, reply, session, { text, audio, t0, ms }) {
     done: state.done,
     node: state.cur,
     nodeName: nodeName(chapter, state),
+    depth: state.cur ? state.depth[state.cur.id] ?? 0 : null, // for the on-screen path: deeper = went back to a basic
     // What the examiner just did, for the on-screen label: kind is the engine's move (next, readback,
     // redirect, diagnose, probe, finish); transition says how the concept changed (apply, descend, sibling).
     move: {

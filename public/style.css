@@ -124,7 +124,10 @@ select, input {
 /* ---------- room ---------- */
 .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .where { display: flex; flex-direction: column; min-width: 0; }
-.node { font-weight: 700; font-size: 17px; text-transform: capitalize; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.node {
+  font-weight: 700; font-size: 17px; line-height: 1.25;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere;
+}
 .phase { font-size: 13px; color: var(--brand); font-weight: 600; }
 .phase:not(:empty)::before { content: "● "; }
 .meta { flex: none; display: flex; gap: 8px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -320,11 +323,12 @@ select, input {
   .screen.result {
     max-width: 1160px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 40px; row-gap: 18px; align-content: start;
-    grid-template-areas: "brand brand" "dials map" "stuck map" "debrief map" "wrong map" "lesson map" "again again";
+    grid-template-areas: "brand brand" "revise map" "dials map" "debrief map" "wrong map" "lesson map" "again again";
   }
   .result > .brand { grid-area: brand; }
   .result > .dials { grid-area: dials; }
-  .result > .stuck { grid-area: stuck; }
+  .result > .revise-card { grid-area: revise; }
+  .result > .debrief-card { grid-area: debrief; }
   .result > .debrief-card { grid-area: debrief; }
   .result > .wrong-card { grid-area: wrong; }
   .result > .map { grid-area: map; align-self: start; }
@@ -347,3 +351,40 @@ select, input {
 @media (prefers-color-scheme: dark) { .chapter-tile .cn { color: var(--shaky); } }
 /* Tamil, Malayalam, Telugu and Kannada words run long: a smaller headline keeps it to a few lines */
 :lang(ta) .hero h1, :lang(ml) .hero h1, :lang(te) .hero h1, :lang(kn) .hero h1 { font-size: clamp(26px, 7vw, 44px); }
+
+/* ---------- the path so far (viva room) ---------- */
+.trail-wrap { margin-top: 12px; }
+.trail-wrap .label { margin-bottom: 6px; }
+.trail {
+  list-style: none; margin: 0; padding: 2px 2px 6px; display: flex; gap: 6px; align-items: center;
+  overflow-x: auto; scrollbar-width: thin; scroll-behavior: smooth;
+}
+.trail li {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; max-width: 220px;
+  padding: 5px 11px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  border: 1px solid var(--line); background: var(--card); color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.trail li + li::before { content: "→"; color: var(--idle); margin-right: 2px; }
+.trail li.down { border-color: color-mix(in srgb, var(--missing) 45%, var(--line)); color: var(--missing); }
+.trail li.down::before { content: "↓"; color: var(--missing); }
+.trail li.now { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); box-shadow: 0 4px 12px color-mix(in srgb, var(--brand) 30%, transparent); }
+.trail li.now.down { background: var(--missing); border-color: var(--missing); }
+.trail li.now::before { color: inherit; }
+.trail li.now { animation: enter 0.35s ease-out; }
+@media (min-width: 1024px) { .trail { flex-wrap: wrap; overflow: visible; } .trail li { max-width: 300px; } }
+
+/* ---------- result: what to revise comes first ---------- */
+.revise-card {
+  border-radius: 18px; padding: 16px 18px; display: grid; gap: 8px;
+  background: color-mix(in srgb, var(--missing) 8%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--missing) 30%, transparent);
+  box-shadow: var(--shadow);
+}
+.revise-card .stuck { padding: 0; background: none; border: 0; font-size: 20px; line-height: 1.3; }
+.revise-card.clear { background: color-mix(in srgb, var(--solid) 8%, var(--card)); border-color: color-mix(in srgb, var(--solid) 30%, transparent); }
+.revise-step { margin: 0; padding-left: 12px; border-left: 3px solid color-mix(in srgb, var(--missing) 50%, transparent); color: var(--ink); }
+.debrief-card .who { min-height: 20px; }
+.debrief-card.speaking { border-color: color-mix(in srgb, var(--brand) 55%, var(--line)); }
+.legend .assumed::before { background: var(--idle); }
+.legend { flex-wrap: wrap; justify-content: flex-end; row-gap: 4px; }

@@ -189,3 +189,13 @@ test('spoken score names how many ideas it covers; no ideas checked means no sco
     assert.match(some, /3/, `${lang}: says how many ideas were checked`);
   }
 });
+
+test('report carries the authored revision step for the stuck concept (content, never the model)', () => {
+  const chapter = load();
+  const state = newState(chapter);
+  for (let i = 0; i < 4; i++) step(chapter, state, j('missing'));
+  const rep = report(chapter, state);
+  assert.ok(rep.stuck, 'a stuck concept after missing answers');
+  const n = chapter.nodes.find((x) => x.id === rep.stuck.id);
+  assert.equal(rep.stuck.revise, n.revise ?? null);
+});

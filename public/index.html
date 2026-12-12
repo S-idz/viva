@@ -114,6 +114,10 @@
     </header>
     <div class="track" aria-hidden="true"><div id="trackFill" class="fill"></div></div>
     <p id="move" class="move" role="status" aria-live="polite" hidden></p>
+    <nav id="trailWrap" class="trail-wrap" hidden>
+      <div class="label" data-t="trail"></div>
+      <ol id="trail" class="trail"></ol>
+    </nav>
 
     <section id="examinerCard" class="examiner card">
       <div class="who">
@@ -152,6 +156,10 @@
     <header class="brand small">
       <span class="word" data-t="result"></span>
     </header>
+    <section id="reviseCard" class="revise-card">
+      <p id="stuck" class="stuck"></p>
+      <p id="reviseStep" class="revise-step" hidden></p>
+    </section>
     <div class="dials">
       <div class="dial card">
         <div id="conceptRing" class="ring-score"><div class="num" id="concept">-</div></div>
@@ -163,11 +171,6 @@
         <div class="cap" data-t="ownWords"></div>
       </div>
     </div>
-    <p id="stuck" class="stuck"></p>
-    <section class="card debrief-card">
-      <div class="label" data-t="feedback"></div>
-      <p id="debrief" class="debrief"></p>
-    </section>
     <section id="wrongCard" class="card wrong-card" hidden>
       <div class="label" data-t="wrongIdeas"></div>
       <ul id="wrongList" class="wrong-list"></ul>
@@ -176,10 +179,17 @@
       <div class="maphead">
         <div class="label" data-t="map"></div>
         <ul class="legend">
-          <li class="solid" data-t="solid"></li><li class="shaky" data-t="shaky"></li><li class="missing" data-t="missing"></li>
+          <li class="solid" data-t="solid"></li><li class="shaky" data-t="shaky"></li><li class="missing" data-t="missing"></li><li class="assumed" data-t="notCheckedShort"></li>
         </ul>
       </div>
       <ol id="chain" class="chain"></ol>
+    </section>
+    <section id="debriefCard" class="card debrief-card">
+      <div class="who">
+        <div class="label" data-t="feedback"></div>
+        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <p id="debrief" class="debrief"></p>
     </section>
     <section id="lessonCard" class="card lesson-card" hidden>
       <div class="label" data-t="lesson"></div>

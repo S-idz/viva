@@ -438,6 +438,8 @@ async function begin() {
   show('room');
   startClock();
   showMove(null);
+  trail = [];
+  trackPath(session.node, session.nodeName, 0);
   examinerSays(session.say, session.audio, session.node && { ...session.node, name: session.nodeName });
 }
 
@@ -591,8 +593,14 @@ async function sendTurn({ blob, text }) {
     const ms = data.ms || {};
     $('timing').textContent = `stt ${ms.stt ?? '-'} · judge ${ms.judge ?? '-'} · server ${ms.total ?? '-'} ms`;
     showMove(data.move, data.nodeName);
-    if (data.done) examinerSays(data.say, data.audio, null, () => showResult(data.report, data.say));
-    else examinerSays(data.say, data.audio, data.node && { ...data.node, name: data.nodeName });
+    if (data.done) {
+      // The result shows at once; the closing line keeps playing over it instead of ~30 s of waiting.
+      showResult(data.report, data.say);
+      speakDebrief(data.say, data.audio);
+    } else {
+      trackPath(data.node, data.nodeName, data.depth);
+      examinerSays(data.say, data.audio, data.node && { ...data.node, name: data.nodeName });
+    }
   } catch (err) {
     releasedAt = 0;
     if (err.status === 409 && /in progress/.test(err.message)) return; // the first request is still running
@@ -600,6 +608,40 @@ async function sendTurn({ blob, text }) {
     busy = false;
     $('talk').disabled = false;
   }
+}
+
+// The path so far: each concept asked, in order. A step to a deeper concept (a basic behind the last
+// answer) is marked, so the adaptive routing is visible while it happens.
+let trail = [];
+function trackPath(node, name, depth) {
+  if (!node) return;
+  const last = trail[trail.length - 1];
+  if (last?.id !== node.id) trail.push({ id: node.id, name: name || node.id.replace(/_/g, ' '), depth: depth ?? 0 });
+  const list = $('trail');
+  list.replaceChildren(
+    ...trail.map((step, i) => {
+      const li = document.createElement('li');
+      const now = i === trail.length - 1;
+      li.className = `${now ? 'now' : 'done'}${i > 0 && step.depth > trail[i - 1].depth ? ' down' : ''}`;
+      if (now) li.setAttribute('aria-current', 'step');
+      li.textContent = step.name;
+      return li;
+    }),
+  );
+  $('trailWrap').hidden = false;
+  list.scrollLeft = list.scrollWidth; // phones: keep the current step in view
+}
+
+// The closing line, spoken over the result screen; the feedback card shows it is playing.
+function speakDebrief(text, audioB64) {
+  const card = $('debriefCard');
+  card.classList.add('speaking');
+  const end = () => card.classList.remove('speaking');
+  if (!audioB64) return speakOnDevice(text, end);
+  player.src = `data:audio/mpeg;base64,${audioB64}`;
+  player.onended = end;
+  player.onerror = end;
+  player.play().catch(end);
 }
 
 // The examiner's move as an on-screen label: probing, going back to a prerequisite, moving on,
@@ -797,6 +839,9 @@ function showResult(rep, debrief) {
   }));
   $('stuck').textContent = rep.stuck ? t('stuck', rep.stuck.name) : t('noGap');
   $('stuck').classList.toggle('clear', !rep.stuck);
+  $('reviseCard').classList.toggle('clear', !rep.stuck);
+  $('reviseStep').textContent = rep.stuck?.revise || '';
+  $('reviseStep').hidden = !rep.stuck?.revise;
   $('debrief').textContent = debrief;
   renderWrongIdeas(rep.misconceptions ?? []);
   $('lessonCard').hidden = !(rep.stuck && me.role === 'student');

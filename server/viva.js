@@ -283,7 +283,8 @@ export function report(chapter, state) {
     concept: Math.round(concept),
     words: Math.round(wordsScore),
     checked: checked.length, // concepts the score is based on (0 = not enough evidence)
-    stuck: stuck ? { id: stuck, name: conceptName(chapter, stuck, state.lang) } : null,
+    // revise: the authored revision step for the stuck concept (content only, never the model), or null.
+    stuck: stuck ? { id: stuck, name: conceptName(chapter, stuck, state.lang), revise: loc(node(chapter, stuck), 'revise', state.lang) || null } : null,
     misconceptions: misconceptionReport(chapter, state),
     novel: state.novel ?? [],
     chain: chapter.nodes.map((n) => ({
