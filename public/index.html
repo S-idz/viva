@@ -20,11 +20,9 @@
         <path d="M11 15v10M16 11v18M21 14v12M26 9v22M31 16v8" class="mark-wave"/>
       </svg>
       <span class="word">Viva</span>
-      <div class="lang" role="group" aria-label="Language / भाषा">
-        <button type="button" data-lang="en" aria-pressed="true">English</button>
-        <button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिंदी</button>
-      </div>
+      <select id="langPick" class="lang-pick" aria-label="Language"></select>
     </header>
+    <p id="draftNote" class="fine draft-note" data-t="draftNote" hidden></p>
 
     <section class="hero">
       <span class="pill" data-t="pill"></span>
@@ -107,7 +105,7 @@
 
   <main id="room" class="screen room" hidden>
     <header class="topbar">
-      <button id="exit" class="exit" type="button" aria-label="Leave viva / वाइवा छोड़ें" title="Leave viva / वाइवा छोड़ें" data-t="back">← Back</button>
+      <button id="exit" class="exit" type="button" aria-label="Leave the viva" title="Leave the viva" data-t="back">← Back</button>
       <div class="where">
         <span id="nodeName" class="node"></span>
         <span id="phase" class="phase"></span>

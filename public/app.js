@@ -1,6 +1,6 @@
 // Viva client: hold-to-talk recorder, one <audio> element for server voice, the phone's own voice
 // otherwise, three screens. No framework, no build step.
-import { STR } from './strings.js';
+import { STR, LANGUAGES } from './strings.js';
 const $ = (id) => document.getElementById(id);
 const MAX_CLIP_MS = 28_000; // speech-to-text REST rejects clips over 30 s
 const WARN_SECONDS = 5; // countdown shown on the talk button before the cut
@@ -9,13 +9,14 @@ const NUDGE_MS = 10_000;
 const DEBUG = new URLSearchParams(location.search).has('debug'); // ?debug shows per-stage timings
 
 // ---- language ----
-// The student picks English or Hindi on the start screen; screen text, the examiner's lines and the
+// The student picks one of 11 languages on the start screen; screen text, the examiner's lines and the
 // device voice all follow it. The strings and their rules are in strings.js. Answers can be in any mix.
+const LANG = Object.fromEntries(LANGUAGES.map((l) => [l.code, l]));
 const storage = {
   get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
   set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
 };
-let lang = storage.get('viva.lang') === 'hi' ? 'hi' : 'en';
+let lang = LANG[storage.get('viva.lang')] ? storage.get('viva.lang') : 'en';
 const t = (key, ...args) => {
   const v = STR[lang][key] ?? STR.en[key];
   return typeof v === 'function' ? v(...args) : v;
@@ -27,10 +28,16 @@ function applyLang(next) {
   document.documentElement.lang = lang;
   for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);
   for (const el of document.querySelectorAll('[data-t-placeholder]')) el.placeholder = t(el.dataset.tPlaceholder);
-  for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+  renderLangPicker();
+  $('draftNote').hidden = LANG[lang].checked;
+  $('exit').setAttribute('aria-label', t('leave'));
+  $('exit').title = t('leave');
   $('talk').setAttribute('aria-label', t('hold'));
   if (!$('talk').classList.contains('rec')) $('talkLabel').textContent = t('hold');
-  for (const o of $('chapter').options) o.textContent = lang === 'hi' ? o.dataset.hi : o.dataset.en;
+  for (const o of $('chapter').options) {
+    const c = health.chapters.find((ch) => ch.id === o.value);
+    if (c) o.textContent = chapterTitle(c);
+  }
   renderChapters();
   // Account lines are built in code, not data-t: rebuild them. An open heatmap closes (reopen = new language).
   if (me.role) {
@@ -40,11 +47,18 @@ function applyLang(next) {
   if (demoBanner) banner(demoText(), true);
 }
 
+// One <select> with all 11 languages by their own names, each marked checked or draft in the screen language.
+function renderLangPicker() {
+  const pick = $('langPick');
+  pick.setAttribute('aria-label', t('language'));
+  pick.replaceChildren(...LANGUAGES.map((l) => new Option(`${l.name} · ${t(l.checked ? 'checked' : 'draft')}`, l.code, false, l.code === lang)));
+}
+
 // Which keys are missing, in words a student can read (the key names are in the README and server log).
 const demoText = () => t(!health.keys.stt && !health.keys.judge ? 'demoBoth' : health.keys.stt ? 'demoKeywords' : 'demoTyped');
 
-// "Viva" is the English word (वाइवा); Hindi voices otherwise say "विवाह" (marriage).
-const forSpeech = (text) => String(text).replace(/\bviva\b/gi, lang === 'hi' ? 'वाइवा' : 'vaiva');
+// "Viva" is the English word; each language has its own spelling (Hindi voices read "विवा" as "विवाह").
+const forSpeech = (text) => String(text).replace(/\bviva\b/gi, LANG[lang].viva);
 
 const player = $('player');
 let health = { keys: {}, chapters: [] };
@@ -78,7 +92,7 @@ async function init() {
     location.reload();
   };
   $('timing').hidden = !DEBUG;
-  for (const b of document.querySelectorAll('[data-lang]')) b.onclick = () => applyLang(b.dataset.lang);
+  $('langPick').onchange = (e) => applyLang(e.target.value);
   applyLang(lang);
   setupTalk();
   $('typed').onsubmit = (e) => {
@@ -97,12 +111,7 @@ async function init() {
     $('begin').disabled = true;
     return;
   }
-  for (const c of health.chapters) {
-    const o = new Option(lang === 'hi' ? c.title_hi : c.title, c.id);
-    o.dataset.en = c.title;
-    o.dataset.hi = c.title_hi || c.title;
-    $('chapter').append(o);
-  }
+  for (const c of health.chapters) $('chapter').append(new Option(chapterTitle(c), c.id));
   const saved = storage.get('viva.chapter');
   if (health.chapters.some((c) => c.id === saved)) $('chapter').value = saved;
   renderChapters();
@@ -237,7 +246,8 @@ async function renderAccount() {
 // ---------- Teacher: class heatmap and one-tap labels ----------
 // All text goes in via textContent: quotes are students' transcribed words, never markup.
 
-const chapterTitle = (c) => (lang === 'hi' ? c.title_hi : c.title);
+// The title in the screen language when the chapter has one, else English.
+const chapterTitle = (c) => c.titles?.[lang] || (lang === 'hi' && c.title_hi) || c.title;
 
 // Chapter cards drive the hidden <select>, which stays the one source of the chosen chapter.
 const SUBJECT = { electricity: 'physics', photosynthesis: 'biology', life_processes: 'biology' };
@@ -255,8 +265,17 @@ function renderChapters() {
     b.className = `chapter-tile ${subject}`;
     b.setAttribute('aria-pressed', String($('chapter').value === c.id));
     b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[subject]}</svg><span class="ct"></span><span class="cm"></span>`;
-    b.querySelector('.ct').textContent = chapterTitle(c).replace(/\s*\(.*\)\s*$/, '');
-    b.querySelector('.cm').textContent = [chapterTitle(c).match(/\(([^)]*)\)/)?.[1], c.concepts && t('concepts', c.concepts)].filter(Boolean).join(' · ');
+    const title = chapterTitle(c);
+    const inLang = Boolean(c.titles?.[lang] || (lang === 'hi' && c.title_hi)); // else the English title stands in
+    b.querySelector('.ct').textContent = title.replace(/\s*\(.*\)\s*$/, '');
+    b.querySelector('.cm').textContent = [inLang && title.match(/\(([^)]*)\)/)?.[1], c.concepts && t('concepts', c.concepts)].filter(Boolean).join(' · ');
+    // Questions not written in this language yet: the server asks them in English. Say so before the start.
+    if (c.langs && !c.langs.includes(lang)) {
+      const note = document.createElement('span');
+      note.className = 'cn';
+      note.textContent = t('qEnglish');
+      b.append(note);
+    }
     b.onclick = () => {
       $('chapter').value = c.id;
       storage.set('viva.chapter', c.id);
@@ -671,13 +690,15 @@ function warmVoices() {
 
 function pickVoice() {
   if (!voices.length) voices = speechSynthesis.getVoices();
-  // A voice in the chosen language: Hindi -> hi-IN; English -> Indian English first, then any English.
+  // A voice in the chosen language: Indian locale first (hi-IN, ta-IN, ...); English -> Indian English
+  // first, then any English.
   // Within a language, natural/neural voices (Edge "Online (Natural)", Chrome "Google …") beat old
   // robotic local ones (e.g. Windows Kalpana).
   const score = (v) => {
     const l = (v.lang || '').replace('_', '-');
-    const base = lang === 'hi'
-      ? (l === 'hi-IN' ? 30 : l.startsWith('hi') ? 20 : 0)
+    const want = LANG[lang].bcp47;
+    const base = lang !== 'en'
+      ? (l === want ? 30 : l.startsWith(lang) ? 20 : 0)
       : (l === 'en-IN' ? 30 : l === 'en-GB' || l === 'en-US' ? 20 : l.startsWith('en') ? 10 : 0);
     return base && base + (/natural|neural|online|google/i.test(v.name) ? 5 : 0);
   };
@@ -690,7 +711,7 @@ function speakOnDevice(text, done) {
   const u = new SpeechSynthesisUtterance(forSpeech(text));
   const voice = pickVoice();
   if (voice) u.voice = voice;
-  u.lang = voice?.lang || (lang === 'hi' ? 'hi-IN' : 'en-IN');
+  u.lang = voice?.lang || LANG[lang].bcp47;
   u.rate = 0.95;
   let finished = false;
   const end = () => {
