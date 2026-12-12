@@ -1,0 +1,120 @@
+{
+  "id": "metals_nonmetals",
+  "class": 10,
+  "subject": "Science",
+  "title": "Metals and Non-metals (Class 10)",
+  "root": "metals_nonmetals",
+  "opening": "Hello! This is your science viva on metals and non-metals. Just speak after each question; your answer goes when you pause. First question: how are metals different from non-metals? Tell me a few differences in their physical properties and in how they react.",
+  "hi": {
+    "title": "धातु एवं अधातु (कक्षा 10)",
+    "opening": "नमस्ते! आज धातु एवं अधातु पर आपका वाइवा है। हर सवाल के बाद बस बोलिए; आपके रुकते ही जवाब चला जाएगा। पहला सवाल: धातुएँ अधातुओं से कैसे अलग हैं? उनके भौतिक गुणों में और उनकी अभिक्रियाओं में कुछ अंतर बताइए।"
+  },
+  "nodes": [
+    {
+      "id": "metals_nonmetals",
+      "overview": true,
+      "name": "Metals and non-metals: the big picture",
+      "explain_q": "How are metals different from non-metals? Tell me a few differences in their physical properties and in how they react.",
+      "core": "Metals are generally lustrous (shiny), hard, malleable, ductile, sonorous and good conductors of heat and electricity, while non-metals are generally dull, brittle, not sonorous and poor conductors. Chemically, metals lose electrons to form positive ions and their oxides are basic, while non-metals gain electrons to form negative ions and their oxides are acidic (or neutral). Metals also differ in reactivity: sodium and potassium react even with cold water, while gold and silver hardly react at all. A few correct differences of each kind make a complete answer. For the apply question only (not needed in an explain answer): copper is ductile, so it can be drawn into thin wires, and it is a very good conductor of electricity; sulphur is brittle, so it breaks instead of being drawn into a wire, and it is a poor conductor, so it would not carry the current.",
+      "apply_probe": "Electric wires at home are made of copper. Why copper, and why can a wire never be made from a non-metal like sulphur?",
+      "revise": "Make a two-column table of metals and non-metals: lustre, hardness, malleability, ductility, conduction, sound, the ions they form and the nature of their oxides; below it write the exceptions mercury, sodium, iodine, graphite and diamond.",
+      "prereqs": ["physical_properties", "reactivity_series", "ionic_compounds", "extraction", "corrosion"],
+      "hi": {
+        "name": "धातु एवं अधातु: पूरी तस्वीर",
+        "explain_q": "धातुएँ अधातुओं से कैसे अलग हैं? उनके भौतिक गुणों में और उनकी अभिक्रियाओं में कुछ अंतर बताइए।",
+        "apply_probe": "घर के बिजली के तार ताँबे के बने होते हैं। ताँबा ही क्यों, और सल्फ़र जैसी अधातु से तार कभी क्यों नहीं बन सकता?",
+        "revise": "धातुओं और अधातुओं की दो कॉलम वाली तालिका बनाइए: चमक, कठोरता, आघातवर्ध्यता, तन्यता, चालकता, ध्वनि, बनने वाले आयन और उनके ऑक्साइडों की प्रकृति; उसके नीचे पारा, सोडियम, आयोडीन, ग्रेफ़ाइट और हीरे के अपवाद लिखिए।"
+      }
+    },
+    {
+      "id": "physical_properties",
+      "name": "Physical properties of metals and non-metals",
+      "explain_q": "What are the physical properties of metals and of non-metals? Also tell me some exceptions to these rules.",
+      "core": "Metals are generally lustrous, hard, malleable (can be beaten into thin sheets), ductile (can be drawn into wires), sonorous (ring when struck) and good conductors of heat and electricity; silver and copper are the best conductors. Non-metals are generally dull, brittle, not sonorous and poor conductors of heat and electricity, and are solids or gases, except bromine, which is a liquid. Exceptions: mercury is a metal that is liquid at room temperature; sodium and potassium are so soft they can be cut with a knife; iodine is a non-metal but lustrous; graphite, a form of carbon, conducts electricity; and diamond, another form of carbon, is the hardest natural substance. For the apply question only (not needed in an explain answer): gold and silver are the most malleable metals, so silver can be beaten into a foil thin enough to decorate sweets; aluminium and copper are good conductors of heat and have high melting points, so pots made of them heat the food quickly and evenly.",
+      "apply_probe": "Barfi in a sweet shop is covered with a silver foil (varq) so thin it is almost see-through, and cooking pots are made of aluminium or copper. Which properties of metals make these two uses possible?",
+      "revise": "Recall the NCERT activities of hammering pieces of metals and non-metals and of testing them for electric conduction in a simple circuit, then write each property of metals with its exception: mercury, sodium, iodine, graphite and diamond.",
+      "prereqs": [],
+      "hi": {
+        "name": "धातुओं और अधातुओं के भौतिक गुण",
+        "explain_q": "धातुओं और अधातुओं के भौतिक गुण क्या हैं? इन नियमों के कुछ अपवाद भी बताइए।",
+        "apply_probe": "मिठाई की दुकान पर बर्फ़ी पर चाँदी का इतना पतला वर्क लगाया जाता है कि वह लगभग पारदर्शी दिखता है, और खाना पकाने के बर्तन ऐलुमिनियम या ताँबे के बनते हैं। धातुओं के कौन-से गुण इन दोनों उपयोगों को संभव बनाते हैं?",
+        "revise": "धातुओं और अधातुओं के टुकड़ों को हथौड़े से पीटने और सरल विद्युत परिपथ में उनकी चालकता जाँचने वाले NCERT क्रियाकलाप याद कीजिए, फिर धातुओं का हर गुण उसके अपवाद के साथ लिखिए: पारा, सोडियम, आयोडीन, ग्रेफ़ाइट और हीरा।"
+      }
+    },
+    {
+      "id": "metal_reactions",
+      "name": "Reactions of metals with oxygen, water and acids",
+      "explain_q": "How do metals react with oxygen, with water and with dilute acids? Say what is formed in each case.",
+      "core": "Metals combine with oxygen to form metal oxides, which are basic; some, like aluminium oxide and zinc oxide, are amphoteric, reacting with both acids and bases to give a salt and water. With water, metals form a metal hydroxide or oxide and hydrogen gas: sodium and potassium react violently even with cold water, calcium less violently, magnesium with hot water, aluminium, iron and zinc only with steam, while lead, copper, silver and gold do not react with water at all. Metals react with dilute hydrochloric or sulphuric acid to give a salt and hydrogen gas, for example magnesium + hydrochloric acid -> magnesium chloride + hydrogen, but copper and silver do not react with dilute acids. For the apply question only (not needed in an explain answer): sodium reacts so vigorously with the oxygen and moisture in air that it can catch fire, so it is kept immersed in kerosene, which it does not react with; copper is low in reactivity, does not react with water and reacts with oxygen only slowly, so it is safe in the open.",
+      "apply_probe": "In the school lab, sodium is kept in a bottle under kerosene, but a piece of copper is just left lying in the open. Why the difference?",
+      "revise": "Recall the NCERT activity of burning a magnesium ribbon and testing its ash in water with litmus, then write word equations for a metal with oxygen, with water and with dilute hydrochloric acid, and list which metals react with cold water, hot water, only steam, and not at all.",
+      "prereqs": [],
+      "hi": {
+        "name": "ऑक्सीजन, जल और अम्लों के साथ धातुओं की अभिक्रियाएँ",
+        "explain_q": "धातुएँ ऑक्सीजन, जल और तनु अम्लों के साथ कैसे अभिक्रिया करती हैं? हर स्थिति में बताइए कि क्या बनता है।",
+        "apply_probe": "स्कूल की प्रयोगशाला में सोडियम को केरोसिन से भरी बोतल में डुबोकर रखा जाता है, जबकि ताँबे का टुकड़ा यूँ ही खुले में पड़ा रहता है। यह अंतर क्यों?",
+        "revise": "मैग्नीशियम का रिबन जलाकर उसकी राख को पानी में घोलकर लिटमस से जाँचने वाला NCERT क्रियाकलाप याद कीजिए, फिर धातु की ऑक्सीजन, जल और तनु हाइड्रोक्लोरिक अम्ल से अभिक्रिया के शब्द समीकरण लिखिए, और सूची बनाइए कि कौन-सी धातुएँ ठंडे जल से, गर्म जल से, केवल भाप से और बिल्कुल भी अभिक्रिया नहीं करतीं।"
+      }
+    },
+    {
+      "id": "reactivity_series",
+      "name": "The reactivity series and displacement",
+      "explain_q": "What is the reactivity series of metals, and how can a more reactive metal displace a less reactive metal from a solution of its salt?",
+      "core": "The reactivity series lists metals in decreasing order of reactivity: potassium, sodium, calcium, magnesium, aluminium, zinc, iron, lead, (hydrogen), copper, mercury, silver, gold. A more reactive metal displaces a less reactive metal from a solution of its salt: an iron nail in blue copper sulphate solution gets a reddish-brown coating of copper and the solution turns pale green, because iron sulphate is formed (iron + copper sulphate -> iron sulphate + copper). A less reactive metal cannot displace a more reactive one, so copper placed in iron sulphate solution shows no change. For the apply question only (not needed in an explain answer): iron is more reactive than copper, so the iron of the bucket would displace copper from the copper sulphate solution; the bucket gets eaten away and coated with copper, and the solution turns into iron sulphate and loses its use.",
+      "apply_probe": "Farmers spray a blue copper sulphate solution on their crops. Why should this solution never be made or stored in an iron bucket?",
+      "revise": "Write the reactivity series from potassium to gold with hydrogen in its place, then recall the NCERT activity of an iron nail dipped in copper sulphate solution and write what you see and the word equation.",
+      "prereqs": ["metal_reactions"],
+      "hi": {
+        "name": "अभिक्रियाशीलता श्रेणी और विस्थापन",
+        "explain_q": "धातुओं की अभिक्रियाशीलता श्रेणी (सक्रियता श्रेणी) क्या है, और अधिक अभिक्रियाशील धातु कम अभिक्रियाशील धातु को उसके लवण के विलयन से कैसे विस्थापित करती है?",
+        "apply_probe": "किसान फ़सलों पर कॉपर सल्फ़ेट (नीला थोथा) का नीला घोल छिड़कते हैं। इस घोल को लोहे की बाल्टी में बनाना या रखना क्यों नहीं चाहिए?",
+        "revise": "पोटैशियम से सोने तक अभिक्रियाशीलता श्रेणी लिखिए और उसमें हाइड्रोजन को उसकी जगह पर रखिए, फिर कॉपर सल्फ़ेट के विलयन में लोहे की कील डुबोने वाला NCERT क्रियाकलाप याद करके लिखिए कि क्या दिखता है और उसका शब्द समीकरण क्या है।"
+      }
+    },
+    {
+      "id": "ionic_compounds",
+      "name": "Ionic compounds",
+      "explain_q": "How does a metal combine with a non-metal to form an ionic compound? Explain with sodium chloride, and tell me the properties of ionic compounds.",
+      "core": "Atoms react to get a stable, completely filled outer shell (an octet), so a metal atom gives its outer electrons to a non-metal atom: the metal becomes a positive ion and the non-metal a negative ion, and the strong attraction between these oppositely charged ions forms an ionic (electrovalent) compound. For example, sodium gives one electron to chlorine to form Na+ and Cl- ions, that is sodium chloride, and magnesium gives two electrons, one to each of two chlorine atoms, to form magnesium chloride, MgCl2. Ionic compounds are hard, brittle solids with high melting and boiling points, dissolve in water but not in kerosene or petrol, and conduct electricity when dissolved in water or molten, because the ions can then move, but not as solids. For the apply question only (not needed in an explain answer): tap water and sweat contain dissolved salts, ionic compounds such as sodium chloride, whose ions move freely in the water and carry current, so electricity can pass through wet hands.",
+      "apply_probe": "Elders warn you never to touch an electric switch with wet hands. Pure distilled water hardly conducts electricity, so why are wet hands dangerous?",
+      "revise": "Draw the electron-dot structures showing the formation of sodium chloride and magnesium chloride, then write four properties of ionic compounds with the reason for each.",
+      "prereqs": [],
+      "hi": {
+        "name": "आयनिक यौगिक",
+        "explain_q": "धातु किसी अधातु से मिलकर आयनिक यौगिक कैसे बनाती है? सोडियम क्लोराइड के उदाहरण से समझाइए, और आयनिक यौगिकों के गुण बताइए।",
+        "apply_probe": "बड़े कहते हैं कि गीले हाथों से बिजली का स्विच कभी न छुएँ। शुद्ध आसुत जल तो लगभग विद्युत का चालन नहीं करता, फिर गीले हाथ ख़तरनाक क्यों हैं?",
+        "revise": "सोडियम क्लोराइड और मैग्नीशियम क्लोराइड के बनने की इलेक्ट्रॉन बिंदु संरचनाएँ बनाइए, फिर आयनिक यौगिकों के चार गुण उनके कारण के साथ लिखिए।"
+      }
+    },
+    {
+      "id": "extraction",
+      "name": "Extraction of metals from ores",
+      "explain_q": "How is a metal extracted from its ore? Explain how the method depends on where the metal is in the reactivity series.",
+      "core": "The method depends on the metal's reactivity. Metals low in the series, like mercury, are got by heating their ores alone; metals in the middle, like zinc, iron and lead, are first turned into oxides, a sulphide ore by roasting (strong heating in excess air) and a carbonate ore by calcination (strong heating in limited air), and the oxide is then reduced to the metal by heating with carbon. Metals high in the series, like sodium, magnesium, calcium and aluminium, hold oxygen more strongly than carbon does, so they are got by electrolysis of their molten chlorides or oxides. For the apply question only (not needed in an explain answer): aluminium is more reactive than carbon, so carbon cannot take oxygen away from aluminium oxide; aluminium is obtained by electrolytic reduction (electrolysis) of molten aluminium oxide, and the metal collects at the cathode.",
+      "apply_probe": "At a steel plant, iron is got from its oxide ore by heating it with coke, which is carbon. Why can't aluminium be made from its oxide in the same way, and how is it made instead?",
+      "revise": "Draw the NCERT flow chart of the steps in extracting metals of high, middle and low reactivity, and write one line each on roasting and calcination with the kind of ore each is used for.",
+      "prereqs": ["reactivity_series"],
+      "hi": {
+        "name": "अयस्कों से धातुओं का निष्कर्षण",
+        "explain_q": "किसी धातु को उसके अयस्क से कैसे निकाला जाता है? समझाइए कि यह तरीका अभिक्रियाशीलता श्रेणी में धातु की जगह पर कैसे निर्भर करता है।",
+        "apply_probe": "इस्पात कारखाने में लोहे के ऑक्साइड अयस्क को कोक, यानी कार्बन, के साथ गर्म करके लोहा प्राप्त किया जाता है। ऐलुमिनियम को उसके ऑक्साइड से इसी तरह क्यों नहीं बनाया जा सकता, और फिर उसे कैसे प्राप्त करते हैं?",
+        "revise": "अधिक, मध्यम और कम अभिक्रियाशीलता वाली धातुओं के निष्कर्षण के चरणों वाला NCERT प्रवाह चार्ट बनाइए, और भर्जन तथा निस्तापन पर एक-एक पंक्ति लिखिए कि हर एक किस तरह के अयस्क के लिए इस्तेमाल होता है।"
+      }
+    },
+    {
+      "id": "corrosion",
+      "name": "Corrosion and its prevention",
+      "explain_q": "What is corrosion? Give examples with iron, silver and copper, and tell me how rusting of iron can be prevented.",
+      "core": "Corrosion is the slow eating away of a metal when it reacts with air, moisture or chemicals around it: iron gets a reddish-brown coat of rust when it is exposed to both air and water, silver turns black because of a coating of silver sulphide, and copper gets a green coating of basic copper carbonate from moist carbon dioxide in the air. Rusting of iron is prevented by painting, oiling, greasing, galvanising (coating iron or steel with a thin layer of zinc), chrome plating, or by making alloys. An alloy is a homogeneous mixture of a metal with other metals or a non-metal: stainless steel (iron with nickel and chromium) does not rust, and 22-carat gold is gold mixed with copper or silver to make it harder than soft, pure 24-carat gold. For the apply question only (not needed in an explain answer): galvanising means coating the iron with zinc; the zinc keeps air and moisture away from the iron, and zinc is more reactive than iron, so even where the coat is scratched the zinc reacts first and the iron is protected from rusting.",
+      "apply_probe": "Iron buckets and water tanks are galvanised. What does that mean, and why does a galvanised bucket not rust even where its coating gets scratched?",
+      "revise": "Recall the NCERT activity of iron nails in three test tubes, one with air and water, one with boiled water under a layer of oil, and one with dry air over anhydrous calcium chloride; say in which tube the nails rust, then list five ways to prevent rusting.",
+      "prereqs": ["metal_reactions"],
+      "hi": {
+        "name": "संक्षारण और उससे बचाव",
+        "explain_q": "संक्षारण क्या है? लोहे, चाँदी और ताँबे के उदाहरण दीजिए, और बताइए कि लोहे को जंग लगने से कैसे बचाया जा सकता है।",
+        "apply_probe": "लोहे की बाल्टियों और पानी की टंकियों का यशदलेपन किया जाता है। इसका क्या अर्थ है, और खरोंच लगने पर भी यशदलेपित बाल्टी में जंग क्यों नहीं लगती?",
+        "revise": "तीन परखनलियों में लोहे की कीलों वाला NCERT क्रियाकलाप याद कीजिए, एक में हवा और पानी, एक में तेल की परत के नीचे उबला पानी, और एक में निर्जल कैल्सियम क्लोराइड के ऊपर सूखी हवा; बताइए कि किस परखनली में कीलों पर जंग लगती है, फिर जंग से बचाव के पाँच तरीके लिखिए।"
+      }
+    }
+  ]
+}
