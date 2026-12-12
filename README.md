@@ -165,6 +165,7 @@ Full tables: `ai/eval/retrieval.md`, `ai/eval/judge.md`. Test questions and answ
 
 ```bash
 npm install
+npm run db:init                   # create the local SQLite schema; node scripts/init-db.mjs --reset wipes it first
 npm test                          # Node unit and route tests; no keys or network
 npm run smoke                     # full HTTP loop against a running server, typed answers
 node scripts/browser-check.mjs    # headless Chrome on a phone viewport: start screen, a turn, no console/CSP errors

@@ -27,6 +27,7 @@
   },
   "scripts": {
     "start": "node --env-file-if-exists=.env server/index.js",
+    "db:init": "node scripts/init-db.mjs",
     "test": "node --test \"test/**/*.test.js\"",
     "lint": "eslint .",
     "smoke": "node scripts/smoke.mjs",

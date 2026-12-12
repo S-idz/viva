@@ -34,7 +34,7 @@ export async function transcribe(buffer, mimetype, filename = 'clip.webm') {
   if (provider === 'sarvam') {
     url = `${SARVAM}/speech-to-text`;
     headers = { 'api-subscription-key': process.env.SARVAM_API_KEY };
-    fd.append('model', 'saaras:v4');
+    fd.append('model', process.env.SARVAM_STT_MODEL || 'saaras:v4');
     fd.append('mode', process.env.STT_MODE || 'codemix');
     fd.append('language_code', process.env.STT_LANGUAGE || 'unknown');
   } else {
@@ -72,7 +72,7 @@ let speakerRejected = false;
 export async function speak(text, lang = 'hi') {
   if (hasEleven() && ELEVEN_LANGS.has(lang)) return elevenTts(text);
   if (!hasSarvam()) return null;
-  const payload = { text: text.slice(0, 2500), language_code: langInfo(lang).sarvam, model: 'bulbul:v4-flash', output_audio_codec: 'mp3' };
+  const payload = { text: text.slice(0, 2500), language_code: langInfo(lang).sarvam, model: process.env.SARVAM_TTS_MODEL || 'bulbul:v4-flash', output_audio_codec: 'mp3' };
   const speaker = process.env.TTS_SPEAKER;
   if (speaker && !speakerRejected) payload.speaker = speaker;
 
