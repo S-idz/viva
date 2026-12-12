@@ -59,13 +59,13 @@ test('transcribe via Groq Whisper: endpoint, auth, form fields, trimmed text', a
   process.env.GROQ_API_KEY = 'gsk_secret';
   mockFetch({ status: 200, json: { text: '  chlorophyll light absorb karta hai  ' } });
   const out = await s.transcribe(Buffer.from('abc'), 'audio/mp4', 'clip.m4a');
-  assert.deepEqual(out, { transcript: 'chlorophyll light absorb karta hai', language: null, confidence: null, provider: 'groq' });
+  assert.deepEqual(out, { transcript: 'chlorophyll light absorb karta hai', dropped: null, language: null, confidence: null, provider: 'groq' });
   const [c] = calls;
   assert.match(c.url, /api\.groq\.com\/openai\/v1\/audio\/transcriptions$/);
   assert.equal(c.headers.authorization, 'Bearer gsk_secret');
   const fd = c.init.body;
   assert.equal(fd.get('model'), 'whisper-large-v3');
-  assert.equal(fd.get('response_format'), 'json');
+  assert.equal(fd.get('response_format'), 'verbose_json');
   assert.equal(fd.get('file').type, 'audio/mp4');
   assert.equal(fd.get('file').name, 'clip.m4a');
   assert.equal(fd.get('language'), null, 'no language forced unless GROQ_STT_LANGUAGE is set');
@@ -78,7 +78,7 @@ test('transcribe via Sarvam: endpoint, key header, codemix, language fields', as
   process.env.GROQ_API_KEY = 'gsk_unused';
   mockFetch({ status: 200, json: { transcript: 'paani xylem se upar jaata hai', language_code: 'hi-IN', language_probability: 0.82 } });
   const out = await s.transcribe(Buffer.from('abc'), undefined);
-  assert.deepEqual(out, { transcript: 'paani xylem se upar jaata hai', language: 'hi-IN', confidence: 0.82, provider: 'sarvam' });
+  assert.deepEqual(out, { transcript: 'paani xylem se upar jaata hai', dropped: null, language: 'hi-IN', confidence: 0.82, provider: 'sarvam' });
   const [c] = calls;
   assert.equal(c.url, 'https://api.sarvam.ai/speech-to-text');
   assert.equal(c.headers['api-subscription-key'], 'sv_secret');
@@ -183,4 +183,30 @@ test('speak: a 400 unrelated to the speaker does not drop the speaker for good',
   await s.speak('').catch(() => {});
   await s.speak('Namaste');
   assert.equal(calls.at(-1).json.speaker, 'anushka');
+});
+
+test('cleanTranscript: noise Whisper was unsure about is dropped, real speech is kept', async () => {
+  const { cleanTranscript } = await fresh();
+  const speech = { text: ' Plants make glucose.', no_speech_prob: 0.02, avg_logprob: -0.3 };
+  const hum = { text: ' Photosynthesis, chlorophyll, carbon dioxide.', no_speech_prob: 0.92, avg_logprob: -1.4 };
+  assert.deepEqual(cleanTranscript('Plants make glucose.', [speech]), { text: 'Plants make glucose.', dropped: null });
+  assert.deepEqual(cleanTranscript('Photosynthesis, chlorophyll, carbon dioxide.', [hum]), { text: '', dropped: 'no_speech' });
+  assert.deepEqual(cleanTranscript('Plants make glucose. Photosynthesis, chlorophyll, carbon dioxide.', [speech, hum]), { text: 'Plants make glucose.', dropped: 'no_speech' });
+  // High no-speech odds alone are not enough: a quiet but confident answer stays.
+  assert.equal(cleanTranscript('pata nahi', [{ text: 'pata nahi', no_speech_prob: 0.7, avg_logprob: -0.4 }]).text, 'pata nahi');
+});
+
+test('cleanTranscript: phrases Whisper invents from silence are dropped; answers that contain them are not', async () => {
+  const { cleanTranscript } = await fresh();
+  for (const t of ['Thank you.', 'Thanks for watching!', 'you', 'धन्यवाद।']) assert.equal(cleanTranscript(t).text, '', t);
+  assert.equal(cleanTranscript('Thank you, the current depends on resistance.').text, 'Thank you, the current depends on resistance.');
+});
+
+test('transcribe (groq): asks for verbose_json and returns the cleaned transcript', async () => {
+  const s = await fresh();
+  process.env.GROQ_API_KEY = 'gq';
+  mockFetch({ status: 200, json: { text: ' Thank you.', language: 'english', segments: [{ text: ' Thank you.', no_speech_prob: 0.95, avg_logprob: -1.2 }] } });
+  const out = await s.transcribe(Buffer.from('x'), 'audio/webm');
+  assert.equal(out.transcript, '');
+  assert.equal(out.dropped, 'no_speech');
 });

@@ -8,8 +8,8 @@ const MIN_CLIP_MS = 400; // shorter presses are accidental taps
 // One-tap talking: the answer is sent after this much quiet once the student has spoken; if nothing is
 // said for NO_SPEECH_MS the recording is dropped (nothing sent). The level threshold follows the room noise.
 const SILENCE_MS = 1800;
-const NO_SPEECH_MS = 9000;
-const SPEECH_MIN_MS = 250;
+const NO_SPEECH_MS = 20_000; // thinking time before the mic closes with nothing sent
+const SPEECH_MIN_MS = 400; // this much voice before a clip counts as speech (a cough or a click does not)
 const NUDGE_MS = 10_000;
 const DEBUG = new URLSearchParams(location.search).has('debug'); // ?debug shows per-stage timings
 
@@ -18,11 +18,14 @@ const DEBUG = new URLSearchParams(location.search).has('debug'); // ?debug shows
 // (and their caption) and the device voice follow it. Screen text stays English whatever is picked.
 // Answers can be in any mix.
 const LANG = Object.fromEntries(LANGUAGES.map((l) => [l.code, l]));
+// The voice picker offers only the languages whose chapter questions are written and checked (English,
+// Hindi). The others would ask the chapter questions in English with the small lines in another language.
+const VOICE_LANGS = LANGUAGES.filter((l) => l.checked);
 const storage = {
   get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
   set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
 };
-let lang = LANG[storage.get('viva.lang')] ? storage.get('viva.lang') : 'en';
+let lang = VOICE_LANGS.some((l) => l.code === storage.get('viva.lang')) ? storage.get('viva.lang') : 'en';
 const t = (key, ...args) => {
   const v = STR.en[key];
   return typeof v === 'function' ? v(...args) : v;
@@ -56,7 +59,7 @@ function applyLang(next) {
 function renderLangPicker() {
   const pick = $('langPick');
   pick.setAttribute('aria-label', t('language'));
-  pick.replaceChildren(...LANGUAGES.map((l) => new Option(l.name, l.code, false, l.code === lang)));
+  pick.replaceChildren(...VOICE_LANGS.map((l) => new Option(l.name, l.code, false, l.code === lang)));
 }
 
 // Which keys are missing, in words a student can read (the key names are in the README and server log).
@@ -273,7 +276,7 @@ const SYLLABUS = [
   ]],
   ['biology', [
     [5, 'life_processes', 'Life Processes', 'जैव प्रक्रम'],
-    [5, 'photosynthesis', 'Photosynthesis', 'प्रकाश संश्लेषण'],
+    [5, 'photosynthesis', 'Photosynthesis', 'प्रकाश संश्लेषण', 'part'], // a topic inside Life Processes
     [6, 'control_coordination', 'Control and Coordination', 'नियंत्रण एवं समन्वय'],
     [7, 'reproduction', 'How do Organisms Reproduce?', 'जीव जनन कैसे करते हैं?'],
     [8, 'heredity', 'Heredity', 'आनुवंशिकता'],
@@ -292,7 +295,7 @@ const ICON = {
   chemistry: '<path d="M9 3h6M10 3v6l-5.6 9.8A1.5 1.5 0 0 0 5.7 21h12.6a1.5 1.5 0 0 0 1.3-2.2L14 9V3M7.5 15h9"/>',
   biology: '<path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15zM5 19l8-8"/>',
 };
-function chapterTile(c, no) {
+function chapterTile(c, no, part = '') {
   const subject = SUBJECT[c.id] || 'biology';
   const b = document.createElement('button');
   b.type = 'button';
@@ -300,7 +303,7 @@ function chapterTile(c, no) {
   b.setAttribute('aria-pressed', String($('chapter').value === c.id));
   b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[subject]}</svg><span class="ct"></span><span class="cm"></span>`;
   b.querySelector('.ct').textContent = chapterTitle(c).replace(/\s*\(.*\)\s*$/, '');
-  b.querySelector('.cm').textContent = [no && t('chapterNo', no), c.concepts && t('concepts', c.concepts)].filter(Boolean).join(' · ');
+  b.querySelector('.cm').textContent = [no && t(part ? 'partOf' : 'chapterNo', no), c.concepts && t('concepts', c.concepts)].filter(Boolean).join(' · ');
   // Questions not written in this language yet: the server asks them in English. Say so before the start.
   if (c.langs && !c.langs.includes(lang)) {
     const note = document.createElement('span');
@@ -343,7 +346,7 @@ function renderChapters() {
     head.textContent = t(subject);
     const grid = document.createElement('div');
     grid.className = 'subject-grid';
-    const tiles = rows.filter(([, id]) => ready.has(id)).map(([no, id]) => chapterTile(ready.get(id), no));
+    const tiles = rows.filter(([, id]) => ready.has(id)).map(([no, id, , , part]) => chapterTile(ready.get(id), no, part));
     // A chapter file the book list does not name yet still shows, under its subject (biology if unknown).
     for (const c of health.chapters) if (!listed.has(c.id) && (SUBJECT[c.id] || 'biology') === subject) tiles.push(chapterTile(c));
     grid.replaceChildren(...tiles);
@@ -687,9 +690,11 @@ function setupTalk() {
   };
   talkStart = start;
   talkStop = stop;
-  const toggle = () => (recorder?.state === 'recording' ? stop() : start());
+  // A tap while listening sends now, unless no speech was heard yet: then nothing is sent (no noise as an answer).
+  const toggle = () => (recorder?.state === 'recording' ? stop({ discard: Boolean(vad && !vad.heard) }) : start());
 
-  // One tap starts, a second tap sends early; a pause sends on its own.
+  // The mic opens by itself after each question and a pause sends the answer. A tap sends early, or
+  // opens the mic again after it closed on silence.
   btn.addEventListener('click', (e) => {
     e.preventDefault();
     toggle();
@@ -700,10 +705,6 @@ function setupTalk() {
     if (document.hidden) stop();
     else if (session && !$('room').hidden) keepAwake();
   });
-  // Hands-free: the mic opens by itself after each question (off by default; remembered per device).
-  const hf = $('handsFree');
-  hf.checked = storage.get('viva.handsfree') === '1';
-  hf.addEventListener('change', () => storage.set('viva.handsfree', hf.checked ? '1' : '0'));
 }
 
 async function sendTurn({ blob, text }) {
@@ -821,7 +822,7 @@ function examinerSays(text, audioB64, node, onEnd) {
     } else {
       status(t($('talk').hidden ? 'yourTurnTyped' : 'yourTurn'));
       armNudge();
-      if (!$('talk').hidden && $('handsFree').checked && !$('room').hidden) setTimeout(() => talkStart(), 350);
+      if (!$('talk').hidden && !$('room').hidden) setTimeout(() => talkStart(), 350); // listen without a tap
     }
   };
   status(t('speaking'));

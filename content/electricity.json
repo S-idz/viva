@@ -2,23 +2,23 @@
   "id": "electricity",
   "title": "Electricity (Class 10)",
   "root": "circuit",
-  "opening": "Hello! This is your science viva on electricity. Tap the button and speak; your answer goes when you pause. First question: when you switch on a bulb, what makes current flow through the circuit, and what decides how much current flows?",
+  "opening": "Hello! This is your science viva on electricity. Just speak after each question; your answer goes when you pause. First question: when you switch on a bulb, what makes current flow through the circuit, and what decides how much current flows?",
   "hi": {
     "title": "विद्युत (कक्षा 10)",
-    "opening": "नमस्ते! आज विद्युत पर आपका वाइवा है। बटन टैप कीजिए और बोलिए; आपके रुकते ही जवाब चला जाएगा। पहला सवाल: जब आप बल्ब का स्विच ऑन करते हैं, तो परिपथ में धारा क्यों बहती है, और कितनी धारा बहेगी यह किस पर निर्भर करता है?"
+    "opening": "नमस्ते! आज विद्युत पर आपका वाइवा है। हर सवाल के बाद बस बोलिए; आपके रुकते ही जवाब चला जाएगा। पहला सवाल: जब आप बल्ब का स्विच ऑन करते हैं, तो परिपथ में धारा क्यों बहती है, और कितनी धारा बहेगी यह किस पर निर्भर करता है?"
   },
   "nodes": [
     {
       "id": "circuit",
       "overview": true,
-      "name": "Electric circuit (overall)",
+      "name": "Electric circuits: the big picture",
       "explain_q": "When you switch on a bulb, what makes current flow through the circuit, and what decides how much current flows?",
       "core": "A cell or battery creates a potential difference across the closed circuit, which pushes charges (electrons) through the wires; the current is the rate of flow of charge. How much current flows depends on the potential difference and the total resistance: I = V / R (Ohm's law). If the circuit is open, no current flows. For the apply question only (not needed in an explain answer): home appliances are connected in parallel, so every extra heater switched on adds to the total current; a current above the rated value heats the fuse wire until it melts (or trips the MCB) and breaks the circuit.",
       "apply_probe": "In your house, why does a fuse or MCB cut off the supply when too many heaters are switched on together?",
       "revise": "Draw a circuit diagram with a cell, plug key, bulb, ammeter and voltmeter using the standard symbols, and write Ohm's law beside it.",
       "prereqs": ["potential_difference", "ohms_law", "resistance", "series_parallel", "heating_effect"],
       "hi": {
-        "name": "विद्युत परिपथ (पूरा)",
+        "name": "विद्युत परिपथ: पूरी तस्वीर",
         "explain_q": "जब आप बल्ब का स्विच ऑन करते हैं, तो परिपथ में धारा क्यों बहती है, और कितनी धारा बहेगी यह किस पर निर्भर करता है?",
         "apply_probe": "घर में एक साथ बहुत सारे हीटर चालू करने पर फ़्यूज़ या MCB बिजली क्यों काट देता है?",
         "revise": "सेल, प्लग कुंजी, बल्ब, ऐमीटर और वोल्टमीटर वाला परिपथ आरेख मानक प्रतीकों से बनाइए, और उसके पास ओम का नियम लिखिए।"

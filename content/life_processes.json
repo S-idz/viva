@@ -4,10 +4,10 @@
   "subject": "Science",
   "title": "Life Processes (Class 10)",
   "root": "life_processes",
-  "opening": "Hello! Today's viva is on Class 10 Life Processes. I will not say right or wrong until the end, so speak freely in your own words. Tap the mic button and speak; your answer goes when you pause. First question: what basic processes keep an organism alive, and why is simple diffusion not enough for a multicellular human body?",
+  "opening": "Hello! Today's viva is on Class 10 Life Processes. I will not say right or wrong until the end, so speak freely in your own words. Just speak after each question; your answer goes when you pause. First question: what basic processes keep an organism alive, and why is simple diffusion not enough for a multicellular human body?",
   "hi": {
     "title": "जैव प्रक्रम (कक्षा 10)",
-    "opening": "नमस्ते! आज का वाइवा कक्षा 10 के जैव प्रक्रम अध्याय पर है। सही या गलत अंत में ही बताया जाएगा, इसलिए अपने शब्दों में खुलकर बोलिए। माइक बटन टैप कीजिए और बोलिए; आपके रुकते ही जवाब चला जाएगा। पहला सवाल: जीव को ज़िंदा रखने वाली बुनियादी प्रक्रियाएँ क्या हैं, और बहुकोशिकीय मानव शरीर के लिए सिर्फ़ विसरण काफ़ी क्यों नहीं है?"
+    "opening": "नमस्ते! आज का वाइवा कक्षा 10 के जैव प्रक्रम अध्याय पर है। सही या गलत अंत में ही बताया जाएगा, इसलिए अपने शब्दों में खुलकर बोलिए। हर सवाल के बाद बस बोलिए; आपके रुकते ही जवाब चला जाएगा। पहला सवाल: जीव को ज़िंदा रखने वाली बुनियादी प्रक्रियाएँ क्या हैं, और बहुकोशिकीय मानव शरीर के लिए सिर्फ़ विसरण काफ़ी क्यों नहीं है?"
   },
   "bn": {
     "title": "জীবন প্রক্রিয়া (দশম শ্রেণি)",

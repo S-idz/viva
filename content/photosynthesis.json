@@ -2,16 +2,16 @@
   "id": "photosynthesis",
   "title": "Photosynthesis (Class 10, Life Processes)",
   "root": "photosynthesis",
-  "opening": "Hello! This is your science viva on photosynthesis. Tap the button and speak; your answer goes when you pause. First question: explain the three main events that happen during photosynthesis, in your own words.",
+  "opening": "Hello! This is your science viva on photosynthesis. Just speak after each question; your answer goes when you pause. First question: explain the three main events that happen during photosynthesis, in your own words.",
   "hi": {
     "title": "प्रकाश संश्लेषण (कक्षा 10, जैव प्रक्रम)",
-    "opening": "नमस्ते! आज प्रकाश संश्लेषण पर आपका वाइवा है। बटन टैप कीजिए और बोलिए; आपके रुकते ही जवाब चला जाएगा। पहला सवाल: प्रकाश संश्लेषण के दौरान होने वाली तीन मुख्य घटनाएँ अपने शब्दों में समझाइए।"
+    "opening": "नमस्ते! आज प्रकाश संश्लेषण पर आपका वाइवा है। हर सवाल के बाद बस बोलिए; आपके रुकते ही जवाब चला जाएगा। पहला सवाल: प्रकाश संश्लेषण के दौरान होने वाली तीन मुख्य घटनाएँ अपने शब्दों में समझाइए।"
   },
   "nodes": [
     {
       "id": "photosynthesis",
       "overview": true,
-      "name": "Photosynthesis (overall)",
+      "name": "Photosynthesis: the big picture",
       "explain_q": "Explain the three main events that happen during photosynthesis, in your own words.",
       "core": "Green plants use sunlight, carbon dioxide and water to make glucose and release oxygen, in three events: (1) chlorophyll absorbs light energy; (2) light energy is converted to chemical energy and water splits into hydrogen and oxygen; (3) carbon dioxide is reduced to carbohydrates (glucose). 6CO2 + 12H2O -> C6H12O6 + 6O2 + 6H2O, in the presence of light and chlorophyll. For the apply question only (not needed in an explain answer): the events need not happen one straight after another: desert plants take in carbon dioxide at night and make an intermediate, which is acted on in the day by the light energy absorbed by chlorophyll.",
       "apply_probe": "Desert plants open their stomata only at night. How can they still do photosynthesis during the day?",
@@ -24,7 +24,7 @@
         "food_storage"
       ],
       "hi": {
-        "name": "प्रकाश संश्लेषण (पूरा)",
+        "name": "प्रकाश संश्लेषण: पूरी तस्वीर",
         "explain_q": "प्रकाश संश्लेषण के दौरान होने वाली तीन मुख्य घटनाएँ अपने शब्दों में समझाइए।",
         "apply_probe": "रेगिस्तानी पौधे अपने रंध्र सिर्फ़ रात में खोलते हैं। फिर भी वे दिन में प्रकाश संश्लेषण कैसे कर पाते हैं?",
         "revise": "प्रकाश संश्लेषण का संतुलित समीकरण तीर पर सूर्य का प्रकाश और क्लोरोफ़िल दर्शाते हुए लिखिए, फिर तीनों मुख्य घटनाएँ क्रम से लिखिए।"

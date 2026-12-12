@@ -58,7 +58,7 @@ describe('routes, no keys (demo mode)', () => {
     assert.equal(hi.body.lang, 'hi');
     assert.match(hi.body.say, /[ऀ-ॿ]/);
     assert.doesNotMatch(hi.body.say, /[A-Za-z]{4,}/, 'no Latin-script words in the Hindi opening');
-    assert.equal(hi.body.nodeName, 'Photosynthesis (overall)', 'screen text stays English; only the voice follows lang');
+    assert.equal(hi.body.nodeName, 'Photosynthesis: the big picture', 'screen text stays English; only the voice follows lang');
     const r = await call(s.base, '/api/turn', { json: { session: hi.body.id, text: 'pata nahi' } });
     assert.match(r.body.say, /^कोई बात नहीं।/);
     const bad = await call(s.base, '/api/session', { json: { lang: 'fr' } });

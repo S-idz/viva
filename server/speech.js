@@ -41,7 +41,7 @@ export async function transcribe(buffer, mimetype, filename = 'clip.webm') {
     url = GROQ_STT;
     headers = { authorization: `Bearer ${process.env.GROQ_API_KEY}` };
     fd.append('model', process.env.GROQ_STT_MODEL || 'whisper-large-v3');
-    fd.append('response_format', 'json');
+    fd.append('response_format', 'verbose_json'); // per-segment no-speech odds, to drop noise
     fd.append('temperature', '0');
     // A short science prompt nudges Whisper to keep English terms in Latin script inside Hindi speech.
     fd.append('prompt', 'Hinglish Class 10 science viva. Photosynthesis, chlorophyll, carbon dioxide, stomata, diffusion, xylem, glucose. Electricity, current, voltage, potential difference, resistance, Ohm law, series, parallel, ampere, volt, ohm.');
@@ -57,13 +57,40 @@ export async function transcribe(buffer, mimetype, filename = 'clip.webm') {
   } catch {
     throw new SpeechError(`STT ${provider} returned non-JSON: ${raw.slice(0, 100)}`, 502);
   }
-  const text = body?.transcript ?? body?.text;
+  const raw_text = body?.transcript ?? body?.text;
+  const { text, dropped } = cleanTranscript(typeof raw_text === 'string' ? raw_text : '', body?.segments);
   return {
-    transcript: typeof text === 'string' ? text.trim() : '',
+    transcript: text,
+    dropped,
     language: body.language_code ?? body.language ?? null,
     confidence: body.language_probability ?? null,
     provider,
   };
+}
+
+// Noise must not become an answer. Whisper writes text even for a hum, a fan or a beep: it reports, per
+// segment, the odds that there was no speech at all. A segment is dropped when Whisper itself was unsure
+// (the same cut Whisper uses: no-speech odds over 0.6 with a low average log-probability). Whole clips that
+// are only a phrase Whisper is known to invent from silence ("Thank you.", "Thanks for watching") are
+// dropped too. An empty transcript then goes down the "didn't catch that, say it again" path.
+const NO_SPEECH = 0.6;
+const LOW_LOGPROB = -1;
+const INVENTED = /^(?:thank you(?: so much)?(?: for watching)?|thanks for watching|thank you very much|you|bye|okay|subscribe|please subscribe|subtitles? by .*|धन्यवाद|शुक्रिया)[.!। ]*$/i;
+export function cleanTranscript(text, segments) {
+  let out = String(text || '').trim();
+  let dropped = null;
+  if (Array.isArray(segments) && segments.length) {
+    const kept = segments.filter((g) => !(Number(g.no_speech_prob) > NO_SPEECH && Number(g.avg_logprob) < LOW_LOGPROB));
+    if (kept.length < segments.length) {
+      dropped = 'no_speech';
+      out = kept.map((g) => String(g.text || '').trim()).filter(Boolean).join(' ');
+    }
+  }
+  if (out && INVENTED.test(out)) {
+    dropped = 'invented_phrase';
+    out = '';
+  }
+  return { text: out, dropped };
 }
 
 let speakerRejected = false;

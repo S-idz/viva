@@ -4,23 +4,23 @@
   "subject": "Science",
   "title": "Acids, Bases and Salts (Class 10)",
   "root": "acids_bases_salts",
-  "opening": "Hello! This is your science viva on acids, bases and salts. Tap the button and speak; your answer goes when you pause. First question: how is an acid different from a base, and what is formed when an acid reacts with a base?",
+  "opening": "Hello! This is your science viva on acids, bases and salts. Just speak after each question; your answer goes when you pause. First question: how is an acid different from a base, and what is formed when an acid reacts with a base?",
   "hi": {
     "title": "अम्ल, क्षारक एवं लवण (कक्षा 10)",
-    "opening": "नमस्ते! आज अम्ल, क्षारक और लवण पर आपका वाइवा है। बटन टैप कीजिए और बोलिए; आपके रुकते ही जवाब चला जाएगा। पहला सवाल: अम्ल और क्षारक में क्या अंतर है, और जब अम्ल किसी क्षारक से अभिक्रिया करता है तो क्या बनता है?"
+    "opening": "नमस्ते! आज अम्ल, क्षारक और लवण पर आपका वाइवा है। हर सवाल के बाद बस बोलिए; आपके रुकते ही जवाब चला जाएगा। पहला सवाल: अम्ल और क्षारक में क्या अंतर है, और जब अम्ल किसी क्षारक से अभिक्रिया करता है तो क्या बनता है?"
   },
   "nodes": [
     {
       "id": "acids_bases_salts",
       "overview": true,
-      "name": "Acids, bases and salts (overall)",
+      "name": "Acids, bases and salts: the big picture",
       "explain_q": "How is an acid different from a base, and what is formed when an acid reacts with a base?",
       "core": "Acids taste sour, turn blue litmus red and give hydrogen ions (H+, present as H3O+) in water; bases taste bitter, feel soapy, turn red litmus blue and give hydroxide ions (OH-) in water. When an acid reacts with a base they cancel each other's effect (neutralisation) and form a salt and water, for example hydrochloric acid + sodium hydroxide -> sodium chloride + water. Acidic solutions have pH less than 7 and basic solutions more than 7. For the apply question only (not needed in an explain answer): an antacid such as milk of magnesia (magnesium hydroxide) is a mild base; it neutralises the extra hydrochloric acid in the stomach, which relieves the pain and burning of acidity.",
       "apply_probe": "When someone has acidity after a heavy, spicy meal, why does an antacid like milk of magnesia give relief?",
       "revise": "Make a two-column table for acids and bases: taste, effect on litmus, ion given in water and pH range, and below it write the neutralisation reaction of hydrochloric acid with sodium hydroxide.",
       "prereqs": ["indicators", "acid_base_reactions", "ph_scale", "salts", "salt_chemicals", "crystallisation"],
       "hi": {
-        "name": "अम्ल, क्षारक और लवण (पूरा)",
+        "name": "अम्ल, क्षारक और लवण: पूरी तस्वीर",
         "explain_q": "अम्ल और क्षारक में क्या अंतर है, और जब अम्ल किसी क्षारक से अभिक्रिया करता है तो क्या बनता है?",
         "apply_probe": "भारी और मसालेदार खाना खाने के बाद किसी को पेट में अम्लता (एसिडिटी) हो जाए, तो मिल्क ऑफ़ मैग्नीशिया जैसा प्रति-अम्ल (ऐन्टैसिड) लेने से आराम क्यों मिलता है?",
         "revise": "अम्ल और क्षारक की दो कॉलम वाली तालिका बनाइए: स्वाद, लिटमस पर असर, जल में दिया जाने वाला आयन और pH का मान; उसके नीचे हाइड्रोक्लोरिक अम्ल और सोडियम हाइड्रॉक्साइड की उदासीनीकरण अभिक्रिया लिखिए।"

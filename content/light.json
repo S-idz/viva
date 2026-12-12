@@ -4,23 +4,23 @@
   "subject": "Science",
   "title": "Light: Reflection and Refraction (Class 10)",
   "root": "light",
-  "opening": "Hello! This is your science viva on light: reflection and refraction. Tap the button and speak; your answer goes when you pause. First question: what happens to light when it falls on a mirror, and when it passes through a glass lens? Explain how each one forms an image.",
+  "opening": "Hello! This is your science viva on light: reflection and refraction. Just speak after each question; your answer goes when you pause. First question: what happens to light when it falls on a mirror, and when it passes through a glass lens? Explain how each one forms an image.",
   "hi": {
     "title": "प्रकाश: परावर्तन तथा अपवर्तन (कक्षा 10)",
-    "opening": "नमस्ते! आज प्रकाश के परावर्तन तथा अपवर्तन पर आपका वाइवा है। बटन टैप कीजिए और बोलिए; आपके रुकते ही जवाब चला जाएगा। पहला सवाल: जब प्रकाश किसी दर्पण पर पड़ता है, और जब वह काँच के लेंस से होकर गुज़रता है, तो उसके साथ क्या होता है? समझाइए कि दोनों प्रतिबिंब कैसे बनाते हैं।"
+    "opening": "नमस्ते! आज प्रकाश के परावर्तन तथा अपवर्तन पर आपका वाइवा है। हर सवाल के बाद बस बोलिए; आपके रुकते ही जवाब चला जाएगा। पहला सवाल: जब प्रकाश किसी दर्पण पर पड़ता है, और जब वह काँच के लेंस से होकर गुज़रता है, तो उसके साथ क्या होता है? समझाइए कि दोनों प्रतिबिंब कैसे बनाते हैं।"
   },
   "nodes": [
     {
       "id": "light",
       "overview": true,
-      "name": "Reflection and refraction of light (overall)",
+      "name": "Reflection and refraction: the big picture",
       "explain_q": "What happens to light when it falls on a mirror, and when it passes through a glass lens? Explain how each one forms an image.",
       "core": "A mirror forms an image by reflection: light bounces back from its shiny surface, with the angle of reflection equal to the angle of incidence. A lens forms an image by refraction: light bends as it passes from air into glass and out again, because light travels at different speeds in different media. A concave mirror and a convex lens converge parallel rays to a focus and can form real images; a convex mirror and a concave lens diverge (spread out) the rays and form only virtual, erect, diminished images. For the apply question only (not needed in an explain answer): a convex lens converges the parallel rays of sunlight to its principal focus, so the Sun's energy is concentrated on one small spot and the paper heats up and burns; a plane mirror only reflects the rays, which stay parallel and spread over a patch.",
       "apply_probe": "If you hold a convex lens in sunlight over a piece of paper, the paper can catch fire, but sunlight reflected from a plane mirror only makes a bright patch on the wall. Why the difference?",
       "revise": "Draw two ray diagrams side by side: parallel rays reflecting off a concave mirror and meeting at its focus, and parallel rays passing through a convex lens and meeting at its focus; label which one is reflection and which is refraction.",
       "prereqs": ["mirror_formula", "lens_power"],
       "hi": {
-        "name": "प्रकाश का परावर्तन और अपवर्तन (पूरा)",
+        "name": "प्रकाश का परावर्तन और अपवर्तन: पूरी तस्वीर",
         "explain_q": "जब प्रकाश किसी दर्पण पर पड़ता है, और जब वह काँच के लेंस से होकर गुज़रता है, तो उसके साथ क्या होता है? समझाइए कि दोनों प्रतिबिंब कैसे बनाते हैं।",
         "apply_probe": "धूप में उत्तल लेंस को कागज़ के ऊपर पकड़ें, तो कागज़ जलने लगता है, लेकिन समतल दर्पण से परावर्तित धूप दीवार पर बस एक चमकीला धब्बा बनाती है। ऐसा क्यों?",
         "revise": "दो किरण आरेख साथ-साथ बनाइए: अवतल दर्पण से परावर्तित होकर उसके फोकस पर मिलती समांतर किरणें, और उत्तल लेंस से गुज़रकर उसके फोकस पर मिलती समांतर किरणें; हर आरेख पर लिखिए कि वहाँ परावर्तन हो रहा है या अपवर्तन।"

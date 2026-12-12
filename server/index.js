@@ -295,7 +295,7 @@ async function runTurn(req, reply, session, { text, audio, t0, ms }) {
   ms.tts = Math.round(performance.now() - t2);
   ms.total = Math.round(performance.now() - t0);
   req.log.info(
-    { ms, kind: result.kind, assessment: judgement.assessment, source: judgement.source, fallback_reason: judgement.fallback_reason, usage: judgement.usage },
+    { ms, kind: result.kind, assessment: judgement.assessment, source: judgement.source, fallback_reason: judgement.fallback_reason, usage: judgement.usage, stt_dropped: stt?.dropped ?? undefined },
     'turn',
   );
   for (const [k, v] of Object.entries(ms)) {
