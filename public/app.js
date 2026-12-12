@@ -89,7 +89,6 @@ let voices = []; // device TTS voices; declared before init() runs (a later `let
 let meter = null; // { ctx, analyser, buf, raf } for the live mic level ring
 let turnNo = 0;
 let clockTimer = null;
-const VIVA_MS = 10 * 60_000; // the track fills over the 10-minute viva
 
 init();
 
@@ -260,38 +259,95 @@ async function renderAccount() {
 const chapterTitle = (c) => c.titles?.[lang] || (lang === 'hi' && c.title_hi) || c.title;
 
 // Chapter cards drive the hidden <select>, which stays the one source of the chosen chapter.
-const SUBJECT = { electricity: 'physics', photosynthesis: 'biology', life_processes: 'biology' };
+// The start screen shows the whole NCERT Class 10 Science book, grouped by subject in book order:
+// chapters with content are buttons; the rest are marked "Coming soon" and cannot be picked.
+// Rows: [NCERT chapter number, content id, English title, Hindi title].
+const SYLLABUS = [
+  ['chemistry', [
+    [1, 'chemical_reactions', 'Chemical Reactions and Equations', 'रासायनिक अभिक्रियाएँ एवं समीकरण'],
+    [2, 'acids_bases_salts', 'Acids, Bases and Salts', 'अम्ल, क्षारक एवं लवण'],
+    [3, 'metals_nonmetals', 'Metals and Non-metals', 'धातु एवं अधातु'],
+    [4, 'carbon_compounds', 'Carbon and its Compounds', 'कार्बन एवं इसके यौगिक'],
+  ]],
+  ['biology', [
+    [5, 'life_processes', 'Life Processes', 'जैव प्रक्रम'],
+    [5, 'photosynthesis', 'Photosynthesis', 'प्रकाश संश्लेषण'],
+    [6, 'control_coordination', 'Control and Coordination', 'नियंत्रण एवं समन्वय'],
+    [7, 'reproduction', 'How do Organisms Reproduce?', 'जीव जनन कैसे करते हैं?'],
+    [8, 'heredity', 'Heredity', 'आनुवंशिकता'],
+    [13, 'our_environment', 'Our Environment', 'हमारा पर्यावरण'],
+  ]],
+  ['physics', [
+    [9, 'light', 'Light: Reflection and Refraction', 'प्रकाश: परावर्तन तथा अपवर्तन'],
+    [10, 'human_eye', 'The Human Eye and the Colourful World', 'मानव नेत्र तथा रंगबिरंगा संसार'],
+    [11, 'electricity', 'Electricity', 'विद्युत'],
+    [12, 'magnetic_effects', 'Magnetic Effects of Electric Current', 'विद्युत धारा के चुंबकीय प्रभाव'],
+  ]],
+];
+const SUBJECT = Object.fromEntries(SYLLABUS.flatMap(([subject, rows]) => rows.map((r) => [r[1], subject])));
 const ICON = {
   physics: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  chemistry: '<path d="M9 3h6M10 3v6l-5.6 9.8A1.5 1.5 0 0 0 5.7 21h12.6a1.5 1.5 0 0 0 1.3-2.2L14 9V3M7.5 15h9"/>',
   biology: '<path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15zM5 19l8-8"/>',
 };
+function chapterTile(c, no) {
+  const subject = SUBJECT[c.id] || 'biology';
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = `chapter-tile ${subject}`;
+  b.setAttribute('aria-pressed', String($('chapter').value === c.id));
+  b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[subject]}</svg><span class="ct"></span><span class="cm"></span>`;
+  b.querySelector('.ct').textContent = chapterTitle(c).replace(/\s*\(.*\)\s*$/, '');
+  b.querySelector('.cm').textContent = [no && t('chapterNo', no), c.concepts && t('concepts', c.concepts)].filter(Boolean).join(' · ');
+  // Questions not written in this language yet: the server asks them in English. Say so before the start.
+  if (c.langs && !c.langs.includes(lang)) {
+    const note = document.createElement('span');
+    note.className = 'cn';
+    note.textContent = t('qEnglish');
+    b.append(note);
+  }
+  b.onclick = () => {
+    $('chapter').value = c.id;
+    storage.set('viva.chapter', c.id);
+    renderChapters();
+  };
+  return b;
+}
+// Chapters without content yet: one compact line each, so the start button stays near the top on a phone.
+function soonList(rows) {
+  const p = document.createElement('p');
+  p.className = 'soon-list';
+  const label = document.createElement('span');
+  label.className = 'soon-label';
+  label.textContent = t('soon');
+  p.append(label, ...rows.map(([no, , en, hi]) => {
+    const chip = document.createElement('span');
+    chip.className = 'soon-chip';
+    chip.textContent = `${no}. ${lang === 'hi' ? hi : en}`;
+    return chip;
+  }));
+  return p;
+}
 function renderChapters() {
   const box = $('chapterCards');
   if (!box || !health.chapters.length) return;
-  box.replaceChildren(...health.chapters.map((c) => {
-    const subject = SUBJECT[c.id] || 'biology';
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = `chapter-tile ${subject}`;
-    b.setAttribute('aria-pressed', String($('chapter').value === c.id));
-    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[subject]}</svg><span class="ct"></span><span class="cm"></span>`;
-    const title = chapterTitle(c);
-    const inLang = Boolean(c.titles?.[lang] || (lang === 'hi' && c.title_hi)); // else the English title stands in
-    b.querySelector('.ct').textContent = title.replace(/\s*\(.*\)\s*$/, '');
-    b.querySelector('.cm').textContent = [inLang && title.match(/\(([^)]*)\)/)?.[1], c.concepts && t('concepts', c.concepts)].filter(Boolean).join(' · ');
-    // Questions not written in this language yet: the server asks them in English. Say so before the start.
-    if (c.langs && !c.langs.includes(lang)) {
-      const note = document.createElement('span');
-      note.className = 'cn';
-      note.textContent = t('qEnglish');
-      b.append(note);
-    }
-    b.onclick = () => {
-      $('chapter').value = c.id;
-      storage.set('viva.chapter', c.id);
-      renderChapters();
-    };
-    return b;
+  const ready = new Map(health.chapters.map((c) => [c.id, c]));
+  const listed = new Set(Object.keys(SUBJECT));
+  box.replaceChildren(...SYLLABUS.map(([subject, rows]) => {
+    const group = document.createElement('section');
+    group.className = 'subject';
+    const head = document.createElement('h3');
+    head.className = `subject-head ${subject}`;
+    head.textContent = t(subject);
+    const grid = document.createElement('div');
+    grid.className = 'subject-grid';
+    const tiles = rows.filter(([, id]) => ready.has(id)).map(([no, id]) => chapterTile(ready.get(id), no));
+    // A chapter file the book list does not name yet still shows, under its subject (biology if unknown).
+    for (const c of health.chapters) if (!listed.has(c.id) && (SUBJECT[c.id] || 'biology') === subject) tiles.push(chapterTile(c));
+    grid.replaceChildren(...tiles);
+    const soon = rows.filter(([, id]) => !ready.has(id));
+    group.append(head, ...(tiles.length ? [grid] : []), ...(soon.length ? [soonList(soon)] : []));
+    return group;
   }));
 }
 
@@ -447,6 +503,7 @@ async function begin() {
   keepAwake();
   show('room');
   startClock();
+  setProgress(session.progress);
   showMove(null);
   trail = [];
   trackPath(session.node, session.nodeName, 0);
@@ -520,13 +577,20 @@ function meterStop() {
   $('talk').style.setProperty('--lvl', '0');
 }
 
+// The track shows how far the viva is, by answers (not minutes): the server sends { answers, max, done }.
+// The length depends on the student's answers, so a clock-based bar ran out before slower vivas ended.
+function setProgress(p) {
+  if (!p) return;
+  const pct = p.done ? 100 : Math.min(100, (p.answers / Math.max(1, p.max)) * 100);
+  $('trackFill').style.width = `${pct}%`;
+}
+
 function startClock() {
   const t0 = Date.now();
   const draw = () => {
     const ms = Date.now() - t0;
     const s = Math.floor(ms / 1000);
     $('clock').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-    $('trackFill').style.width = `${Math.min(100, (ms / VIVA_MS) * 100)}%`;
   };
   draw();
   clockTimer = setInterval(draw, 1000);
@@ -654,6 +718,7 @@ async function sendTurn({ blob, text }) {
     const ms = data.ms || {};
     $('timing').textContent = `stt ${ms.stt ?? '-'} · judge ${ms.judge ?? '-'} · server ${ms.total ?? '-'} ms`;
     showMove(data.move, data.nodeName);
+    setProgress(data.progress);
     if (data.done) {
       // The result shows at once; the closing line keeps playing over it instead of ~30 s of waiting.
       showResult(data.report, data.say);

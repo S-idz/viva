@@ -95,7 +95,16 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px s
 .steps small { display: block; color: var(--muted); font-size: 14px; }
 
 .chapter-pick { display: flex; flex-direction: column; gap: 10px; }
-.chapter-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.chapter-cards { display: flex; flex-direction: column; gap: 14px; }
+.subject { display: flex; flex-direction: column; gap: 8px; }
+.subject-head { --tone: var(--solid); margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--tone); }
+.subject-head.physics { --tone: #2563eb; }
+.subject-head.chemistry, .chapter-tile.chemistry { --tone: #c2410c; }
+@media (prefers-color-scheme: dark) { .subject-head.physics { --tone: #60a5fa; } .subject-head.chemistry, .chapter-tile.chemistry { --tone: #fb923c; } }
+.subject-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.soon-list { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; font-size: 12.5px; color: var(--muted); }
+.soon-label { font-weight: 700; }
+.soon-chip { padding: 3px 9px; border: 1px dashed var(--line); border-radius: 999px; }
 .chapter-tile { --tone: var(--solid); display: grid; grid-template-columns: 36px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 10px; align-items: center; text-align: left; min-height: 72px; padding: 12px; border-radius: 16px; border: 2px solid var(--line); background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
 .chapter-tile.physics { --tone: #2563eb; }
 @media (prefers-color-scheme: dark) { .chapter-tile.physics { --tone: #60a5fa; } }

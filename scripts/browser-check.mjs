@@ -80,7 +80,7 @@ const waitFor = async (expr, ms, label) => {
   }
   throw new Error(`timeout waiting for ${label}`);
 };
-const center = async (sel) => evaluate(`(() => { const r = document.querySelector('${sel}').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
+const center = async (sel) => evaluate(`(() => { const el = document.querySelector('${sel}'); el.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = el.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
 const mouse = (type, { x, y }) => send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1, pointerType: 'mouse' });
 
 try {
@@ -114,16 +114,20 @@ try {
   }
 
   // One tap to talk: tap once, speak (the WAV loops as mic input: speech, then a pause), and the
-  // answer is sent on its own after the pause. Without a WAV the test tone never counts as speech,
-  // so the clip is dropped after the no-speech timeout and nothing is sent.
+  // answer is sent on its own after the pause. Without a WAV, Chrome's test tone is a steady sound that
+  // the detector hears as speech, so a second tap sends it early (the read-back path follows).
   const talk = await center('#talk');
   await mouse('mousePressed', talk);
   await mouse('mouseReleased', talk);
   log('recording after one tap:', await evaluate(`document.getElementById('talk').classList.contains('rec')`));
   if (!wav) {
-    await waitFor(`!document.getElementById('talk').classList.contains('rec')`, 15_000, 'no-speech timeout');
-    log('no speech: status says', JSON.stringify(await evaluate(`document.getElementById('status').textContent`)));
-    log('nothing sent (no transcript):', await evaluate(`document.getElementById('heard').textContent === ''`));
+    await sleep(1500);
+    await mouse('mousePressed', talk);
+    await mouse('mouseReleased', talk);
+    await waitFor(`!document.getElementById('talk').classList.contains('rec')`, 5_000, 'second tap sends early');
+    const t = await waitFor(`document.getElementById('heard').textContent.length > 0`, 30_000, 'turn after the second tap');
+    log(`second tap sent the clip; reply after ${t} ms; examiner:`, (await evaluate(`document.getElementById('say').textContent`)).slice(0, 80));
+    log('progress bar width:', await evaluate(`document.getElementById('trackFill').style.width`));
     throw Object.assign(new Error('done'), { demoDone: true });
   }
   const stopped = await waitFor(`!document.getElementById('talk').classList.contains('rec')`, 30_000, 'auto-send after the pause');
@@ -132,6 +136,7 @@ try {
   log(`transcript after ${t} ms:`, JSON.stringify(await evaluate(`document.getElementById('heard').textContent`)));
   log('examiner next:', (await evaluate(`document.getElementById('say').textContent`)).slice(0, 90));
   log('node/phase:', await evaluate(`document.getElementById('nodeName').textContent + ' / ' + document.getElementById('phase').textContent`));
+  log('progress bar width:', await evaluate(`document.getElementById('trackFill').style.width`));
   log('timing line hidden (no ?debug):', await evaluate(`document.getElementById('timing').hidden`));
   await shot('3-after-turn.png');
   const voices = await evaluate(`speechSynthesis.getVoices().map(v => v.lang).filter(l => /^(hi|en-IN)/.test(l)).join(',') || '(none in headless)'`);
