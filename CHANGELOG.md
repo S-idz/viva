@@ -22,7 +22,7 @@ The finale build, on branch `stage-ui`; `stage` is the frozen fallback (hold to 
 - The progress bar fills by answers and ends at the chapter's likely length (two per concept, at most 18). A viva still ends at 18 answers or when the route runs out. No time promise on screen.
 - The judge marks a wrong answer on the topic as `missing`, never `off_topic`. Judge eval, 12 Dec 2026: Groq 36/40, keyword fallback 33/40.
 
-## [Unreleased]
+## stage build (11–12 Dec 2026, before the stage-ui changes above)
 
 ### Added
 
