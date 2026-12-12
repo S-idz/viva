@@ -133,7 +133,9 @@ export function step(chapter, state, judgement) {
     s.final = finalOf(s);
     state.order.push(id);
     const n = node(chapter, id);
-    if (s.final === 'solid') {
+    // An overview concept's prerequisites are the sections it summarises, not ideas it is built on:
+    // a solid overview does not mark them known, the viva moves on to ask them.
+    if (s.final === 'solid' && !n.overview) {
       markAssumed(chapter, state, n);
     } else {
       const todo = n.prereqs.filter((p) => !state.status[p]);
@@ -141,7 +143,7 @@ export function step(chapter, state, judgement) {
         state.stack.push(id);
         state.pending[id] = todo;
         for (const p of todo) state.depth[p] = (state.depth[id] ?? 0) + 1;
-        transition = 'descend';
+        transition = s.final === 'solid' ? '' : 'descend';
       }
     }
     const next = popNext(state);

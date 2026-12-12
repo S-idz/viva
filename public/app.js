@@ -29,6 +29,7 @@ const STR = {
     typedPh: 'Demo mode: type your answer', send: 'Send',
     listening: 'Listening', thinking: 'Checking your answer', speaking: 'Listen to the question…',
     yourTurn: 'Your turn. Hold the button and speak.',
+    yourTurnTyped: 'Your turn. Type your answer and press Send.',
     tooShort: 'That was too short. Keep holding the button while you speak.',
     nudge: 'Take your time. It is fine to say "I don’t know".',
     nothingHeard: '(nothing heard)',
@@ -42,6 +43,10 @@ const STR = {
     sendFail: 'Your answer was not sent.', tryAgain: 'Please try again.',
     tooMany: 'Too many requests right now. Wait a few seconds and try again.',
     serverBusy: 'The server is busy or waking up. Wait a few seconds and try again.',
+    notHeard: 'We could not make out the recording. Please speak again.',
+    demoTyped: 'Demo mode: type your answers.',
+    demoKeywords: 'Demo mode: answers are scored by keywords, not by the AI examiner.',
+    demoBoth: 'Demo mode: type your answers; they are scored by keywords, not by the AI examiner.',
     needHttps: 'The microphone needs a secure (https://) link. Open the https link to speak; for now, type your answers.',
     noRecorder: 'This browser cannot record audio. Type your answers, or open the link in Chrome.',
     back: '← Back', secondsLeft: (n) => `${n} s left: finish your sentence`,
@@ -87,6 +92,7 @@ const STR = {
     typedPh: 'डेमो मोड: जवाब टाइप कीजिए', send: 'भेजें',
     listening: 'सुना जा रहा है', thinking: 'जवाब जाँचा जा रहा है', speaking: 'सवाल सुनिए…',
     yourTurn: 'अब आपकी बारी। बटन दबाकर रखिए और बोलिए।',
+    yourTurnTyped: 'अब आपकी बारी। जवाब टाइप कीजिए और भेजें दबाइए।',
     tooShort: 'यह बहुत छोटा था। बोलते समय बटन दबाए रखिए।',
     nudge: 'आराम से सोचिए। "पता नहीं" कहना भी ठीक है।',
     nothingHeard: '(कुछ सुनाई नहीं दिया)',
@@ -100,6 +106,10 @@ const STR = {
     sendFail: 'आपका जवाब नहीं भेजा जा सका।', tryAgain: 'कृपया फिर से कोशिश कीजिए।',
     tooMany: 'अभी बहुत ज़्यादा अनुरोध आ रहे हैं। कुछ सेकंड रुककर फिर से कोशिश कीजिए।',
     serverBusy: 'सर्वर अभी व्यस्त है या शुरू हो रहा है। कुछ सेकंड रुककर फिर से कोशिश कीजिए।',
+    notHeard: 'रिकॉर्डिंग साफ़ समझ नहीं आई। कृपया फिर से बोलिए।',
+    demoTyped: 'डेमो मोड: जवाब टाइप कीजिए।',
+    demoKeywords: 'डेमो मोड: जवाब AI परीक्षक के बजाय कीवर्ड से जाँचे जाते हैं।',
+    demoBoth: 'डेमो मोड: जवाब टाइप कीजिए; उन्हें AI परीक्षक के बजाय कीवर्ड से जाँचा जाता है।',
     needHttps: 'माइक के लिए सुरक्षित (https://) लिंक चाहिए। बोलने के लिए https लिंक खोलिए; तब तक जवाब टाइप कर सकते हैं।',
     noRecorder: 'यह ब्राउज़र आवाज़ रिकॉर्ड नहीं कर सकता। जवाब टाइप कीजिए, या लिंक क्रोम में खोलिए।',
     back: '← वापस', secondsLeft: (n) => `${n} सेकंड बाकी: अपनी बात पूरी कीजिए`,
@@ -154,7 +164,11 @@ function applyLang(next) {
     $('heatmap').hidden = true;
     renderAccount();
   }
+  if (demoBanner) banner(demoText(), true);
 }
+
+// Which keys are missing, in words a student can read (the key names are in the README and server log).
+const demoText = () => t(!health.keys.stt && !health.keys.judge ? 'demoBoth' : health.keys.stt ? 'demoKeywords' : 'demoTyped');
 
 // "Viva" is the English word (वाइवा); Hindi voices otherwise say "विवाह" (marriage).
 const forSpeech = (text) => String(text).replace(/\bviva\b/gi, lang === 'hi' ? 'वाइवा' : 'vaiva');
@@ -163,6 +177,7 @@ const player = $('player');
 let health = { keys: {}, chapters: [] };
 let session = null;
 let me = { role: null }; // the signed-in account (declared here: applyLang() reads it at start-up)
+let demoBanner = false; // the keyless demo-mode banner is showing (applyLang() re-renders it)
 let stream = null;
 let recorder = null;
 let chunks = [];
@@ -218,9 +233,7 @@ async function init() {
   $('begin').disabled = false; // enabled only once the chapter list has loaded
   setupAccount();
   const k = health.keys;
-  if (!k.stt || !k.judge) {
-    banner(`Key not set: ${k.stt ? '' : 'speech-to-text (GROQ_API_KEY), so answers are typed. '}${k.judge ? '' : 'Judge (GROQ_API_KEY), so demo mode scores answers by keywords.'}`);
-  }
+  if (!k.stt || !k.judge) banner(demoText(), true);
 }
 
 // fetch + JSON with a readable error for any failure (network, HTML error page from a proxy, 4xx/5xx).
@@ -247,6 +260,14 @@ function friendly(err) {
   if (err.status === 429) return t('tooMany');
   if (err.status >= 500) return t('serverBusy');
   return t('tryAgain');
+}
+
+// A failed turn: whether the answer reached the server, and what the student can do about it.
+function turnError(err) {
+  if (err.status === 502 && /speech/i.test(err.message)) return t('notHeard'); // the clip arrived; it could not be made out
+  if (err.status === 404 || (err.status === 409 && /finished/.test(err.message))) return t('noServer'); // session gone: only a reload helps
+  if (!err.status || err.status === 429 || err.status === 503) return `${t('sendFail')} ${friendly(err)}`;
+  return friendly(err);
 }
 
 // ---- accounts (shown only when the server has the AI service) ----
@@ -432,7 +453,8 @@ async function learn(rep) {
   }
 }
 
-function banner(msg) {
+function banner(msg, demo = false) {
+  demoBanner = demo;
   $('banner').textContent = msg;
   $('banner').hidden = false;
 }
@@ -652,7 +674,7 @@ async function sendTurn({ blob, text }) {
   } catch (err) {
     releasedAt = 0;
     if (err.status === 409 && /in progress/.test(err.message)) return; // the first request is still running
-    status(`${t('sendFail')} ${friendly(err)}`);
+    status(turnError(err));
     busy = false;
     $('talk').disabled = false;
   }
@@ -706,7 +728,7 @@ function examinerSays(text, audioB64, node, onEnd) {
       status('');
       onEnd();
     } else {
-      status(t('yourTurn'));
+      status(t($('talk').hidden ? 'yourTurnTyped' : 'yourTurn'));
       armNudge();
     }
   };

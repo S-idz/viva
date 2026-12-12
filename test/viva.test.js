@@ -299,3 +299,38 @@ test('uncertain verdict (two judges disagree) probes instead of descending, then
   assert.deepEqual(state.cur, { id: 'photosynthesis', phase: 'explain' }); // still on the same question
   assert.equal(step(chapter, state, unsure).kind, 'next'); // retry budget spent: the verdict stands
 });
+
+test('a solid overview concept does not mark its sections known: the viva moves on to ask them', () => {
+  const ch = mk('ov', [['root', ['a', 'b']], ['a', ['a1']], ['a1', []], ['b', []]]);
+  ch.nodes[0].overview = true;
+  const state = newState(ch);
+  step(ch, state, j('solid'));
+  const r = step(ch, state, j('solid'));
+  assert.equal(r.transition, 'sibling', 'moving on, not going back');
+  assert.deepEqual(state.cur, { id: 'a', phase: 'explain' });
+  const { asked } = drive(ch, j('solid'));
+  assert.deepEqual(asked, ['root/explain', 'root/apply', 'a/explain', 'a/apply', 'b/explain', 'b/apply']);
+  // A concept that is not an overview still marks what it is built on as known.
+  const { state: done } = drive(ch, j('solid'));
+  assert.equal(done.status.a1.final, 'assumed');
+  // A weak overview still goes back.
+  const weak = newState(ch);
+  assert.equal(step(ch, weak, j('missing')).transition, 'descend');
+});
+
+test('Life Processes: two good answers on the opening do not report the whole chapter as known', () => {
+  const lp = JSON.parse(readFileSync(new URL('../content/life_processes.json', import.meta.url)));
+  validateChapter(lp);
+  const state = newState(lp);
+  step(lp, state, j('solid'));
+  assert.equal(step(lp, state, j('solid')).kind, 'next');
+  const { state: end, asked } = drive(lp, j('solid'));
+  assert.equal(end.done, true);
+  assert.ok(asked.length <= MAX_ANSWERS, `${asked.length} answers`);
+  for (const section of lp.nodes[0].prereqs) assert.equal(end.status[section].final, 'solid', section);
+  // Every concept is reachable from the root.
+  const seen = new Set();
+  const walk = (id) => { if (seen.has(id)) return; seen.add(id); for (const p of lp.nodes.find((n) => n.id === id).prereqs) walk(p); };
+  walk(lp.root);
+  assert.equal(seen.size, lp.nodes.length);
+});

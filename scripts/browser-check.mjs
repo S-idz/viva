@@ -32,7 +32,7 @@ const problems = [];
 const log = (...a) => console.log(...a);
 
 async function targets() {
-  for (let i = 0; i < 50; i++) {
+  for (let i = 0; i < 150; i++) { // up to 30 s: Chrome can start slowly on CI runners
     try {
       const list = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
       const page = list.find((t) => t.type === 'page');
