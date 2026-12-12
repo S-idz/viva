@@ -303,7 +303,7 @@ select, input {
   .screen.start {
     max-width: 1160px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     column-gap: 64px; row-gap: 20px; align-content: start;
-    grid-template-areas: "brand brand" "hero pick" "hero begin" "hero account" "how how" "fine fine";
+    grid-template-areas: "brand brand" "note note" "hero pick" "hero begin" "hero account" "how how" "fine fine";
   }
   .start > .brand { grid-area: brand; }
   .start > .hero { grid-area: hero; padding-top: 16px; }
@@ -312,6 +312,7 @@ select, input {
   .start > #account { grid-area: account; }
   .start > .how { grid-area: how; }
   .start > .fine { grid-area: fine; }
+  .start > .draft-note { grid-area: note; }
   .hero h1 { font-size: 56px; }
   .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .screen.room { max-width: 860px; }
@@ -344,3 +345,5 @@ select, input {
 }
 .chapter-tile .cn { grid-column: 2; font-size: 12.5px; line-height: 1.35; margin-top: 4px; color: #8a5300; }
 @media (prefers-color-scheme: dark) { .chapter-tile .cn { color: var(--shaky); } }
+/* Tamil, Malayalam, Telugu and Kannada words run long: a smaller headline keeps it to a few lines */
+:lang(ta) .hero h1, :lang(ml) .hero h1, :lang(te) .hero h1, :lang(kn) .hero h1 { font-size: clamp(26px, 7vw, 44px); }
