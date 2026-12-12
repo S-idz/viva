@@ -4,6 +4,7 @@
 
 - **0.1.0 (30 Nov 2026):** spoken viva in English and Hindi, prerequisite descent to the stuck point, two scores, spoken debrief, demo mode without keys. Photosynthesis and Electricity.
 - **0.2.0 (10 Dec 2026):** misconception diagnosis for Electricity, teacher heatmap with one-tap labels, accounts with Row Level Security, grounded lessons, evals for judge, retrieval and diagnosis. See the [changelog](../../CHANGELOG.md).
+- **Unreleased (12 Dec 2026, `stage-ui`):** 9 live chapters and topics of NCERT Class 10 Science (79 concepts, English and Hindi), voice input that sends on a pause, a noise filter, an English screen with an English or Hindi examiner voice.
 
 ## Next
 

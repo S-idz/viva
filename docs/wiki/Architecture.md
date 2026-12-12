@@ -31,12 +31,12 @@ One container: Node 22.13+ (the image uses Node 24), Fastify 5 and the built-in 
 ## A turn
 
 ```
-phone: hold to talk (MediaRecorder webm/opus or mp4, <= 28 s)
+phone: mic opens after each question; a pause sends (MediaRecorder webm/opus or mp4, <= 28 s)
   -> POST /api/turn (multipart)
-  -> STT: Sarvam saaras:v4 (codemix) if SARVAM_API_KEY, else Groq whisper-large-v3
+  -> STT: Sarvam saaras:v4 (codemix) if SARVAM_API_KEY, else Groq whisper-large-v3; noise and silence dropped
   -> judge: Claude Haiku 5.5 if ANTHROPIC_API_KEY, else Groq gpt-oss-120b, else keyword fallback
   -> engine (viva.js): apply probe / go back to a prerequisite / next sibling / read-back / finish
-  -> voice: Sarvam bulbul:v4-flash mp3 if SARVAM_API_KEY, else the phone's speechSynthesis
+  -> voice: ElevenLabs mp3 if ELEVENLABS_API_KEY, else Sarvam bulbul:v4-flash mp3 if SARVAM_API_KEY, else the phone's speechSynthesis
   -> response: transcript, judgement, next line, audio (optional), timings
 ```
 

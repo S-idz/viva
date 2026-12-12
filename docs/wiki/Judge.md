@@ -21,6 +21,8 @@
 
 The transcript may be in Devanagari, Latin script or both. The judge judges meaning, not script.
 
+A wrong answer on the question's topic is `missing`, never `off_topic`. `off_topic` is only for an answer about something unrelated.
+
 ## Prompt size and rate limits (measured 29 Nov, real Groq key)
 
 | | Prompt tokens per turn | Result |
@@ -50,6 +52,8 @@ The transcript may be in Devanagari, Latin script or both. The judge judges mean
 | Current rubric (kept) | **36/40 (90%)** | 90.5% | 843 | 961 ms |
 | Rewritten rubric with a code-mix glossary (rejected) | 36/40 (90%) | 85.7% | 946 | 921 ms |
 | Keyword judge, before → after tuning | 37.5% → **77.5%** | 62% → 95% | 0 | ~0 |
+
+**Re-run, 12 Dec 2026:** Groq 36/40, keyword fallback 33/40.
 
 - The keyword judge was tuned on this same set, so expect lower accuracy on new answers.
 - Both model versions still miss two cases: "white part gets no sunlight" is marked solid (should be missing or shaky), and confusing diffusion with water transport is marked shaky (should be missing).

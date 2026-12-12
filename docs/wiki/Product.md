@@ -2,11 +2,11 @@
 
 ## One line
 
-Viva is a 10-minute **spoken** science viva for Class 9–10 students, in Hindi, English or Hinglish. It finds the exact concept where understanding stops.
+Viva is a **spoken** science viva for Class 10 students (NCERT Science), in Hindi, English or Hinglish. It finds the exact concept where understanding stops.
 
 ## What it replaces
 
-Today a Class 10 student revises by writing practice answers that nobody checks, tapping through MCQ apps, or reading answers aloud to a tutor who has no time to probe. Viva replaces all three with ten minutes of speaking.
+Today a Class 10 student revises by writing practice answers that nobody checks, tapping through MCQ apps, or reading answers aloud to a tutor who has no time to probe. Viva replaces all three with a short spoken viva.
 
 How often: every chapter, every week, for 3.72 crore Class 9–10 students (UDISE+ 2024-25), with board exams in Feb–Mar.
 
@@ -53,7 +53,7 @@ Nobody combines a spoken open explanation, prerequisite descent, Indian code-mix
 
 ## First release scope (Round 2)
 
-> Record of the 30 Nov submission. Since then: Life Processes, adult-held accounts with class codes, the Electricity wrong-ideas diagnosis, the teacher heatmap and 2-minute lessons.
+> Record of the 30 Nov submission. Since then: 9 live chapters and topics of NCERT Class 10 Science (79 concepts, English and Hindi), voice input that sends on a pause, and, with the optional AI service, adult-held accounts with class codes, the Electricity wrong-ideas diagnosis, the teacher heatmap and 2-minute lessons.
 
 | In the first release | Not in the first release |
 |---|---|

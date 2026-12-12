@@ -3,6 +3,7 @@
 ## Repo
 
 - One folder, one long-lived branch: **`main`** on `github.com/S-idz/viva`.
+- For the finale (13 Dec 2026): `stage-ui` is the finale build and `stage` the frozen fallback. Neither is pushed yet.
 - Short branches (`feat/…`, `fix/…`, `content/…`, `docs/…`) for anything bigger than a small fix. Open a PR; CI must pass.
 - Commit small and often, with an imperative subject. Record user-facing changes in [CHANGELOG.md](../../CHANGELOG.md).
 - Releases: bump the version in `package.json` and `ai/pyproject.toml`, move the changelog's *Unreleased* entries under the new version, tag `vX.Y.Z` and publish a GitHub Release.

@@ -2,6 +2,26 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## Unreleased (12 Dec 2026)
+
+The finale build, on branch `stage-ui`; `stage` is the frozen fallback (hold to talk, 3 chapters). Not pushed yet.
+
+### Added
+
+- Six more NCERT Class 10 Science chapters: Chemical Reactions and Equations, Acids, Bases and Salts, Metals and Non-metals, Control and Coordination, Light: Reflection and Refraction, and Magnetic Effects of Electric Current. 9 chapters and topics are live, 79 concepts, all in English and Hindi.
+- The start screen shows the whole Class 10 Science book by subject (Chemistry, Biology, Physics, in book order). Live chapters are cards with "Chapter N" (Photosynthesis: "Part of Chapter 5"); chapters 4, 7, 8, 10 and 13 are "Coming soon" chips. It opens on Photosynthesis, and the Start button stays in view.
+- Noise filter. The phone sends a clip only after at least 0.4 s of voice. The server drops Whisper segments marked as likely silence, clips that are only a phrase Whisper invents from silence ("Thank you.", "Thanks for watching", "धन्यवाद"), and transcripts with no letter or digit. Drops are logged as `stt_dropped`, and an empty transcript asks the student to say it again.
+- `npm run load`: a keyless load test with classes of 40 students.
+
+### Changed
+
+- Voice input is built in, with no setting. The mic opens by itself after each question is spoken, and a pause sends the answer (about 1.8 s of quiet after at least 0.4 s of speech). A tap sends early, or reopens the mic. After 20 s with no speech the mic closes and nothing is sent. The hands-free checkbox and hold to talk are gone.
+- The screen is always in English. The language picker is now "Voice" (English or Hindi) and sets what the examiner says: the spoken lines, their captions and the voice. Concept names and the report are shown in English.
+- New on-screen labels: "In your own words" and "Real-life question" for the two phases; "FOLLOW-UP · real-life question", "BACK TO BASICS → …", "NEXT → …", "CHECKING A COMMON MIX-UP", "DID I HEAR THAT RIGHT?" and "REVISE FIRST · …" for the examiner's moves. They replace the labels added earlier.
+- Overview concepts are named "<topic>: the big picture" instead of "(overall)".
+- The progress bar fills by answers and ends at the chapter's likely length (two per concept, at most 18). A viva still ends at 18 answers or when the route runs out. No time promise on screen.
+- The judge marks a wrong answer on the topic as `missing`, never `off_topic`. Judge eval, 12 Dec 2026: Groq 36/40, keyword fallback 33/40.
+
 ## [Unreleased]
 
 ### Added

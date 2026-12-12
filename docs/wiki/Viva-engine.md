@@ -26,7 +26,7 @@ For the current concept the engine asks **explain**, then **apply**. The judge r
 | `shaky` | Partly right |
 | `missing` | Wrong, or the key idea is absent |
 | `dont_know` | The student says they don't know ("pata nahi") |
-| `off_topic` | Answers something else |
+| `off_topic` | Answers something else. A wrong answer on the topic is `missing`, never `off_topic` |
 | `unclear` | Probably misheard (recognition error) |
 
 | Judgement | Engine move |
@@ -38,7 +38,7 @@ For the current concept the engine asks **explain**, then **apply**. The judge r
 | `off_topic` | **Redirect** to the question |
 
 - At most `MAX_RETRIES = 2` read-backs or redirects per question; after that it counts as missing.
-- At most `MAX_ANSWERS = 18` answers per session, which keeps it to about 10 minutes.
+- At most `MAX_ANSWERS = 18` answers per session; a viva also ends when the route runs out. The progress bar fills by answers and ends at min(18, 2 × the chapter's concepts).
 - A strong student (solid on the root's explain and apply) finishes early. The prerequisites are assumed.
 
 ## Report

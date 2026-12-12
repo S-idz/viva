@@ -5,11 +5,25 @@
 ![Python](https://img.shields.io/badge/python-%E2%89%A53.11-3776AB?logo=python&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**A spoken science viva for Indian Class 9–10 students that finds the exact wrong idea behind an answer.**
+**A spoken science viva for Indian Class 10 students that traces a weak answer back to the basic idea behind it.**
 
-AI tutors answer students' questions. Viva has the student explain a concept aloud, in English, Hindi or a mix, and examines it. When an answer breaks, Viva walks back through the prerequisites to the point where understanding stops, names the misconception ("you think current gets used up in the bulb"), quotes the student's own words as evidence, and gives the fix. Teachers see which wrong ideas their class holds.
+AI tutors answer students' questions. Viva has the student explain a concept aloud, in English, Hindi or a mix, and examines it. When an answer breaks, Viva walks back through the prerequisites to the point where understanding stops. With the optional AI service, it also names the misconception ("you think current gets used up in the bulb"), quotes the student's own words as evidence, and gives the fix, and teachers see which wrong ideas their class holds.
 
-Covers three NCERT Class 10 topics: Photosynthesis, the full Life Processes chapter (20 concepts: nutrition, respiration, transportation, excretion) and Electricity.
+Covers NCERT Class 10 Science (rationalised): 9 live chapters and topics, 79 concepts, each in English and Hindi.
+
+| Ch | Chapter | Concepts |
+|---|---|---|
+| 1 | Chemical Reactions and Equations | 8 |
+| 2 | Acids, Bases and Salts | 8 |
+| 3 | Metals and Non-metals | 7 |
+| 5 | Life Processes (nutrition, respiration, transportation, excretion) | 20 |
+| 5 | Photosynthesis (a topic inside Chapter 5) | 7 |
+| 6 | Control and Coordination | 8 |
+| 9 | Light: Reflection and Refraction | 7 |
+| 11 | Electricity | 7 |
+| 12 | Magnetic Effects of Electric Current | 7 |
+
+So 8 of the book's 13 chapters have content. The start screen shows the other 5 (4, 7, 8, 10, 13) as "Coming soon".
 
 ## Contents
 
@@ -25,14 +39,17 @@ Covers three NCERT Class 10 topics: Photosynthesis, the full Life Processes chap
 
 ## Features
 
-- **Spoken, bilingual viva.** The student picks English or हिंदी; the screen, the examiner's voice and the debrief follow. Answers can be in English, Hindi or Hinglish.
+- **Spoken, bilingual viva.** The screen is in English. The "Voice" picker sets what the examiner says, in English or Hindi: the spoken lines, their captions and the voice. Answers can be in English, Hindi or Hinglish.
+- **Just speak.** The mic opens by itself after each question is spoken, and a pause sends the answer. A tap sends early, or reopens the mic.
 - **Finds the stuck point.** The examiner asks the student to explain each concept, then to apply it. A weak answer sends it down to the prerequisites until it finds where understanding stops.
-- **Names the misconception.** For chapters with a misconception bank, Viva identifies the specific wrong idea, asks one authored question that separates it from the right idea, and confirms or clears it.
-- **Report and debrief.** Two scores (understanding, own words), the stuck point, each confirmed wrong idea with the student's words and its fix, read aloud.
-- **Grounded lessons.** A signed-in student gets a 2-minute lesson on the stuck concept, written only from our notes and citing them.
-- **Teacher view.** A class heatmap of misconceptions, with one-tap agree/disagree on every diagnosis.
-- **Accounts without a child's email.** A teacher or parent holds the account; students join with a class code, nickname and PIN.
+- **Names the misconception** (needs the AI service). For chapters with a misconception bank (Electricity only), Viva identifies the specific wrong idea, asks one authored question that separates it from the right idea, and confirms or clears it.
+- **Report and debrief.** Two scores (understanding, own words), the stuck point and, with the AI service, each confirmed wrong idea with the student's words and its fix, read aloud.
+- **Grounded lessons** (needs the AI service). A signed-in student gets a 2-minute lesson on the stuck concept, written only from our notes and citing them.
+- **Teacher view** (needs the AI service). A class heatmap of misconceptions, with one-tap agree/disagree on every diagnosis.
+- **Accounts without a child's email** (needs the AI service). A teacher or parent holds the account; students join with a class code, nickname and PIN.
 - **Runs with no keys.** Without an `.env`, answers are typed and a keyword fallback scores them (demo mode).
+
+The features marked "needs the AI service" run only with the Python AI service and Supabase (`AI_URL` set). They are not part of the standalone app used in the finale demo.
 
 ## How it works
 
@@ -61,12 +78,12 @@ flowchart LR
   K --> S
   M[(Session memory<br/>path, verdicts, last 2 turns)] <--> J
   M <--> P
-  P -->|stuck point found or time up| R([Report: scores, stuck point, wrong ideas, spoken debrief])
+  P -->|stuck point found or answer limit reached| R([Report: scores, stuck point, wrong ideas, spoken debrief])
 ```
 
 | Step | What it does | Guardrail |
 |---|---|---|
-| Hear | Sarvam saaras:v4 (code-mix) if set, else Groq Whisper | 28 s clip cap; a likely mishear triggers a read-back ("I heard: … Could you say that again?") instead of a wrong judgement |
+| Hear | Sarvam saaras:v4 (code-mix) if set, else Groq Whisper | 28 s clip cap; noise and silence are dropped, not judged (see [Speech](docs/wiki/Speech.md)); a likely mishear triggers a read-back ("I heard: … Could you say that again?") instead of a wrong judgement |
 | Judge | Returns `solid / shaky / missing / don't know / off-topic / unclear` plus an own-words score | Output schema validated; time budget; keyword fallback on timeout or no key |
 | Plan | Next action: apply probe, descend to a prerequisite, next sibling, misconception probe, or finish | Pure function of state; scripted tests for each path |
 | Speak | Reads the next line aloud | Falls back to the phone's own voice; captions always on screen |
@@ -155,11 +172,12 @@ Full tables: `ai/eval/retrieval.md`, `ai/eval/judge.md`. Test questions and answ
 
 | Metric | Value |
 |---|---|
-| Server time per spoken turn, p50 (Groq Whisper + Groq judge, 29 Nov) | ≈ 2.1 s (speech-to-text ≈ 1.4 s, judge ≈ 0.7 s) |
-| Mic release → examiner voice, phone, p50 | _to measure_ (`node scripts/stats.mjs` or `GET /api/stats`, kind `phone_release_to_voice`) |
-| Judge agreement with hand labels, 40-answer eval (Groq gpt-oss-120b) | 90% (keyword fallback: 77.5%) |
+| Server time per spoken turn (Groq Whisper + Groq judge, laptop, 12 Dec 2026) | ≈ 1.5 s (speech-to-text ≈ 0.55 s, judge ≈ 0.85 s, voice 0.1–0.75 s) |
+| Mic closes → examiner voice, phone, p50 | _to measure_ (`node scripts/stats.mjs` or `GET /api/stats`, kind `phone_release_to_voice`) |
+| Judge agreement with hand labels, 40-answer eval (Groq gpt-oss-120b, 12 Dec 2026) | 36/40 (keyword fallback: 33/40) |
+| Keyless load, 18 turns per viva (`npm run load`, 12 Dec 2026) | 40 students: p50 28 ms per turn; 120 students: p50 89 ms per turn; 0 errors |
 | Judge prompt size per turn | ≈ 930 tokens (Groq free plan: 8,000 tokens/min) |
-| Cost per 10-minute session | ₹0 on the Groq free plan; ≈ ₹12 with Sarvam speech + Claude judge (speech is 95% of it) |
+| Cost per session (a full 18-answer session, roughly 10 minutes) | ₹0 on the Groq free plan; ≈ ₹12 with Sarvam speech + Claude judge (speech is 95% of it) |
 
 ## Testing
 
@@ -167,9 +185,12 @@ Full tables: `ai/eval/retrieval.md`, `ai/eval/judge.md`. Test questions and answ
 npm install
 npm run db:init                   # create the local SQLite schema; node scripts/init-db.mjs --reset wipes it first
 npm test                          # Node unit and route tests; no keys or network
+npm run lint                      # ESLint
+npm run budget                    # phone client size budget
 npm run smoke                     # full HTTP loop against a running server, typed answers
 node scripts/browser-check.mjs    # headless Chrome on a phone viewport: start screen, a turn, no console/CSP errors
 npm run eval:judge                # judge vs 40 hand-labelled answers (needs GROQ_API_KEY)
+npm run load                      # keyless load test: classes of 40 students against a running server
 
 cd ai
 uv run ruff check .               # lint
@@ -180,6 +201,8 @@ npm run e2e:diagnosis             # live end-to-end: misconception probe, report
 ```
 
 CI runs the Node tests on Node 22.13 and 24, a Docker build with HTTP smoke and headless-browser checks, Python lint and tests, the RLS integration tests against a local Supabase, and the offline diagnosis eval.
+
+Local run, 12 Dec 2026: 194 Node tests pass, lint is clean, and the size budgets are met.
 
 ## Project structure
 
@@ -217,10 +240,14 @@ More in [Privacy and safety](docs/wiki/Privacy-and-safety.md).
 
 ## Limitations
 
-- Three Class 10 topics. Only Electricity has a misconception bank, and its 35 entries are drafts until a teacher verifies them. Life Processes has questions in English, Hindi, Bengali and Marathi; none of the three is certified with real students yet.
+- Class 10 Science only: 9 live chapters and topics, 5 chapters still to come. Only Electricity has a misconception bank, and its 35 entries are drafts until a teacher verifies them. Life Processes also has questions in Bengali and Marathi, but only English and Hindi are offered. None of the chapters is certified with real students yet.
 - All evaluation data is synthetic; no real students have been tested yet.
 - The keyword fallback in demo mode is crude by design; real judging needs a Groq or Anthropic key.
 - Not yet tested with Bengali or Marathi speakers.
+- The screen is English only. `public/strings.js` holds 11 languages, but only English is shown, and questions are offered only in English and Hindi.
+- Free-tier limits. Groq: 20 speech requests a minute and 8,000 marking tokens a minute; past them, speech fails ("Speech recognition failed") or marking falls back to keywords. ElevenLabs free plan: about 10,000 characters a month; after that the device voice is used.
+- Not verified on 12 Dec 2026: the Python AI service tests (pytest was not installed), `e2e:accounts` and `e2e:diagnosis` (they need the AI service and Supabase), use by real students, and questions in the 9 other languages.
+- The finale build is the `stage-ui` branch (`stage` is the frozen fallback). Neither is pushed, so the public Render link runs older code.
 
 ## Documentation
 
