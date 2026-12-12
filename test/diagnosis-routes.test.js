@@ -57,6 +57,18 @@ describe('diagnosis through the AI service (mocked)', () => {
     assert.match(probe.concept.core, /^Also 0\.5 A/);
     assert.equal(probe.phase, 'apply');
 
+    // One id per request, echoed to the phone and sent to the AI service, so a turn can be traced end to end.
+    const res = await fetch(`${s.base}/api/turn`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-request-id': 'stage-turn-3' },
+      body: JSON.stringify({ session: ses.body.id, text: 'current same rehta hai' }),
+    });
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('x-request-id'), 'stage-turn-3');
+    assert.equal(s.fetchLog().filter((c) => c.url.includes('/judge')).at(-1).headers['x-request-id'], 'stage-turn-3');
+    const own = await fetch(`${s.base}/api/health`, { headers: { 'x-request-id': 'bad id <script>' } });
+    assert.match(own.headers.get('x-request-id'), /^[0-9a-f-]{36}$/, 'an unsafe inbound id is replaced');
+
     const rep = (await call(s.base, `/api/session/${ses.body.id}`)).body.report;
     assert.equal(rep.misconceptions.length, 1);
     assert.deepEqual(

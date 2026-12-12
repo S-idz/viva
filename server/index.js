@@ -12,7 +12,7 @@ import { transcribe, speak, sttProvider, ttsProvider } from './speech.js';
 import { judge, debriefLine, judgeProvider } from './examiner.js';
 import { newState, step, currentQuestion, examinerLine, report, validateChapter, conceptName } from './viva.js';
 import { loc, pickLang, forSpeech } from './i18n.js';
-import { aiEnabled, aiJudge, aiCall, asUser, setSession, clearSession } from './ai.js';
+import { aiEnabled, aiJudge, aiCall, asUser, setSession, clearSession, aiBreaker } from './ai.js';
 import { loadBank, toCandidate, text as bankLoc } from './misconceptions.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -30,12 +30,19 @@ for (const f of readdirSync(join(root, 'content')).filter((name) => name.endsWit
 
 const MAX_UPLOAD = 2 * 1024 * 1024; // 28 s of opus is ~100 KB; 2 MiB is generous
 const RETENTION_DAYS = Number(process.env.RETENTION_DAYS || 30);
+// A request id from the caller (a proxy or the phone) is kept when it is safe to log; else a new one.
+const REQUEST_ID = /^[A-Za-z0-9._:-]{1,128}$/;
 const AUDIO_TYPES = /^(audio\/(webm|ogg|mp4|m4a|x-m4a|aac|mpeg|mp3|wav|x-wav|wave|flac)|video\/(webm|mp4))(;|$)/i;
 
 const app = Fastify({
   logger: { level: process.env.LOG_LEVEL || 'info' },
   bodyLimit: MAX_UPLOAD,
   requestTimeout: 60_000, // a turn is at most ~25 s (STT 20 s + judge 4 s); anything longer is a stuck client
+  // Every log line of a request carries reqId; it is echoed as x-request-id and sent to the AI service.
+  genReqId: (req) => {
+    const id = req.headers['x-request-id'];
+    return typeof id === 'string' && REQUEST_ID.test(id) ? id : randomUUID();
+  },
   // Behind cloudflared / Fly / Railway the client IP is in X-Forwarded-For. Off by default so a
   // direct deployment cannot be fooled by a spoofed header.
   trustProxy: process.env.TRUST_PROXY === '1',
@@ -57,6 +64,7 @@ const CSP = [
   "form-action 'self'",
 ].join('; ');
 app.addHook('onSend', async (req, reply, payload) => {
+  reply.header('x-request-id', req.id);
   reply.header('content-security-policy', CSP);
   reply.header('x-content-type-options', 'nosniff');
   reply.header('referrer-policy', 'no-referrer');
@@ -124,6 +132,8 @@ const nodeName = (chapter, state) => conceptName(chapter, state.cur.id, state.la
 // One turn at a time per session: a double tap or a client retry gets 409 instead of racing the
 // read-judge-write cycle and silently losing an answer.
 const inFlight = new Set();
+
+aiBreaker.onChange = (from, to) => app.log.warn({ from, to }, 'ai service circuit breaker');
 
 // logLevel 'warn': the container healthcheck calls this every 15 s and would otherwise flood the log.
 app.get('/api/health', { logLevel: 'warn' }, async () => ({
@@ -232,9 +242,10 @@ async function runTurn(req, reply, session, { text, audio, t0, ms }) {
   // judge() never throws: on timeout (JUDGE_TIMEOUT_MS) or provider error it returns the keyword
   // fallback with source 'fallback' and a fallback_reason, which is logged below.
   const t1 = performance.now();
-  // The AI service's judge graph first (diagnosis + second opinion); the server's own judge if that fails.
+  // The AI service's judge graph first (diagnosis + second opinion); the server's own judge if that fails
+  // or its circuit breaker is open.
   const judgement =
-    (text && (await aiJudge({ node, phase, question, transcript: text, recent, candidates }))) ||
+    (text && (await aiJudge({ node, phase, question, transcript: text, recent, candidates }, { requestId: req.id }))) ||
     (await judge({ chapter, node, phase, question, transcript: text, recent }));
   ms.judge = Math.round(performance.now() - t1);
 
@@ -325,7 +336,7 @@ app.post('/api/auth/:kind', { preHandler: rateLimit('session') }, async (req, re
   if (!aiEnabled()) return needAi(reply);
   const path = { signup: '/auth/teacher/signup', login: '/auth/teacher/login', join: '/auth/student/join' }[req.params.kind];
   if (!path) return reply.code(404).send({ error: 'unknown' });
-  const r = await aiCall(path, { body: req.body || {} });
+  const r = await aiCall(path, { body: req.body || {}, requestId: req.id });
   if (!r.ok) return fromAi(reply, r);
   if (!r.data.access_token) return { ok: true, confirm: true }; // email confirmation is on: no session yet
   setSession(reply, r.data);
