@@ -113,15 +113,21 @@ try {
     throw Object.assign(new Error('done'), { demoDone: true });
   }
 
-  // Hold to talk for 9.5 s (the WAV loops as mic input), drift the pointer off the button midway.
+  // One tap to talk: tap once, speak (the WAV loops as mic input: speech, then a pause), and the
+  // answer is sent on its own after the pause. Without a WAV the test tone never counts as speech,
+  // so the clip is dropped after the no-speech timeout and nothing is sent.
   const talk = await center('#talk');
   await mouse('mousePressed', talk);
-  await sleep(4000);
-  await mouse('mouseMoved', { x: talk.x + 140, y: talk.y - 200 }); // finger drifts off the button
-  const stillRec = await evaluate(`document.getElementById('talk').classList.contains('rec')`);
-  log('still recording after pointer drifted off the button:', stillRec);
-  await sleep(5500);
-  await mouse('mouseReleased', { x: talk.x + 140, y: talk.y - 200 });
+  await mouse('mouseReleased', talk);
+  log('recording after one tap:', await evaluate(`document.getElementById('talk').classList.contains('rec')`));
+  if (!wav) {
+    await waitFor(`!document.getElementById('talk').classList.contains('rec')`, 15_000, 'no-speech timeout');
+    log('no speech: status says', JSON.stringify(await evaluate(`document.getElementById('status').textContent`)));
+    log('nothing sent (no transcript):', await evaluate(`document.getElementById('heard').textContent === ''`));
+    throw Object.assign(new Error('done'), { demoDone: true });
+  }
+  const stopped = await waitFor(`!document.getElementById('talk').classList.contains('rec')`, 30_000, 'auto-send after the pause');
+  log(`auto-sent after ${stopped} ms (speech + pause, no second tap)`);
   const t = await waitFor(`document.getElementById('heard').textContent.length > 0`, 30_000, 'transcript');
   log(`transcript after ${t} ms:`, JSON.stringify(await evaluate(`document.getElementById('heard').textContent`)));
   log('examiner next:', (await evaluate(`document.getElementById('say').textContent`)).slice(0, 90));

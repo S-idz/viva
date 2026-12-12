@@ -2,10 +2,10 @@
   "id": "photosynthesis",
   "title": "Photosynthesis (Class 10, Life Processes)",
   "root": "photosynthesis",
-  "opening": "Hello! This is your science viva on photosynthesis. Hold the button while you speak, and let go when you finish. First question: explain the three main events that happen during photosynthesis, in your own words.",
+  "opening": "Hello! This is your science viva on photosynthesis. Tap the button and speak; your answer goes when you pause. First question: explain the three main events that happen during photosynthesis, in your own words.",
   "hi": {
     "title": "प्रकाश संश्लेषण (कक्षा 10, जैव प्रक्रम)",
-    "opening": "नमस्ते! आज प्रकाश संश्लेषण पर आपका वाइवा है। बोलते समय बटन दबाए रखिए, और बात पूरी होने पर छोड़ दीजिए। पहला सवाल: प्रकाश संश्लेषण के दौरान होने वाली तीन मुख्य घटनाएँ अपने शब्दों में समझाइए।"
+    "opening": "नमस्ते! आज प्रकाश संश्लेषण पर आपका वाइवा है। बटन टैप कीजिए और बोलिए; आपके रुकते ही जवाब चला जाएगा। पहला सवाल: प्रकाश संश्लेषण के दौरान होने वाली तीन मुख्य घटनाएँ अपने शब्दों में समझाइए।"
   },
   "nodes": [
     {

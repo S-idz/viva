@@ -5,6 +5,11 @@ const $ = (id) => document.getElementById(id);
 const MAX_CLIP_MS = 28_000; // speech-to-text REST rejects clips over 30 s
 const WARN_SECONDS = 5; // countdown shown on the talk button before the cut
 const MIN_CLIP_MS = 400; // shorter presses are accidental taps
+// One-tap talking: the answer is sent after this much quiet once the student has spoken; if nothing is
+// said for NO_SPEECH_MS the recording is dropped (nothing sent). The level threshold follows the room noise.
+const SILENCE_MS = 1800;
+const NO_SPEECH_MS = 9000;
+const SPEECH_MIN_MS = 250;
 const NUDGE_MS = 10_000;
 const DEBUG = new URLSearchParams(location.search).has('debug'); // ?debug shows per-stage timings
 
@@ -74,6 +79,11 @@ let nudgeTimer = null;
 let recStartedAt = 0;
 let releasedAt = 0; // set only for spoken turns, so typed demo answers never skew the phone metric
 let busy = false;
+let vad = null; // one-tap voice detector state: { t0, last, floor, speechMs, silenceMs, heard }
+let talkStart = () => {}; // set by setupTalk(); hands-free mode calls it after each question
+let talkStop = () => {};
+let discardClip = false; // the clip being stopped had no speech: drop it, send nothing
+let trail = []; // the path so far in the viva room: [{ id, name, depth }]
 let wakeLock = null;
 let voices = []; // device TTS voices; declared before init() runs (a later `let` is in the TDZ)
 let meter = null; // { ctx, analyser, buf, raf } for the live mic level ring
@@ -450,6 +460,12 @@ function setupRecorder() {
   recorder.onstop = () => {
     const blob = new Blob(chunks, { type: recorder.mimeType });
     chunks = [];
+    if (discardClip) {
+      discardClip = false;
+      status(t('noSpeech'));
+      armNudge();
+      return;
+    }
     if (performance.now() - recStartedAt < MIN_CLIP_MS || blob.size < 1500) {
       releasedAt = 0;
       status(t('tooShort'));
@@ -493,6 +509,7 @@ function meterStart() {
     for (const v of meter.buf) sum += (v - 128) ** 2;
     const rms = Math.sqrt(sum / meter.buf.length) / 128;
     btn.style.setProperty('--lvl', Math.min(1, rms * 4).toFixed(3));
+    if (vad) vadStep(rms);
     meter.raf = requestAnimationFrame(tick);
   };
   tick();
@@ -515,6 +532,48 @@ function startClock() {
   clockTimer = setInterval(draw, 1000);
 }
 
+// Voice detector for one-tap talking. floor tracks the background noise (drops at once, rises slowly),
+// so a noisy hall raises the bar instead of keeping the mic open forever.
+function vadStep(rms) {
+  const now = performance.now();
+  const dt = Math.min(100, now - vad.last);
+  vad.last = now;
+  vad.floor = rms < vad.floor ? rms : vad.floor + (rms - vad.floor) * 0.002;
+  const speaking = rms > Math.max(0.03, vad.floor * 2 + 0.02);
+  if (speaking) {
+    vad.speechMs += dt;
+    vad.silenceMs = 0;
+    if (vad.speechMs >= SPEECH_MIN_MS) vad.heard = true;
+  } else {
+    vad.silenceMs += dt;
+  }
+  $('talk').style.setProperty('--quiet', vad.heard ? Math.min(1, vad.silenceMs / SILENCE_MS).toFixed(3) : '0');
+  if (vad.heard && vad.silenceMs >= SILENCE_MS) talkStop();
+  else if (!vad.heard && now - vad.t0 >= NO_SPEECH_MS) talkStop({ discard: true });
+}
+
+// A short tone and a buzz when the mic opens and closes: the student knows without looking.
+function cue(open) {
+  navigator.vibrate?.(open ? 25 : [15, 40, 15]);
+  const ctx = meter?.ctx;
+  if (!ctx) return;
+  try {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    const t0 = ctx.currentTime;
+    o.frequency.setValueAtTime(open ? 660 : 880, t0);
+    o.frequency.exponentialRampToValueAtTime(open ? 990 : 520, t0 + 0.12);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(0.08, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.16);
+    o.connect(g).connect(ctx.destination);
+    o.start(t0);
+    o.stop(t0 + 0.18);
+  } catch {
+    // purely a cue
+  }
+}
+
 function setupTalk() {
   const btn = $('talk');
   const start = () => {
@@ -523,12 +582,16 @@ function setupTalk() {
     if ('speechSynthesis' in window) speechSynthesis.cancel();
     clearTimeout(nudgeTimer);
     chunks = [];
+    discardClip = false;
     recStartedAt = performance.now();
     recorder.start(250);
+    vad = meter ? { t0: recStartedAt, last: recStartedAt, floor: 1, speechMs: 0, silenceMs: 0, heard: false } : null;
     meterStart();
+    cue(true);
     btn.classList.add('rec');
     btn.setAttribute('aria-pressed', 'true');
     $('talkLabel').textContent = t('holding');
+    status('');
     clipTimer = setTimeout(stop, MAX_CLIP_MS);
     // The clip is cut at MAX_CLIP_MS: count down the last seconds so the student can finish the sentence.
     let left = WARN_SECONDS;
@@ -540,43 +603,41 @@ function setupTalk() {
     };
     warnTimer = setTimeout(tick, MAX_CLIP_MS - WARN_SECONDS * 1000);
   };
-  const stop = () => {
+  // stop() sends the answer; stop({ discard: true }) drops a clip in which nobody spoke.
+  const stop = ({ discard = false } = {}) => {
     clearTimeout(clipTimer);
     clearTimeout(warnTimer);
     if (!recorder || recorder.state !== 'recording') return;
-    releasedAt = performance.now();
+    discardClip = discard;
+    releasedAt = discard ? 0 : performance.now();
+    vad = null;
     recorder.stop();
     meterStop();
+    cue(false);
     btn.classList.remove('rec');
+    btn.style.setProperty('--quiet', '0');
     btn.setAttribute('aria-pressed', 'false');
     $('talkLabel').textContent = t('hold');
   };
+  talkStart = start;
+  talkStop = stop;
+  const toggle = () => (recorder?.state === 'recording' ? stop() : start());
 
-  btn.addEventListener('pointerdown', (e) => {
+  // One tap starts, a second tap sends early; a pause sends on its own.
+  btn.addEventListener('click', (e) => {
     e.preventDefault();
-    // Capture the pointer so a finger drifting off the button does not cut the answer short.
-    btn.setPointerCapture?.(e.pointerId);
-    start();
+    toggle();
   });
-  btn.addEventListener('pointerup', stop);
-  btn.addEventListener('pointercancel', stop);
-  btn.addEventListener('lostpointercapture', stop);
   btn.addEventListener('contextmenu', (e) => e.preventDefault());
-  // Keyboard: hold Space or Enter.
-  btn.addEventListener('keydown', (e) => {
-    if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) {
-      e.preventDefault();
-      start();
-    }
-  });
-  btn.addEventListener('keyup', (e) => {
-    if (e.key === ' ' || e.key === 'Enter') stop();
-  });
   // Leaving the app mid-answer stops the recording instead of recording the pocket.
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stop();
     else if (session && !$('room').hidden) keepAwake();
   });
+  // Hands-free: the mic opens by itself after each question (off by default; remembered per device).
+  const hf = $('handsFree');
+  hf.checked = storage.get('viva.handsfree') === '1';
+  hf.addEventListener('change', () => storage.set('viva.handsfree', hf.checked ? '1' : '0'));
 }
 
 async function sendTurn({ blob, text }) {
@@ -612,7 +673,6 @@ async function sendTurn({ blob, text }) {
 
 // The path so far: each concept asked, in order. A step to a deeper concept (a basic behind the last
 // answer) is marked, so the adaptive routing is visible while it happens.
-let trail = [];
 function trackPath(node, name, depth) {
   if (!node) return;
   const last = trail[trail.length - 1];
@@ -694,6 +754,7 @@ function examinerSays(text, audioB64, node, onEnd) {
     } else {
       status(t($('talk').hidden ? 'yourTurnTyped' : 'yourTurn'));
       armNudge();
+      if (!$('talk').hidden && $('handsFree').checked && !$('room').hidden) setTimeout(() => talkStart(), 350);
     }
   };
   status(t('speaking'));

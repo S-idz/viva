@@ -2,10 +2,10 @@
   "id": "electricity",
   "title": "Electricity (Class 10)",
   "root": "circuit",
-  "opening": "Hello! This is your science viva on electricity. Hold the button while you speak, and let go when you finish. First question: when you switch on a bulb, what makes current flow through the circuit, and what decides how much current flows?",
+  "opening": "Hello! This is your science viva on electricity. Tap the button and speak; your answer goes when you pause. First question: when you switch on a bulb, what makes current flow through the circuit, and what decides how much current flows?",
   "hi": {
     "title": "विद्युत (कक्षा 10)",
-    "opening": "नमस्ते! आज विद्युत पर आपका वाइवा है। बोलते समय बटन दबाए रखिए, और बात पूरी होने पर छोड़ दीजिए। पहला सवाल: जब आप बल्ब का स्विच ऑन करते हैं, तो परिपथ में धारा क्यों बहती है, और कितनी धारा बहेगी यह किस पर निर्भर करता है?"
+    "opening": "नमस्ते! आज विद्युत पर आपका वाइवा है। बटन टैप कीजिए और बोलिए; आपके रुकते ही जवाब चला जाएगा। पहला सवाल: जब आप बल्ब का स्विच ऑन करते हैं, तो परिपथ में धारा क्यों बहती है, और कितनी धारा बहेगी यह किस पर निर्भर करता है?"
   },
   "nodes": [
     {

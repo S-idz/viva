@@ -388,3 +388,18 @@ select, input {
 .debrief-card.speaking { border-color: color-mix(in srgb, var(--brand) 55%, var(--line)); }
 .legend .assumed::before { background: var(--idle); }
 .legend { flex-wrap: wrap; justify-content: flex-end; row-gap: 4px; }
+
+/* ---------- one-tap talking ---------- */
+/* While recording, a ring fills as the pause grows: when it closes, the answer is sent. */
+.talk { --quiet: 0; }
+.talk.rec::after {
+  content: ""; position: absolute; inset: -16px; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(var(--ink) calc(var(--quiet) * 360deg), transparent 0);
+  -webkit-mask: radial-gradient(circle, transparent calc(50% - 4px), #000 calc(50% - 3px));
+  mask: radial-gradient(circle, transparent calc(50% - 4px), #000 calc(50% - 3px));
+  opacity: calc(var(--quiet) * 0.6);
+}
+.talkwrap { gap: 14px; }
+.handsfree { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); cursor: pointer; user-select: none; }
+.handsfree input { width: 18px; height: 18px; accent-color: var(--brand); margin: 0; }
+.talk[hidden] + .handsfree { display: none; }
