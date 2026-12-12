@@ -1,0 +1,135 @@
+{
+  "id": "control_coordination",
+  "class": 10,
+  "subject": "Science",
+  "title": "Control and Coordination (Class 10)",
+  "root": "control_coordination",
+  "opening": "Hello! This is your science viva on control and coordination. Just speak after each question; your answer goes when you pause. First question: why does our body need control and coordination, and which two systems do this job in animals? How do plants manage without nerves or muscles?",
+  "hi": {
+    "title": "नियंत्रण एवं समन्वय (कक्षा 10)",
+    "opening": "नमस्ते! आज नियंत्रण एवं समन्वय पर आपका वाइवा है। हर सवाल के बाद बस बोलिए; आपके रुकते ही जवाब चला जाएगा। पहला सवाल: हमारे शरीर को नियंत्रण एवं समन्वय की ज़रूरत क्यों होती है, और जंतुओं में यह काम कौन-से दो तंत्र करते हैं? पौधे बिना तंत्रिकाओं और पेशियों के यह कैसे करते हैं?"
+  },
+  "nodes": [
+    {
+      "id": "control_coordination",
+      "overview": true,
+      "name": "Control and coordination: the big picture",
+      "explain_q": "Why does our body need control and coordination, and which two systems do this job in animals? How do plants manage without nerves or muscles?",
+      "core": "Living organisms detect changes in their surroundings (stimuli) and respond with a suitable, controlled movement, such as pulling the hand back from a hot object; control and coordination make the parts of the body work together to do this. In animals it is done by the nervous system, which sends fast electrical impulses along nerves from the sense organs to the muscles, and by hormones of the endocrine system, chemical messengers carried by the blood that act more slowly but reach all the cells and keep acting for longer. Plants have no nervous system or muscles: they pass information from cell to cell by electrical-chemical means and use plant hormones to control growth, so they respond by moving their parts or by growing in a particular direction. For the apply question only (not needed in an explain answer): swerving away is a quick nervous response, electrical impulses reaching the arm and leg muscles in a moment; the pounding heart comes from adrenaline, a hormone released into the blood, which acts more slowly and keeps acting for a while, so the heart races even after the danger has passed.",
+      "apply_probe": "A street dog suddenly runs at your bicycle. You swerve away in a split second, but your heart keeps pounding for several minutes after the dog has gone. Which control system is at work in each case, and why is one so quick while the other lasts so long?",
+      "revise": "Make a two-column table comparing nervous and hormonal control: what carries the message, how fast it acts, which cells it reaches and how long the effect lasts; below it, write one line on how plants respond without nerves.",
+      "prereqs": ["reflex_action", "human_brain", "plant_hormones", "hormone_feedback"],
+      "hi": {
+        "name": "नियंत्रण एवं समन्वय: पूरी तस्वीर",
+        "explain_q": "हमारे शरीर को नियंत्रण एवं समन्वय की ज़रूरत क्यों होती है, और जंतुओं में यह काम कौन-से दो तंत्र करते हैं? पौधे बिना तंत्रिकाओं और पेशियों के यह कैसे करते हैं?",
+        "apply_probe": "अचानक एक गली का कुत्ता आपकी साइकिल की ओर दौड़ता है। आप पल भर में साइकिल मोड़ लेते हैं, लेकिन कुत्ते के जाने के कई मिनट बाद तक आपका दिल ज़ोर-ज़ोर से धड़कता रहता है। इनमें से हर काम कौन-सा तंत्र करता है, और एक इतना तेज़ क्यों है जबकि दूसरे का असर इतनी देर तक क्यों रहता है?",
+        "revise": "तंत्रिका तंत्र और हॉर्मोन द्वारा नियंत्रण की दो कॉलम वाली तालिका बनाइए: संदेश कौन ले जाता है, कितनी तेज़ी से काम होता है, किन कोशिकाओं तक पहुँचता है और असर कितनी देर रहता है; उसके नीचे एक पंक्ति लिखिए कि पौधे बिना तंत्रिकाओं के कैसे अनुक्रिया करते हैं।"
+      }
+    },
+    {
+      "id": "neuron",
+      "name": "Neurons and the nerve impulse",
+      "explain_q": "What is a neuron? Tell me how a message travels along it and how it passes on to the next neuron.",
+      "core": "A neuron (nerve cell) is the unit of the nervous system, with dendrites, a cell body and a long axon; information from the surroundings is picked up by receptors, the specialised tips of nerve cells in sense organs such as the nose, tongue and inner ear. At the dendrite tip the information sets off a chemical reaction that creates an electrical impulse, which travels from the dendrite to the cell body and then along the axon to its end. At the end of the axon the impulse releases chemicals that cross the gap between two neurons, called the synapse, and start a similar electrical impulse in a dendrite of the next neuron; a similar junction passes the message on to muscle cells or glands. For the apply question only (not needed in an explain answer): the smell is picked up by the smell (olfactory) receptors in the nose, which start an electrical impulse; the impulse travels from dendrite to cell body to axon, crosses each synapse as a chemical signal, and reaches the smell area of the fore-brain, which recognises it as agarbatti.",
+      "apply_probe": "Someone lights an agarbatti in the next room and you notice the smell at once. Trace the message from your nose to your brain: where is it picked up, how does it travel, and how does it cross from one neuron to the next?",
+      "revise": "Draw a neuron, label the dendrite, cell body, axon and nerve ending, show with arrows the direction the impulse travels, and mark the synapse where chemicals cross to the next neuron.",
+      "prereqs": [],
+      "hi": {
+        "name": "तंत्रिका कोशिका और तंत्रिका आवेग",
+        "explain_q": "तंत्रिका कोशिका (न्यूरॉन) क्या है? बताइए कि संदेश उसमें कैसे आगे बढ़ता है और अगली तंत्रिका कोशिका तक कैसे पहुँचता है।",
+        "apply_probe": "बगल के कमरे में कोई अगरबत्ती जलाता है, तो आपको तुरंत उसकी खुशबू का पता चल जाता है। नाक से मस्तिष्क तक संदेश का रास्ता बताइए: उसे कहाँ पकड़ा जाता है, वह कैसे आगे जाता है, और एक तंत्रिका कोशिका से अगली तक कैसे पहुँचता है?",
+        "revise": "एक तंत्रिका कोशिका का चित्र बनाइए, उस पर द्रुमिका, कोशिकाकाय, तंत्रिकाक्ष और तंत्रिका सिरा अंकित कीजिए, तीरों से आवेग की दिशा दिखाइए, और सिनेप्स पर अगली तंत्रिका कोशिका तक जाते रासायनिक पदार्थ दर्शाइए।"
+      }
+    },
+    {
+      "id": "reflex_action",
+      "name": "Reflex action and the reflex arc",
+      "explain_q": "What is a reflex action? Describe the path the message takes in a reflex arc, and tell me why a reflex is so fast.",
+      "core": "A reflex action is a sudden, automatic response to a stimulus that happens without thinking, such as pulling the hand back from a flame. In a reflex arc, receptors detect the stimulus, a sensory nerve carries the impulse to the spinal cord, where it is passed on (through a relay neuron) to a motor nerve, which carries the impulse to the muscle that moves. It is fast because the input and output nerves are connected in the spinal cord itself, where nerves from the body first meet, so there is no wait for the brain to think about it; the information also goes on to the brain. For the apply question only (not needed in an explain answer): heat and pain receptors in the skin detect the hot tawa, the sensory neuron carries the impulse to the spinal cord, the relay neuron passes it straight to the motor neuron, and the arm muscle pulls the hand away; the message reaches the brain a little later, so the pain is felt after the hand has already moved.",
+      "apply_probe": "In the kitchen your hand touches a hot tawa and jerks back even before you feel the pain. Trace the path the message takes, and explain why the hand moves before you feel the pain.",
+      "revise": "Draw the NCERT reflex arc for touching a hot object: label the receptor in the skin, the sensory neuron, the relay neuron in the spinal cord, the motor neuron and the arm muscle, and mark with arrows the way the impulse travels.",
+      "prereqs": ["neuron"],
+      "hi": {
+        "name": "प्रतिवर्ती क्रिया और प्रतिवर्ती चाप",
+        "explain_q": "प्रतिवर्ती क्रिया क्या है? प्रतिवर्ती चाप में संदेश का रास्ता बताइए, और समझाइए कि प्रतिवर्ती क्रिया इतनी तेज़ क्यों होती है।",
+        "apply_probe": "रसोई में आपका हाथ गरम तवे से छू जाता है और दर्द महसूस होने से पहले ही झटके से पीछे हट जाता है। संदेश किस रास्ते से जाता है, और दर्द महसूस होने से पहले ही हाथ क्यों हट जाता है?",
+        "revise": "गरम वस्तु छूने वाला NCERT का प्रतिवर्ती चाप बनाइए: त्वचा में ग्राही, संवेदी तंत्रिका कोशिका, मेरुरज्जु में रिले तंत्रिका कोशिका, प्रेरक तंत्रिका कोशिका और भुजा की पेशी अंकित कीजिए, और तीरों से आवेग का रास्ता दिखाइए।"
+      }
+    },
+    {
+      "id": "human_brain",
+      "name": "The human brain and its protection",
+      "explain_q": "Name the three main parts of the human brain and say what each one controls. How are the brain and the spinal cord protected?",
+      "core": "The brain and spinal cord form the central nervous system, the main coordinating centre, and nerves from them (the peripheral nervous system) connect it to the rest of the body. The brain has three main parts: the fore-brain is the main thinking part, with areas for sight, hearing and smell, areas that decide how to respond, and areas that control voluntary muscles; the mid-brain and hind-brain control involuntary actions, and the medulla in the hind-brain controls involuntary actions such as blood pressure, salivation and vomiting; the cerebellum in the hind-brain makes voluntary actions precise and maintains posture and balance. The brain sits inside a bony box (the skull), within a fluid-filled balloon that absorbs shocks, and the spinal cord is protected by the vertebral column (backbone). For the apply question only (not needed in an explain answer): keeping balance on the cycle is the work of the cerebellum in the hind-brain; deciding to turn is a voluntary action decided in the fore-brain, which sends the message to the muscles; the heartbeat is an involuntary action, controlled by the hind-brain (the medulla), without any thinking.",
+      "apply_probe": "On your bicycle ride to school you keep your balance, you decide to turn into the right lane, and all the while your heart keeps beating without your thinking about it. Which part of the brain looks after each of these?",
+      "revise": "Draw the NCERT diagram of the human brain, label the fore-brain, mid-brain, hind-brain, cerebellum and medulla, write one job beside each, and add one line on how the skull, the fluid around the brain and the backbone protect them.",
+      "prereqs": ["neuron"],
+      "hi": {
+        "name": "मानव मस्तिष्क और उसकी सुरक्षा",
+        "explain_q": "मानव मस्तिष्क के तीन मुख्य भाग कौन-से हैं, और हर भाग क्या नियंत्रित करता है? मस्तिष्क और मेरुरज्जु की सुरक्षा कैसे होती है?",
+        "apply_probe": "साइकिल से स्कूल जाते समय आप अपना संतुलन बनाए रखते हैं, सही गली में मुड़ने का फ़ैसला करते हैं, और इस पूरे समय आपका दिल बिना सोचे धड़कता रहता है। इनमें से हर काम मस्तिष्क का कौन-सा भाग सँभालता है?",
+        "revise": "NCERT का मानव मस्तिष्क का चित्र बनाइए, उस पर अग्रमस्तिष्क, मध्यमस्तिष्क, पश्चमस्तिष्क, अनुमस्तिष्क और मेडुला अंकित कीजिए, हर भाग के पास उसका एक काम लिखिए, और एक पंक्ति जोड़िए कि खोपड़ी, मस्तिष्क के चारों ओर का द्रव और रीढ़ की हड्डी इनकी रक्षा कैसे करते हैं।"
+      }
+    },
+    {
+      "id": "plant_movements",
+      "name": "Plant movements and tropisms",
+      "explain_q": "Plants have no nerves or muscles. How do the leaves of a touch-me-not plant fold when you touch them, and what are tropisms? Give examples.",
+      "core": "Plants show two kinds of movement: quick movements that do not involve growth, and slow directional movements caused by growth. When the touch-me-not (chhui-mui) is touched, the message passes from cell to cell by electrical-chemical means, as plants have no special tissue for conducting information, and some cells change shape by changing the amount of water in them, swelling or shrinking, so the leaves fold up and droop. Tropisms are directional growth movements towards or away from a stimulus, for example shoots bend towards light and roots away from it (phototropism), roots grow down and shoots up in response to gravity (geotropism), roots grow towards water (hydrotropism), and pollen tubes grow towards ovules (chemotropism). For the apply question only (not needed in an explain answer): the money plant bending towards the window is phototropism, a slow, directional movement caused by growth towards the light; the chhui-mui leaves fold within seconds with no growth at all, because cells lose water and change shape after the touch.",
+      "apply_probe": "A money plant kept inside a room slowly grows bending towards the window. Is this the same kind of movement as chhui-mui leaves folding when you touch them? Explain the difference.",
+      "revise": "Recall NCERT Activity 6.2, germinated bean seeds on a wire mesh over a flask inside a box open towards a window: write which way the shoots and the roots bent, then list phototropism, geotropism, hydrotropism and chemotropism with one example each.",
+      "prereqs": [],
+      "hi": {
+        "name": "पौधों में गति और अनुवर्तन",
+        "explain_q": "पौधों में न तंत्रिकाएँ होती हैं, न पेशियाँ। छुई-मुई की पत्तियाँ छूने पर कैसे सिकुड़ जाती हैं, और अनुवर्तन क्या है? उदाहरण दीजिए।",
+        "apply_probe": "कमरे के अंदर रखा मनी प्लांट धीरे-धीरे खिड़की की ओर मुड़ते हुए बढ़ता है। क्या यह उसी तरह की गति है जैसी छूने पर छुई-मुई की पत्तियों के सिकुड़ने में होती है? अंतर समझाइए।",
+        "revise": "NCERT क्रियाकलाप 6.2 याद कीजिए, जिसमें खिड़की की ओर खुले डिब्बे में फ्लास्क के ऊपर तार की जाली पर अंकुरित बीज रखे थे: लिखिए कि प्ररोह और जड़ें किस ओर मुड़ीं, फिर प्रकाशानुवर्तन, गुरुत्वानुवर्तन, जलानुवर्तन और रसायनानुवर्तन का एक-एक उदाहरण लिखिए।"
+      }
+    },
+    {
+      "id": "plant_hormones",
+      "name": "Plant hormones",
+      "explain_q": "What are plant hormones? Explain how auxin makes a shoot bend towards light, and name the other plant hormones and what they do.",
+      "core": "Plant hormones are chemicals that coordinate growth, development and responses to the environment; they are made at places away from where they act and diffuse to the area of action. Auxin is made at the shoot tip and helps cells grow longer; when light comes from one side, auxin diffuses towards the shady side, so the cells on that side grow longer and the shoot bends towards the light. Gibberellins, like auxins, help the stem grow; cytokinins promote cell division and are found in greater amounts where cells divide fast, such as in fruits and seeds; abscisic acid inhibits growth, and its effects include wilting of leaves. For the apply question only (not needed in an explain answer): after the pot is turned, the light falls on the other side of the shoot, so auxin made at the tip now gathers on the new shady side and the cells there grow longer; the new growth bends back towards the window.",
+      "apply_probe": "A potted plant on your windowsill has bent towards the light outside. You turn the pot around so that the plant now leans into the room. What will the shoot do over the next few days, and what part does auxin play in it?",
+      "revise": "Make a table of auxin, gibberellin, cytokinin and abscisic acid with what each one does, and draw a shoot lit from one side with auxin gathering on the shady side and the cells there growing longer.",
+      "prereqs": ["plant_movements"],
+      "hi": {
+        "name": "पादप हॉर्मोन",
+        "explain_q": "पादप हॉर्मोन क्या हैं? समझाइए कि ऑक्सिन प्ररोह को प्रकाश की ओर कैसे मोड़ता है, और बाकी पादप हॉर्मोनों के नाम और उनके काम बताइए।",
+        "apply_probe": "खिड़की पर रखा गमले का पौधा बाहर की रोशनी की ओर झुक गया है। आप गमले को घुमा देते हैं, ताकि पौधा अब कमरे की ओर झुका हो। अगले कुछ दिनों में प्ररोह क्या करेगा, और इसमें ऑक्सिन की क्या भूमिका है?",
+        "revise": "ऑक्सिन, जिबरेलिन, साइटोकाइनिन और एब्सिसिक अम्ल की तालिका बनाइए जिसमें हर एक का काम लिखा हो, और एक ओर से प्रकाश पाते प्ररोह का चित्र बनाइए जिसमें ऑक्सिन छाया वाली ओर इकट्ठा हो और वहाँ की कोशिकाएँ लंबी हो रही हों।"
+      }
+    },
+    {
+      "id": "animal_hormones",
+      "name": "Hormones and endocrine glands in animals",
+      "explain_q": "What are hormones in animals, and how do they reach the organs they act on? Tell me what adrenaline, thyroxin and growth hormone do.",
+      "core": "Hormones are chemical messengers secreted by endocrine glands directly into the blood, which carries them to target organs all over the body; this endocrine system is the second way of control and coordination, slower than nerves but able to reach every cell. Adrenaline from the adrenal glands prepares the body for an emergency: the heart beats faster to supply more oxygen to the muscles, blood is diverted from the digestive system and skin to the skeletal muscles, and breathing becomes faster. Thyroxin from the thyroid gland regulates carbohydrate, protein and fat metabolism for growth, and iodine is needed to make it; growth hormone from the pituitary gland regulates growth and development, and its deficiency in childhood causes dwarfism; testosterone in males and oestrogen in females bring the changes of puberty. For the apply question only (not needed in an explain answer): iodine is essential for the thyroid gland to make thyroxin; if the diet lacks iodine, a person may suffer from goitre, whose symptom is a swollen neck where the thyroid gland is, so a little iodine is added to common salt that everyone eats every day.",
+      "apply_probe": "Salt packets in Indian shops say 'iodised salt'. Why is iodine added to our salt, and what can happen to a person whose diet lacks iodine?",
+      "revise": "Complete NCERT Table 6.1 from Activity 6.4: for growth hormone, thyroxin, insulin, testosterone, oestrogen and adrenaline, write the gland and one function each, then find each gland on the NCERT figure of the endocrine glands.",
+      "prereqs": [],
+      "hi": {
+        "name": "जंतुओं में हॉर्मोन और अंतःस्रावी ग्रंथियाँ",
+        "explain_q": "जंतुओं में हॉर्मोन क्या होते हैं, और वे उन अंगों तक कैसे पहुँचते हैं जिन पर वे काम करते हैं? बताइए कि एड्रीनलीन, थायरॉक्सिन और वृद्धि हॉर्मोन क्या करते हैं।",
+        "apply_probe": "दुकानों में मिलने वाले नमक के पैकेट पर 'आयोडीन युक्त नमक' लिखा होता है। हमारे नमक में आयोडीन क्यों मिलाया जाता है, और जिस व्यक्ति के भोजन में आयोडीन की कमी हो, उसे क्या हो सकता है?",
+        "revise": "क्रियाकलाप 6.4 की NCERT सारणी 6.1 पूरी कीजिए: वृद्धि हॉर्मोन, थायरॉक्सिन, इंसुलिन, टेस्टोस्टेरॉन, एस्ट्रोजन और एड्रीनलीन के लिए ग्रंथि और एक-एक काम लिखिए, फिर अंतःस्रावी ग्रंथियों वाले NCERT चित्र में हर ग्रंथि ढूँढिए।"
+      }
+    },
+    {
+      "id": "hormone_feedback",
+      "name": "Insulin, diabetes and feedback control",
+      "explain_q": "What does insulin do in the body, and how does the body control how much insulin is released?",
+      "core": "Insulin is a hormone produced by the pancreas that helps regulate the sugar level in the blood; if it is not secreted in proper amounts, the blood sugar level rises and causes many harmful effects, as in diabetes. The timing and amount of a hormone released are regulated by feedback mechanisms: when the blood sugar level rises, cells of the pancreas detect it and produce more insulin, and as the blood sugar level falls, insulin secretion is reduced. For the apply question only (not needed in an explain answer): his pancreas does not secrete enough insulin, so his blood sugar stays high and harms the body; the injections give him the insulin his body lacks so that the sugar level can come down, and eating less sugar keeps his blood sugar from rising more than his insulin can handle.",
+      "apply_probe": "Your grandfather has diabetes. The doctor has told him to eat less sugar and gives him insulin injections. Why does he need the injections, and why does the sugar he eats matter?",
+      "revise": "Write the blood sugar feedback loop as a chain of steps: blood sugar rises, cells of the pancreas detect it, more insulin is released, blood sugar falls, and insulin secretion is reduced; then write one line on what goes wrong in diabetes.",
+      "prereqs": ["animal_hormones"],
+      "hi": {
+        "name": "इंसुलिन, मधुमेह और पुनर्भरण क्रियाविधि",
+        "explain_q": "शरीर में इंसुलिन क्या काम करता है, और शरीर कैसे तय करता है कि कितना इंसुलिन निकले?",
+        "apply_probe": "आपके दादाजी को मधुमेह (डायबिटीज़) है। डॉक्टर ने उन्हें चीनी कम खाने को कहा है और इंसुलिन के इंजेक्शन दिए हैं। उन्हें इंजेक्शन की ज़रूरत क्यों है, और उनके खाने की चीनी से क्या फ़र्क पड़ता है?",
+        "revise": "रक्त में शर्करा का पुनर्भरण चक्र क्रम से लिखिए: रक्त में शर्करा बढ़ती है, अग्न्याशय की कोशिकाएँ इसे पहचानती हैं, ज़्यादा इंसुलिन निकलता है, शर्करा घटती है, और इंसुलिन का स्राव कम हो जाता है; फिर एक पंक्ति में लिखिए कि मधुमेह में क्या गड़बड़ होती है।"
+      }
+    }
+  ]
+}
