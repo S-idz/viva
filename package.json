@@ -29,6 +29,8 @@
     "start": "node --env-file-if-exists=.env server/index.js",
     "db:init": "node scripts/init-db.mjs",
     "test": "node --test \"test/**/*.test.js\"",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-lines=65 --test-coverage-branches=65 --test-coverage-functions=50 \"test/**/*.test.js\"",
+    "budget": "node scripts/bundle-budget.mjs",
     "lint": "eslint .",
     "smoke": "node scripts/smoke.mjs",
     "eval:judge": "node --env-file=.env scripts/eval-judge.mjs",
