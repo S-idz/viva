@@ -74,6 +74,15 @@ export function validateChapter(chapter) {
   return chapter;
 }
 
+// Languages a chapter can ask its questions in: English, plus each language whose block is on the
+// chapter (title, opening) and on every concept. Anything less would fall back to English mid-viva.
+export const questionLangs = (chapter) =>
+  LANGS.filter((code) => code === 'en' || (chapter[code]?.opening && chapter.nodes.every((n) => n[code])));
+
+// The chapter title in every language that has one, English under "en".
+export const chapterTitles = (chapter) =>
+  Object.fromEntries(LANGS.map((code) => [code, code === 'en' ? chapter.title : chapter[code]?.title]).filter(([, title]) => title));
+
 export function currentQuestion(chapter, state) {
   const probing = state.probe && chapter.bank?.get(state.probe.id);
   if (probing) return text(probing, 'probe', state.lang);

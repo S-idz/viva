@@ -10,7 +10,7 @@ import { db, createSession, getSession, saveState, addTurn, getTurns, pruneSessi
 import { addMetric, metricStats } from './stats.js';
 import { transcribe, speak, sttProvider, ttsProvider } from './speech.js';
 import { judge, debriefLine, judgeProvider } from './examiner.js';
-import { newState, step, currentQuestion, examinerLine, report, validateChapter, conceptName } from './viva.js';
+import { newState, step, currentQuestion, examinerLine, report, validateChapter, conceptName, questionLangs, chapterTitles } from './viva.js';
 import { loc, pickLang, forSpeech } from './i18n.js';
 import { aiEnabled, aiJudge, aiCall, asUser, setSession, clearSession } from './ai.js';
 import { loadBank, toCandidate, text as bankLoc } from './misconceptions.js';
@@ -129,7 +129,11 @@ const inFlight = new Set();
 app.get('/api/health', { logLevel: 'warn' }, async () => ({
   ok: true,
   keys: { stt: sttProvider(), judge: judgeProvider(), tts: ttsProvider() },
-  chapters: [...CHAPTERS.values()].map((c) => ({ id: c.id, title: c.title, title_hi: c.hi?.title ?? c.title, diagnosis: c.bank.size > 0, concepts: c.nodes.length })),
+  // langs: languages the questions exist in (others fall back to English); titles: per language.
+  chapters: [...CHAPTERS.values()].map((c) => ({
+    id: c.id, title: c.title, title_hi: c.hi?.title ?? c.title, titles: chapterTitles(c), langs: questionLangs(c),
+    diagnosis: c.bank.size > 0, concepts: c.nodes.length,
+  })),
 }));
 
 async function voice(text, lang) {

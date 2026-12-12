@@ -33,6 +33,17 @@ describe('routes, no keys (demo mode)', () => {
     assert.ok(r.body.chapters.some((c) => c.id === 'photosynthesis'));
   });
 
+  test('GET /api/health: question languages and titles per chapter', async () => {
+    const r = await call(s.base, '/api/health');
+    const by = Object.fromEntries(r.body.chapters.map((c) => [c.id, c]));
+    assert.deepEqual(by.photosynthesis.langs, ['en', 'hi']);
+    assert.deepEqual(by.electricity.langs, ['en', 'hi']);
+    assert.deepEqual(by.life_processes.langs, ['en', 'hi', 'bn', 'mr']);
+    assert.deepEqual(Object.keys(by.life_processes.titles), ['en', 'hi', 'bn', 'mr']);
+    assert.equal(by.life_processes.titles.en, by.life_processes.title);
+    assert.equal(by.electricity.titles.hi, by.electricity.title_hi);
+  });
+
   test('POST /api/session: default chapter, opening line, no server audio', async () => {
     const r = await call(s.base, '/api/session', { json: {} });
     assert.equal(r.status, 200);
