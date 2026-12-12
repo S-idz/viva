@@ -127,7 +127,10 @@ prune();
 setInterval(prune, 86_400_000).unref();
 
 // Readable name of the current concept, shown as progress on the phone.
-const nodeName = (chapter, state) => conceptName(chapter, state.cur.id, state.lang);
+// Screen text is always English; only what the examiner says follows the chosen language. So names and
+// the report sent for display are English, while the spoken lines (say, debrief) stay in state.lang.
+const nodeName = (chapter, state) => conceptName(chapter, state.cur.id, 'en');
+const screenReport = (chapter, state) => report(chapter, { ...state, lang: 'en' });
 
 // One turn at a time per session: a double tap or a client retry gets 409 instead of racing the
 // read-judge-write cycle and silently losing an answer.
@@ -300,6 +303,7 @@ async function runTurn(req, reply, session, { text, audio, t0, ms }) {
     addMetric(session.id, `server_${k}`, v);
   }
 
+  const shown = rep && screenReport(chapter, state);
   return {
     transcript: text,
     say,
@@ -314,11 +318,11 @@ async function runTurn(req, reply, session, { text, audio, t0, ms }) {
     move: {
       kind: result.kind,
       transition: result.transition || null,
-      from: conceptName(chapter, fromId, state.lang),
-      stuck: rep?.stuck?.name ?? null,
+      from: conceptName(chapter, fromId, 'en'),
+      stuck: shown?.stuck?.name ?? null,
     },
     judged: { assessment: judgement.assessment, source: judgement.source },
-    report: rep,
+    report: shown,
     ms,
   };
 }
@@ -434,7 +438,7 @@ app.get('/api/session/:id', async (req, reply) => {
   if (!s) return reply.code(404).send({ error: 'session not found' });
   const chapter = CHAPTERS.get(s.chapter);
   if (!chapter) return reply.code(410).send({ error: 'chapter no longer available' });
-  const body = { id: s.id, done: s.state.done, report: report(chapter, s.state) };
+  const body = { id: s.id, done: s.state.done, report: screenReport(chapter, s.state) };
   return isAdmin(req) ? { ...body, turns: getTurns(s.id) } : body;
 });
 

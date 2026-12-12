@@ -14,8 +14,9 @@ const NUDGE_MS = 10_000;
 const DEBUG = new URLSearchParams(location.search).has('debug'); // ?debug shows per-stage timings
 
 // ---- language ----
-// The student picks one of 11 languages on the start screen; screen text, the examiner's lines and the
-// device voice all follow it. The strings and their rules are in strings.js. Answers can be in any mix.
+// The student picks one of 11 languages on the start screen for the voice: the examiner's spoken lines
+// (and their caption) and the device voice follow it. Screen text stays English whatever is picked.
+// Answers can be in any mix.
 const LANG = Object.fromEntries(LANGUAGES.map((l) => [l.code, l]));
 const storage = {
   get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
@@ -23,14 +24,13 @@ const storage = {
 };
 let lang = LANG[storage.get('viva.lang')] ? storage.get('viva.lang') : 'en';
 const t = (key, ...args) => {
-  const v = STR[lang][key] ?? STR.en[key];
+  const v = STR.en[key];
   return typeof v === 'function' ? v(...args) : v;
 };
 
 function applyLang(next) {
   lang = next;
   storage.set('viva.lang', lang);
-  document.documentElement.lang = lang;
   for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);
   for (const el of document.querySelectorAll('[data-t-placeholder]')) el.placeholder = t(el.dataset.tPlaceholder);
   renderLangPicker();
@@ -258,7 +258,7 @@ async function renderAccount() {
 // All text goes in via textContent: quotes are students' transcribed words, never markup.
 
 // The title in the screen language when the chapter has one, else English.
-const chapterTitle = (c) => c.titles?.[lang] || (lang === 'hi' && c.title_hi) || c.title;
+const chapterTitle = (c) => c.title;
 
 // Chapter cards drive the hidden <select>, which stays the one source of the chosen chapter.
 // The start screen shows the whole NCERT Class 10 Science book, grouped by subject in book order:
@@ -322,10 +322,10 @@ function soonList(rows) {
   const label = document.createElement('span');
   label.className = 'soon-label';
   label.textContent = t('soon');
-  p.append(label, ...rows.map(([no, , en, hi]) => {
+  p.append(label, ...rows.map(([no, , en]) => {
     const chip = document.createElement('span');
     chip.className = 'soon-chip';
-    chip.textContent = `${no}. ${lang === 'hi' ? hi : en}`;
+    chip.textContent = `${no}. ${en}`;
     return chip;
   }));
   return p;

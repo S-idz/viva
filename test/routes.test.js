@@ -53,12 +53,12 @@ describe('routes, no keys (demo mode)', () => {
     assert.deepEqual(r.body.node, { id: 'photosynthesis', phase: 'explain' });
   });
 
-  test('POST /api/session: lang "hi" gives a Hindi (Devanagari) opening and concept name; bad lang falls back to English', async () => {
+  test('POST /api/session: lang "hi" gives a Hindi (Devanagari) spoken opening, an English on-screen concept name; bad lang falls back to English', async () => {
     const hi = await call(s.base, '/api/session', { json: { lang: 'hi' } });
     assert.equal(hi.body.lang, 'hi');
     assert.match(hi.body.say, /[ऀ-ॿ]/);
     assert.doesNotMatch(hi.body.say, /[A-Za-z]{4,}/, 'no Latin-script words in the Hindi opening');
-    assert.match(hi.body.nodeName, /प्रकाश संश्लेषण/);
+    assert.equal(hi.body.nodeName, 'Photosynthesis (overall)', 'screen text stays English; only the voice follows lang');
     const r = await call(s.base, '/api/turn', { json: { session: hi.body.id, text: 'pata nahi' } });
     assert.match(r.body.say, /^कोई बात नहीं।/);
     const bad = await call(s.base, '/api/session', { json: { lang: 'fr' } });

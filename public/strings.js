@@ -88,8 +88,8 @@ export const STR = {
     labels: (a, d) => (a || d ? ` · you agreed ${a}, disagreed ${d}` : ''),
     evidence: 'What students said',
     agree: 'Agree', disagree: 'Disagree', noEvidence: 'No quotes recorded.',
-    language: 'Language', leave: 'Leave the viva', checked: 'Checked', draft: 'Draft',
-    draftNote: 'Draft: a native speaker has not checked this text yet. Tell your teacher if something reads wrong.',
+    language: 'Voice language', leave: 'Leave the viva', checked: 'Checked', draft: 'Draft',
+    draftNote: 'Draft: a native speaker has not checked the examiner\'s lines in this language yet. Tell your teacher if something sounds wrong.',
     qEnglish: 'Questions for this chapter are in English for now.',
   },
   hi: {
