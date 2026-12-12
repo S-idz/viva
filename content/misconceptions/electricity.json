@@ -26,7 +26,7 @@
       "probe": { "en": "An ammeter before the bulb reads 0.5 A. What will an ammeter just after the bulb read?", "hi": "बल्ब से पहले लगा एमीटर 0.5 A दिखाता है। बल्ब के ठीक बाद लगा एमीटर कितना दिखाएगा?" },
       "right_answer": "Also 0.5 A. Current is the same everywhere in a single loop.",
       "wrong_answer": "Less than 0.5 A, because the bulb used some.",
-      "fix": { "en": "The bulb uses energy, not current. The same charges go in and come out; they just lose energy in the bulb, which becomes light and heat. In one loop, every ammeter reads the same.", "hi": "बल्ब ऊर्जा इस्तेमाल करता है, धारा नहीं। जितने आवेश अंदर जाते हैं उतने ही बाहर आते हैं, बस बल्ब में उनकी ऊर्जा प्रकाश और ऊष्मा में बदल जाती है। एक ही लूप में हर एमीटर एक जैसा पढ़ता है।" }
+      "fix": { "en": "The bulb uses energy, not current. The same charges go in and come out; they just lose energy in the bulb, which becomes light and heat. In one loop, every ammeter reads the same.", "hi": "बल्ब ऊर्जा इस्तेमाल करता है, धारा नहीं। जितने आवेश अंदर जाते हैं उतने ही बाहर आते हैं, बस बल्ब में उनकी ऊर्जा प्रकाश और ऊष्मा में बदल जाती है। एक ही लूप में हर एमीटर एक जैसी धारा दिखाता है।" }
     },
     {
       "id": "elec.circuit.one_wire_enough",
@@ -68,7 +68,7 @@
         "current pehle wale bulb ko pura milta hai, baad wale ko kam",
         "जो बल्ब पहले आता है उस पर कोई असर नहीं पड़ता"
       ],
-      "probe": { "en": "Two bulbs are in series. You add a resistor after the second bulb. Does the first bulb change brightness?", "hi": "दो बल्ब श्रेणी में हैं। आप दूसरे बल्ब के बाद एक प्रतिरोध जोड़ते हैं। क्या पहले बल्ब की चमक बदलेगी?" },
+      "probe": { "en": "Two bulbs are in series. You add a resistor after the second bulb. Does the first bulb change brightness?", "hi": "दो बल्ब श्रेणी में हैं। आप दूसरे बल्ब के बाद एक प्रतिरोधक जोड़ते हैं। क्या पहले बल्ब की चमक बदलेगी?" },
       "right_answer": "Yes, both get dimmer. Total resistance went up, so current in the whole loop went down.",
       "wrong_answer": "No, the first bulb comes before the resistor so it stays the same.",
       "fix": { "en": "The circuit acts as one system. Adding resistance anywhere raises the total resistance, so the current drops everywhere in that loop at once, before and after the change.", "hi": "परिपथ एक पूरे तंत्र की तरह काम करता है। कहीं भी प्रतिरोध जोड़ने से कुल प्रतिरोध बढ़ता है, इसलिए उस लूप में हर जगह धारा एक साथ घटती है, बदलाव से पहले भी और बाद भी।" }
@@ -86,7 +86,7 @@
       "probe": { "en": "The switch is on the wire coming back from the bulb to the battery. You open it. What happens to the bulb?", "hi": "स्विच उस तार पर है जो बल्ब से बैटरी तक वापस आता है। आप स्विच खोलते हैं। बल्ब का क्या होगा?" },
       "right_answer": "It goes off. Opening the switch anywhere breaks the loop.",
       "wrong_answer": "It stays on because the current reached the bulb before the switch.",
-      "fix": { "en": "Position in the loop does not matter for a switch. Open it anywhere and the loop is broken, so no charge flows anywhere, including through the bulb.", "hi": "स्विच लूप में कहाँ है इससे फ़र्क नहीं पड़ता। कहीं भी खोलो, लूप टूटता है और कहीं भी आवेश नहीं बहता, बल्ब में भी नहीं।" }
+      "fix": { "en": "Position in the loop does not matter for a switch. Open it anywhere and the loop is broken, so no charge flows anywhere, including through the bulb.", "hi": "स्विच लूप में कहाँ है इससे फ़र्क नहीं पड़ता। कहीं भी खोलिए, लूप टूटता है और कहीं भी आवेश नहीं बहता, बल्ब में भी नहीं।" }
     },
 
     {
@@ -162,7 +162,7 @@
       "probe": { "en": "In a working circuit, is there current in the connecting wire far from the bulb? How would you check?", "hi": "चालू परिपथ में, क्या बल्ब से दूर जोड़ने वाले तार में भी धारा होती है? आप कैसे जाँचेंगे?" },
       "right_answer": "Yes, the same current flows in every part of the loop; an ammeter anywhere in the loop shows it.",
       "wrong_answer": "No, current is only in the bulb.",
-      "fix": { "en": "In a closed loop, charge moves through every part at the same rate: wires, switch, cell and bulb. Put an ammeter anywhere in that loop and it reads the same current.", "hi": "बंद लूप में आवेश हर हिस्से से एक ही दर से गुज़रता है: तार, स्विच, सेल और बल्ब। लूप में कहीं भी एमीटर लगाओ, वही धारा दिखेगी।" }
+      "fix": { "en": "In a closed loop, charge moves through every part at the same rate: wires, switch, cell and bulb. Put an ammeter anywhere in that loop and it reads the same current.", "hi": "बंद लूप में आवेश हर हिस्से से एक ही दर से गुज़रता है: तार, स्विच, सेल और बल्ब। लूप में कहीं भी एमीटर लगाइए, वही धारा दिखेगी।" }
     },
 
     {
@@ -193,7 +193,7 @@
       "probe": { "en": "Why do we connect a voltmeter across a bulb, from one end to the other, and not in line with it?", "hi": "वोल्टमीटर को बल्ब के आर-पार, एक सिरे से दूसरे सिरे तक क्यों जोड़ते हैं, उसके रास्ते में क्यों नहीं?" },
       "right_answer": "Because voltage is a difference between two points: the energy each coulomb loses between the two ends.",
       "wrong_answer": "To catch the voltage that flows through the bulb.",
-      "fix": { "en": "Voltage does not flow; charge flows. Potential difference is measured between two points: the work done per coulomb moving from one point to the other, V = W / Q. That is why a voltmeter goes across, in parallel.", "hi": "विभवांतर बहता नहीं, आवेश बहता है। विभवांतर दो बिंदुओं के बीच मापा जाता है: एक कूलॉम को एक बिंदु से दूसरे तक ले जाने में किया गया कार्य, V = W / Q। इसलिए वोल्टमीटर समानांतर में, आर-पार जुड़ता है।" }
+      "fix": { "en": "Voltage does not flow; charge flows. Potential difference is measured between two points: the work done per coulomb moving from one point to the other, V = W / Q. That is why a voltmeter goes across, in parallel.", "hi": "विभवांतर बहता नहीं, आवेश बहता है। विभवांतर दो बिंदुओं के बीच मापा जाता है: एक कूलॉम को एक बिंदु से दूसरे तक ले जाने में किया गया कार्य, V = W / Q। इसलिए वोल्टमीटर पार्श्व क्रम में, आर-पार जुड़ता है।" }
     },
     {
       "id": "elec.pd.same_as_current",
@@ -220,7 +220,7 @@
         "switch off hai to wahan voltage zero",
         "स्विच खुला है तो वहाँ वोल्टेज शून्य"
       ],
-      "probe": { "en": "A 6 V battery, a bulb and an open switch are in series. What does a voltmeter across the open switch read?", "hi": "6 V की बैटरी, एक बल्ब और एक खुला स्विच श्रेणी में हैं। खुले स्विच के आर-पार वोल्टमीटर क्या पढ़ेगा?" },
+      "probe": { "en": "A 6 V battery, a bulb and an open switch are in series. What does a voltmeter across the open switch read?", "hi": "6 V की बैटरी, एक बल्ब और एक खुला स्विच श्रेणी में हैं। खुले स्विच के आर-पार लगा वोल्टमीटर कितना विभवांतर दिखाएगा?" },
       "right_answer": "About 6 V. With no current there is no drop across the bulb, so the whole battery voltage appears across the gap.",
       "wrong_answer": "Zero, because no current flows.",
       "fix": { "en": "With no current, the bulb has no voltage drop, so both of its ends sit at the same potential. The full battery voltage then appears across the gap in the switch. This is why touching both sides of an open switch can still give a shock.", "hi": "धारा न होने पर बल्ब पर कोई विभव पात नहीं होता, तो उसके दोनों सिरे एक ही विभव पर रहते हैं। तब बैटरी का पूरा विभवांतर स्विच के खुले गैप पर आ जाता है। इसीलिए खुले स्विच के दोनों तरफ़ छूने पर भी झटका लग सकता है।" }
@@ -238,7 +238,7 @@
       "probe": { "en": "A voltmeter has a very high resistance. If you put it in series with a bulb, what happens to the bulb?", "hi": "वोल्टमीटर का प्रतिरोध बहुत ज़्यादा होता है। अगर उसे बल्ब के साथ श्रेणी में लगाएँ, तो बल्ब का क्या होगा?" },
       "right_answer": "The bulb almost goes out: the huge resistance cuts the current. A voltmeter must go in parallel.",
       "wrong_answer": "Nothing; the voltmeter just shows the voltage.",
-      "fix": { "en": "A voltmeter compares two points, so it goes in parallel, across the part you measure. It has a very high resistance so it takes almost no current. Put it in series and that high resistance nearly stops the current.", "hi": "वोल्टमीटर दो बिंदुओं की तुलना करता है, इसलिए वह मापे जाने वाले हिस्से के आर-पार, समानांतर में लगता है। उसका प्रतिरोध बहुत ज़्यादा होता है ताकि वह लगभग कोई धारा न ले। श्रेणी में लगाने पर वही बड़ा प्रतिरोध धारा को लगभग रोक देता है।" }
+      "fix": { "en": "A voltmeter compares two points, so it goes in parallel, across the part you measure. It has a very high resistance so it takes almost no current. Put it in series and that high resistance nearly stops the current.", "hi": "वोल्टमीटर दो बिंदुओं की तुलना करता है, इसलिए वह मापे जाने वाले हिस्से के आर-पार, पार्श्व क्रम में लगता है। उसका प्रतिरोध बहुत ज़्यादा होता है ताकि वह लगभग कोई धारा न ले। श्रेणी में लगाने पर वही बड़ा प्रतिरोध धारा को लगभग रोक देता है।" }
     },
 
     {
@@ -305,7 +305,7 @@
       "id": "elec.ohm.ammeter_parallel",
       "concept": "ohms_law",
       "status": "draft",
-      "statement": { "en": "An ammeter is connected in parallel across the resistor, like a voltmeter.", "hi": "एमीटर को वोल्टमीटर की तरह प्रतिरोधक के आर-पार समानांतर में जोड़ते हैं।" },
+      "statement": { "en": "An ammeter is connected in parallel across the resistor, like a voltmeter.", "hi": "एमीटर को वोल्टमीटर की तरह प्रतिरोधक के आर-पार पार्श्व क्रम में जोड़ते हैं।" },
       "phrasings": [
         "connect the ammeter across the resistor to measure current",
         "ammeter ko parallel mein lagate hain",
@@ -372,10 +372,10 @@
         "resistor ke pehle zyada current, baad mein kam",
         "प्रतिरोध के बाद करंट कम हो जाता है"
       ],
-      "probe": { "en": "In a single loop with one resistor, an ammeter is placed before the resistor and another after it. Do they read the same?", "hi": "एक ही लूप में एक प्रतिरोधक है, एक एमीटर उसके पहले और एक बाद में लगा है। क्या दोनों एक जैसा पढ़ेंगे?" },
+      "probe": { "en": "In a single loop with one resistor, an ammeter is placed before the resistor and another after it. Do they read the same?", "hi": "एक ही लूप में एक प्रतिरोधक है, एक एमीटर उसके पहले और एक बाद में लगा है। क्या दोनों एक जैसी धारा दिखाएँगे?" },
       "right_answer": "Yes. The resistor lowers the current in the whole loop, equally everywhere.",
       "wrong_answer": "No, the one after the resistor reads less.",
-      "fix": { "en": "A resistor sets the current for the whole loop, not just after itself. Charge cannot pile up anywhere, so whatever flows in one side flows out the other. Both ammeters read the same, lower value.", "hi": "प्रतिरोधक पूरे लूप की धारा तय करता है, सिर्फ़ अपने बाद की नहीं। आवेश कहीं जमा नहीं हो सकता, जितना एक तरफ़ से घुसता है उतना दूसरी तरफ़ से निकलता है। दोनों एमीटर एक जैसा, कम मान पढ़ते हैं।" }
+      "fix": { "en": "A resistor sets the current for the whole loop, not just after itself. Charge cannot pile up anywhere, so whatever flows in one side flows out the other. Both ammeters read the same, lower value.", "hi": "प्रतिरोधक पूरे लूप की धारा तय करता है, सिर्फ़ अपने बाद की नहीं। आवेश कहीं जमा नहीं हो सकता, जितना एक तरफ़ से घुसता है उतना दूसरी तरफ़ से निकलता है। दोनों एमीटर एक जैसा, कम मान दिखाते हैं।" }
     },
     {
       "id": "elec.res.temperature_irrelevant",
@@ -397,31 +397,31 @@
       "id": "elec.sp.parallel_adds",
       "concept": "series_parallel",
       "status": "draft",
-      "statement": { "en": "Adding a resistor in parallel increases the total resistance.", "hi": "समानांतर में प्रतिरोधक जोड़ने से कुल प्रतिरोध बढ़ता है।" },
+      "statement": { "en": "Adding a resistor in parallel increases the total resistance.", "hi": "पार्श्व क्रम में प्रतिरोधक जोड़ने से कुल प्रतिरोध बढ़ता है।" },
       "phrasings": [
         "more resistors always means more resistance",
         "zyada resistor lagao to resistance badhega",
         "जितने ज़्यादा प्रतिरोध उतना ज़्यादा कुल प्रतिरोध"
       ],
-      "probe": { "en": "Two 10 ohm resistors in parallel. Is the total more than 10 ohm, less, or exactly 10 ohm?", "hi": "दो 10 ओम के प्रतिरोधक समानांतर में हैं। कुल प्रतिरोध 10 ओम से ज़्यादा, कम, या ठीक 10 ओम?" },
+      "probe": { "en": "Two 10 ohm resistors in parallel. Is the total more than 10 ohm, less, or exactly 10 ohm?", "hi": "दो 10 ओम के प्रतिरोधक पार्श्व क्रम में हैं। कुल प्रतिरोध 10 ओम से ज़्यादा, कम, या ठीक 10 ओम?" },
       "right_answer": "Less: 5 ohm. Each new parallel path gives the current another way through.",
       "wrong_answer": "20 ohm, or more than 10 ohm.",
-      "fix": { "en": "In parallel each resistor is an extra path, like opening another ticket counter: more total flow for the same push. 1/R = 1/R1 + 1/R2, so two 10 ohm resistors in parallel give 5 ohm, less than either one.", "hi": "समानांतर में हर प्रतिरोधक एक नया रास्ता है, जैसे एक और टिकट खिड़की खोलना: उसी धक्के से ज़्यादा कुल बहाव। 1/R = 1/R1 + 1/R2, तो दो 10 ओम समानांतर में 5 ओम देते हैं, किसी एक से भी कम।" }
+      "fix": { "en": "In parallel each resistor is an extra path, like opening another ticket counter: more total flow for the same push. 1/R = 1/R1 + 1/R2, so two 10 ohm resistors in parallel give 5 ohm, less than either one.", "hi": "पार्श्व क्रम में हर प्रतिरोधक एक नया रास्ता है, जैसे एक और टिकट खिड़की खोलना: उसी धक्के से ज़्यादा कुल बहाव। 1/R = 1/R1 + 1/R2, तो दो 10 ओम पार्श्व क्रम में 5 ओम देते हैं, किसी एक से भी कम।" }
     },
     {
       "id": "elec.sp.parallel_splits_equally",
       "concept": "series_parallel",
       "status": "draft",
-      "statement": { "en": "In parallel, current always splits equally between the branches.", "hi": "समानांतर में धारा हमेशा शाखाओं में बराबर बँटती है।" },
+      "statement": { "en": "In parallel, current always splits equally between the branches.", "hi": "पार्श्व क्रम में धारा हमेशा शाखाओं में बराबर बँटती है।" },
       "phrasings": [
         "current divides half and half in parallel",
         "parallel mein current barabar batata hai",
         "समानांतर में करंट आधा-आधा बँटता है"
       ],
-      "probe": { "en": "A 2 ohm and a 4 ohm resistor are in parallel across 4 V. What current flows in each?", "hi": "2 ओम और 4 ओम के प्रतिरोधक 4 V के आर-पार समानांतर में हैं। हर एक में कितनी धारा बहेगी?" },
+      "probe": { "en": "A 2 ohm and a 4 ohm resistor are in parallel across 4 V. What current flows in each?", "hi": "2 ओम और 4 ओम के प्रतिरोधक 4 V के आर-पार पार्श्व क्रम में हैं। हर एक में कितनी धारा बहेगी?" },
       "right_answer": "2 A through the 2 ohm and 1 A through the 4 ohm. Same voltage, so more current goes through the smaller resistance.",
       "wrong_answer": "The same current, 1.5 A each.",
-      "fix": { "en": "Parallel branches share the same voltage, not the same current. Each branch follows I = V / R on its own, so the branch with less resistance takes more current.", "hi": "समानांतर शाखाओं में विभवांतर बराबर होता है, धारा नहीं। हर शाखा अपने लिए I = V / R मानती है, तो कम प्रतिरोध वाली शाखा ज़्यादा धारा लेती है।" }
+      "fix": { "en": "Parallel branches share the same voltage, not the same current. Each branch follows I = V / R on its own, so the branch with less resistance takes more current.", "hi": "पार्श्व क्रम की शाखाओं में विभवांतर बराबर होता है, धारा नहीं। हर शाखा अपने लिए I = V / R मानती है, तो कम प्रतिरोध वाली शाखा ज़्यादा धारा लेती है।" }
     },
     {
       "id": "elec.sp.first_bulb_brighter",
@@ -442,16 +442,16 @@
       "id": "elec.sp.parallel_dims",
       "concept": "series_parallel",
       "status": "draft",
-      "statement": { "en": "Adding bulbs in parallel makes every bulb dimmer, because the battery's current is shared.", "hi": "समानांतर में बल्ब जोड़ने से हर बल्ब मद्धम होता है, क्योंकि बैटरी की धारा बँट जाती है।" },
+      "statement": { "en": "Adding bulbs in parallel makes every bulb dimmer, because the battery's current is shared.", "hi": "पार्श्व क्रम में बल्ब जोड़ने से हर बल्ब मद्धम होता है, क्योंकि बैटरी की धारा बँट जाती है।" },
       "phrasings": [
         "more bulbs in parallel share the current so each is dim",
         "parallel mein zyada bulb lagao to sab dim",
         "समानांतर में ज़्यादा बल्ब लगाने से सब धीमे"
       ],
-      "probe": { "en": "One bulb is on a cell. You add an identical bulb in parallel. Ignoring the cell's own resistance, does the first bulb get dimmer?", "hi": "एक बल्ब सेल से जुड़ा है। आप एक जैसा दूसरा बल्ब समानांतर में जोड़ते हैं। सेल का अपना प्रतिरोध छोड़ दें, तो क्या पहला बल्ब मद्धम होगा?" },
+      "probe": { "en": "One bulb is on a cell. You add an identical bulb in parallel. Ignoring the cell's own resistance, does the first bulb get dimmer?", "hi": "एक बल्ब सेल से जुड़ा है। आप एक जैसा दूसरा बल्ब पार्श्व क्रम में जोड़ते हैं। सेल का अपना प्रतिरोध छोड़ दें, तो क्या पहला बल्ब मद्धम होगा?" },
       "right_answer": "No. Each bulb still has the full cell voltage across it; the cell just supplies twice the total current.",
       "wrong_answer": "Yes, both are dimmer because the current is shared.",
-      "fix": { "en": "Each parallel branch gets the full battery voltage, so each bulb glows as brightly as if it were alone. The battery supplies more total current and runs down faster. This is how your house is wired.", "hi": "हर समानांतर शाखा को बैटरी का पूरा विभवांतर मिलता है, तो हर बल्ब उतना ही चमकता है जितना अकेले। बैटरी कुल ज़्यादा धारा देती है और जल्दी ख़त्म होती है। आपके घर की वायरिंग ऐसे ही होती है।" }
+      "fix": { "en": "Each parallel branch gets the full battery voltage, so each bulb glows as brightly as if it were alone. The battery supplies more total current and runs down faster. This is how your house is wired.", "hi": "पार्श्व क्रम की हर शाखा को बैटरी का पूरा विभवांतर मिलता है, तो हर बल्ब उतना ही चमकता है जितना अकेले। बैटरी कुल ज़्यादा धारा देती है और जल्दी ख़त्म होती है। आपके घर की वायरिंग ऐसे ही होती है।" }
     },
     {
       "id": "elec.sp.house_in_series",
@@ -466,7 +466,7 @@
       "probe": { "en": "When you switch off the fan, why does the light in the same room stay on?", "hi": "पंखा बंद करने पर उसी कमरे की लाइट जलती क्यों रहती है?" },
       "right_answer": "Because they are in parallel: each has its own path and its own switch, and gets the full 220 V.",
       "wrong_answer": "Because the switch only cuts the fan's wire.",
-      "fix": { "en": "Homes are wired in parallel. Each appliance gets the full 220 V, has its own switch, and works even when others are off. In series, one switch or one fused bulb would turn everything off.", "hi": "घरों की वायरिंग समानांतर में होती है। हर उपकरण को पूरा 220 V मिलता है, उसका अपना स्विच होता है, और दूसरे बंद हों तब भी वह चलता है। श्रेणी में एक स्विच या एक फ़्यूज़ बल्ब से सब बंद हो जाता।" }
+      "fix": { "en": "Homes are wired in parallel. Each appliance gets the full 220 V, has its own switch, and works even when others are off. In series, one switch or one fused bulb would turn everything off.", "hi": "घरों की वायरिंग पार्श्व क्रम में होती है। हर उपकरण को पूरा 220 V मिलता है, उसका अपना स्विच होता है, और दूसरे बंद हों तब भी वह चलता है। श्रेणी में एक स्विच या एक फ़्यूज़ बल्ब से सब बंद हो जाता।" }
     },
 
     {
@@ -509,10 +509,10 @@
         "zyada resistance wala bulb zyada chamakta hai",
         "ज़्यादा प्रतिरोध, ज़्यादा रोशनी"
       ],
-      "probe": { "en": "A 60 W and a 100 W bulb are both plugged into 220 V sockets, in parallel. Which has more resistance, and which is brighter?", "hi": "60 W और 100 W के बल्ब दोनों 220 V के सॉकेट में, समानांतर में लगे हैं। किसका प्रतिरोध ज़्यादा है, और कौन ज़्यादा चमकता है?" },
+      "probe": { "en": "A 60 W and a 100 W bulb are both plugged into 220 V sockets, in parallel. Which has more resistance, and which is brighter?", "hi": "60 W और 100 W के बल्ब दोनों 220 V के सॉकेट में, पार्श्व क्रम में लगे हैं। किसका प्रतिरोध ज़्यादा है, और कौन ज़्यादा चमकता है?" },
       "right_answer": "The 60 W bulb has more resistance, but the 100 W one is brighter: at the same voltage P = V squared / R.",
       "wrong_answer": "The higher-resistance bulb is brighter.",
-      "fix": { "en": "It depends on how they are connected. In parallel, both get the same voltage, and P = V squared / R, so less resistance means more power. In series, both get the same current, and P = I squared R, so more resistance means more power.", "hi": "यह जोड़ने के तरीके पर निर्भर है। समानांतर में दोनों को बराबर विभवांतर मिलता है, और P = V² / R, तो कम प्रतिरोध मतलब ज़्यादा शक्ति। श्रेणी में दोनों में बराबर धारा होती है, और P = I² R, तो ज़्यादा प्रतिरोध मतलब ज़्यादा शक्ति।" }
+      "fix": { "en": "It depends on how they are connected. In parallel, both get the same voltage, and P = V squared / R, so less resistance means more power. In series, both get the same current, and P = I squared R, so more resistance means more power.", "hi": "यह जोड़ने के तरीके पर निर्भर है। पार्श्व क्रम में दोनों को बराबर विभवांतर मिलता है, और P = V² / R, तो कम प्रतिरोध मतलब ज़्यादा शक्ति। श्रेणी में दोनों में बराबर धारा होती है, और P = I² R, तो ज़्यादा प्रतिरोध मतलब ज़्यादा शक्ति।" }
     },
     {
       "id": "elec.heat.fuse_high_melting",
@@ -525,9 +525,9 @@
         "फ़्यूज़ उड़ता है तो मोटा तार लगा दो"
       ],
       "probe": { "en": "Your fuse keeps blowing, so someone replaces it with a thick copper wire. What is the danger?", "hi": "आपका फ़्यूज़ बार-बार उड़ता है, तो कोई उसकी जगह मोटा ताँबे का तार लगा देता है। ख़तरा क्या है?" },
-      "right_answer": "It will not melt on overload, so the house wiring overheats and can catch fire. A fuse must have a low melting point.",
+      "right_answer": "It will not melt on overload, so the house wiring overheats and can catch fire. A fuse must be a thin wire that melts as soon as the current goes above its rating.",
       "wrong_answer": "No danger; it just stops the fuse from blowing.",
-      "fix": { "en": "A fuse is meant to fail first. It is a thin wire with a low melting point, in series with the live wire. On overload it melts and breaks the circuit before the house wiring gets dangerously hot. A thick copper wire never melts, so it removes the protection.", "hi": "फ़्यूज़ को सबसे पहले टूटने के लिए बनाया जाता है। यह कम गलनांक वाला पतला तार है, जो विद्युन्मय तार के साथ श्रेणी में लगता है। ओवरलोड पर यह पिघलकर परिपथ तोड़ देता है, इससे पहले कि घर की वायरिंग ख़तरनाक रूप से गर्म हो। मोटा ताँबे का तार कभी नहीं पिघलता, तो सुरक्षा ख़त्म हो जाती है।" }
+      "fix": { "en": "A fuse is meant to fail first. It is a thin wire with a low melting point, in series with the live wire. On overload it melts and breaks the circuit before the house wiring gets dangerously hot. A thick copper wire melts only at a far larger current, so it removes the protection.", "hi": "फ़्यूज़ को सबसे पहले टूटने के लिए बनाया जाता है। यह कम गलनांक वाला पतला तार है, जो विद्युन्मय तार के साथ श्रेणी में लगता है। ओवरलोड पर यह पिघलकर परिपथ तोड़ देता है, इससे पहले कि घर की वायरिंग ख़तरनाक रूप से गर्म हो। मोटा ताँबे का तार बहुत ज़्यादा धारा पर ही पिघलता है, तो सुरक्षा ख़त्म हो जाती है।" }
     },
     {
       "id": "elec.heat.all_heat_wasted",

@@ -18,12 +18,18 @@ function run(script) {
   return { state, log };
 }
 
-test('strong student: two solid answers on the root ends the viva, prerequisites assumed', () => {
-  const { state, log } = run([
-    ['photosynthesis', 'explain', j('solid', 5)],
-    ['photosynthesis', 'apply', j('solid')],
+test('strong student: the root is an overview, so each section is asked; what a solid section is built on is assumed', () => {
+  const { state, asked, last } = drive(chapter, j('solid', 5));
+  assert.equal(last.kind, 'finish');
+  assert.deepEqual(asked, [
+    'photosynthesis/explain', 'photosynthesis/apply',
+    'light_chlorophyll/explain', 'light_chlorophyll/apply',
+    'co2_entry/explain', 'co2_entry/apply',
+    'water_transport/explain', 'water_transport/apply',
+    'food_storage/explain', 'food_storage/apply',
   ]);
-  assert.equal(log.at(-1), 'finish');
+  assert.equal(state.status.energy_conversion.final, 'assumed');
+  assert.equal(state.status.diffusion.final, 'assumed');
   const r = report(chapter, state);
   assert.equal(r.concept, 10);
   assert.equal(r.words, 10);
@@ -159,9 +165,7 @@ test('the cap hitting mid-concept keeps the explained concept in the report', ()
 });
 
 test('step after the viva is done changes nothing', () => {
-  const state = newState(chapter);
-  step(chapter, state, j('solid', 5));
-  step(chapter, state, j('solid'));
+  const { state } = drive(chapter, j('solid', 5));
   assert.equal(state.done, true);
   const before = JSON.stringify(state);
   assert.equal(step(chapter, state, j('missing')).kind, 'finish');
