@@ -122,7 +122,9 @@ async function init() {
   }
   for (const c of health.chapters) $('chapter').append(new Option(chapterTitle(c), c.id));
   const saved = storage.get('viva.chapter');
-  if (health.chapters.some((c) => c.id === saved)) $('chapter').value = saved;
+  // No saved pick: start on Photosynthesis (the server's default too), not on whichever file sorts first.
+  const first = [saved, 'photosynthesis'].find((id) => health.chapters.some((c) => c.id === id));
+  if (first) $('chapter').value = first;
   renderChapters();
   $('begin').disabled = false; // enabled only once the chapter list has loaded
   setupAccount();
