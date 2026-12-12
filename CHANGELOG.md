@@ -9,7 +9,7 @@ The finale build, on branch `stage-ui`; `stage` is the frozen fallback (hold to 
 ### Added
 
 - Six more NCERT Class 10 Science chapters: Chemical Reactions and Equations, Acids, Bases and Salts, Metals and Non-metals, Control and Coordination, Light: Reflection and Refraction, and Magnetic Effects of Electric Current. 9 chapters and topics are live, 79 concepts, all in English and Hindi.
-- The start screen shows the whole Class 10 Science book by subject (Chemistry, Biology, Physics, in book order). Live chapters are cards with "Chapter N" (Photosynthesis: "Part of Chapter 5"); chapters 4, 7, 8, 10 and 13 are "Coming soon" chips. It opens on Photosynthesis, and the Start button stays in view.
+- The start screen shows the live chapters by subject (Chemistry, Biology, Physics, in NCERT book order), as cards with "Chapter N" (Photosynthesis: "Part of Chapter 5"). Chapters without content are not shown. It opens on Photosynthesis, and the Start button stays in view.
 - Noise filter. The phone sends a clip only after at least 0.4 s of voice. The server drops Whisper segments marked as likely silence, clips that are only a phrase Whisper invents from silence ("Thank you.", "Thanks for watching", "धन्यवाद"), and transcripts with no letter or digit. Drops are logged as `stt_dropped`, and an empty transcript asks the student to say it again.
 - `npm run load`: a keyless load test with classes of 40 students.
 

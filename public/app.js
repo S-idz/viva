@@ -265,7 +265,7 @@ const chapterTitle = (c) => c.title;
 
 // Chapter cards drive the hidden <select>, which stays the one source of the chosen chapter.
 // The start screen shows the whole NCERT Class 10 Science book, grouped by subject in book order:
-// chapters with content are buttons; the rest are marked "Coming soon" and cannot be picked.
+// only chapters with content are shown (as buttons); the book list orders them and gives their numbers.
 // Rows: [NCERT chapter number, content id, English title, Hindi title].
 const SYLLABUS = [
   ['chemistry', [
@@ -318,21 +318,6 @@ function chapterTile(c, no, part = '') {
   };
   return b;
 }
-// Chapters without content yet: one compact line each, so the start button stays near the top on a phone.
-function soonList(rows) {
-  const p = document.createElement('p');
-  p.className = 'soon-list';
-  const label = document.createElement('span');
-  label.className = 'soon-label';
-  label.textContent = t('soon');
-  p.append(label, ...rows.map(([no, , en]) => {
-    const chip = document.createElement('span');
-    chip.className = 'soon-chip';
-    chip.textContent = `${no}. ${en}`;
-    return chip;
-  }));
-  return p;
-}
 function renderChapters() {
   const box = $('chapterCards');
   if (!box || !health.chapters.length) return;
@@ -349,11 +334,11 @@ function renderChapters() {
     const tiles = rows.filter(([, id]) => ready.has(id)).map(([no, id, , , part]) => chapterTile(ready.get(id), no, part));
     // A chapter file the book list does not name yet still shows, under its subject (biology if unknown).
     for (const c of health.chapters) if (!listed.has(c.id) && (SUBJECT[c.id] || 'biology') === subject) tiles.push(chapterTile(c));
+    if (!tiles.length) return null; // only chapters with content are shown; a subject with none is left out
     grid.replaceChildren(...tiles);
-    const soon = rows.filter(([, id]) => !ready.has(id));
-    group.append(head, ...(tiles.length ? [grid] : []), ...(soon.length ? [soonList(soon)] : []));
+    group.append(head, grid);
     return group;
-  }));
+  }).filter(Boolean));
 }
 
 async function showHeatmap(cls, chapter) {

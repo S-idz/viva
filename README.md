@@ -23,7 +23,7 @@ Covers NCERT Class 10 Science (rationalised): 9 live chapters and topics, 79 con
 | 11 | Electricity | 7 |
 | 12 | Magnetic Effects of Electric Current | 7 |
 
-So 8 of the book's 13 chapters have content. The start screen shows the other 5 (4, 7, 8, 10, 13) as "Coming soon".
+So 8 of the book's 13 chapters have content; the start screen shows only these, grouped by subject in book order.
 
 ## Contents
 
