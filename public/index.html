@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0f3d2e">
-  <meta name="description" content="Viva: a 10-minute spoken science viva for Class 9-10 students, in Hindi, English or both.">
+  <meta name="description" content="Viva: an AI voice examiner for Class 10 NCERT Science. It asks the follow-up a teacher would, traces weak answers back to the basic idea, and tells you what to revise first. Answer in Hindi, English or Hinglish.">
   <link rel="icon" href="data:,">
   <title>Viva</title>
   <link rel="manifest" href="/manifest.webmanifest">
@@ -20,7 +20,11 @@
         <path d="M11 15v10M16 11v18M21 14v12M26 9v22M31 16v8" class="mark-wave"/>
       </svg>
       <span class="word">Viva</span>
-      <select id="langPick" class="lang-pick" aria-label="Language"></select>
+      <label class="voice-pick">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+        <span class="voice-label">Voice</span>
+        <select id="langPick" class="lang-pick" aria-label="Voice language"></select>
+      </label>
     </header>
     <p id="draftNote" class="fine draft-note" data-t="draftNote" hidden></p>
 

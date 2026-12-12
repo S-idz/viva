@@ -167,11 +167,13 @@ app.post('/api/session', { preHandler: rateLimit('session') }, async (req, reply
   const opening = loc(chapter, 'opening', state.lang);
   createSession(id, chapter.id, state);
   addTurn(id, 'examiner', opening, state.cur.id);
-  return { id, chapter: chapter.id, lang: state.lang, say: opening, audio: await voice(opening, state.lang), node: state.cur, nodeName: nodeName(chapter, state), progress: progressOf(state) };
+  return { id, chapter: chapter.id, lang: state.lang, say: opening, audio: await voice(opening, state.lang), node: state.cur, nodeName: nodeName(chapter, state), progress: progressOf(state, chapter) };
 });
 
 // How far the viva is: answers counted so far out of MAX_ANSWERS (a viva can end sooner, when the route runs out).
-const progressOf = (state) => ({ answers: state.answers, max: MAX_ANSWERS, done: state.done });
+// The bar's end is the chapter's likely length (two questions per concept, capped at MAX_ANSWERS), so it
+// does not sit at half when a short chapter finishes.
+const progressOf = (state, chapter) => ({ answers: state.answers, max: Math.min(MAX_ANSWERS, 2 * (chapter?.nodes.length || 9)), done: state.done });
 
 // One turn: an audio clip (multipart "file") or, in demo mode, a typed "text" field.
 app.post('/api/turn', { preHandler: rateLimit('turn') }, async (req, reply) => {
@@ -311,7 +313,7 @@ async function runTurn(req, reply, session, { text, audio, t0, ms }) {
     done: state.done,
     node: state.cur,
     nodeName: nodeName(chapter, state),
-    progress: progressOf(state), // answers so far out of the most a viva can take: the on-screen bar
+    progress: progressOf(state, chapter), // answers so far out of the most a viva can take: the on-screen bar
     depth: state.cur ? state.depth[state.cur.id] ?? 0 : null, // for the on-screen path: deeper = went back to a basic
     // What the examiner just did, for the on-screen label: kind is the engine's move (next, readback,
     // redirect, diagnose, probe, finish); transition says how the concept changed (apply, descend, sibling).

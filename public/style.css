@@ -346,8 +346,12 @@ select, input {
 }
 .checked-note { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
 /* ---------- language picker, draft note, chapter language note ---------- */
+.voice-pick { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.voice-pick svg { width: 20px; height: 20px; fill: none; stroke: var(--brand); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* The start button stays in view while the chapter list scrolls past (phone and laptop). */
+.start > #begin { position: sticky; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 5; align-self: end; }
 .lang-pick {
-  margin-left: auto; width: auto; max-width: min(56vw, 240px); min-height: 40px;
+  width: auto; max-width: min(56vw, 240px); min-height: 40px;
   padding: 6px 10px; font-size: 14px; font-weight: 600;
   border-radius: 999px; background: var(--card); color: var(--ink); border: 1px solid var(--line);
   text-overflow: ellipsis; cursor: pointer;
