@@ -162,7 +162,7 @@ test('debrief speaks the confirmed wrong idea and its authored fix, with no mode
   const chapter = load();
   const state = newState(chapter);
   step(chapter, state, named('missing', USED_UP));
-  step(chapter, state, j('missing'));
+  step(chapter, state, named('missing', USED_UP, 'bulb current kha leta hai'));
   const line = await debriefLine(chapter, report(chapter, state), 'en');
   assert.match(line, /Your answers suggested this idea: Current gets used up in the bulb.*The bulb uses energy, not current/);
 });
@@ -174,4 +174,18 @@ test('sessions saved before diagnosis existed still load and report', () => {
   assert.equal(step(chapter, state, named('missing', USED_UP)).kind, 'diagnose');
   assert.equal(report(chapter, state).misconceptions.length, 1);
   assert.ok(new Bank({ id: 'x', nodes: [] }).pool('y').length === 0);
+});
+
+test('spoken score names how many ideas it covers; no ideas checked means no score', async () => {
+  const chapter = load();
+  const line = await debriefLine(chapter, { concept: 5, words: 4, checked: 3, misconceptions: [], stuck: null }, 'en');
+  assert.match(line, /On the 3 ideas checked, your understanding score is 5 out of 10/);
+  const one = await debriefLine(chapter, { concept: 10, words: 4, checked: 1, misconceptions: [], stuck: null }, 'en');
+  assert.match(one, /On the 1 idea checked,/);
+  for (const lang of ['en', 'hi', 'bn', 'mr', 'te', 'ta', 'gu', 'kn', 'ml', 'or', 'pa']) {
+    const none = await debriefLine(chapter, { concept: 0, words: 0, checked: 0, misconceptions: [], stuck: null }, lang);
+    assert.doesNotMatch(none, /10/, `${lang}: no score out of 10 when nothing was checked`);
+    const some = await debriefLine(chapter, { concept: 5, words: 4, checked: 3, misconceptions: [], stuck: null }, lang);
+    assert.match(some, /3/, `${lang}: says how many ideas were checked`);
+  }
 });

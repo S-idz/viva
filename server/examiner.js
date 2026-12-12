@@ -291,7 +291,7 @@ export function mockJudge(node, transcript) {
 // only the one-line revision tip comes from content (node.revise) or, failing that, the model.
 export async function debriefLine(chapter, rep, lang = 'en') {
   const L = lines(lang);
-  const head = L.scores(rep.concept, rep.words);
+  const head = L.scores(rep.concept, rep.words, rep.checked);
   // A confirmed wrong idea beats a generic tip: its fix is authored and checked, so no model call.
   const wrong = rep.misconceptions?.find((m) => m.status === 'confirmed');
   if (wrong) return `${head} ${L.wrongIdea(wrong.statement)} ${wrong.fix}`;
