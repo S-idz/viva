@@ -90,6 +90,11 @@ export function cleanTranscript(text, segments) {
     dropped = 'invented_phrase';
     out = '';
   }
+  // A hum or room noise can come back as bare punctuation ("."): no letter or digit in any script is no answer.
+  if (out && !/[\p{L}\p{N}]/u.test(out)) {
+    dropped = 'no_words';
+    out = '';
+  }
   return { text: out, dropped };
 }
 

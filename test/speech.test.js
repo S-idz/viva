@@ -202,6 +202,12 @@ test('cleanTranscript: phrases Whisper invents from silence are dropped; answers
   assert.equal(cleanTranscript('Thank you, the current depends on resistance.').text, 'Thank you, the current depends on resistance.');
 });
 
+test('cleanTranscript: bare punctuation from a hum is no answer; short answers in any script stay', async () => {
+  const { cleanTranscript } = await fresh();
+  for (const t of ['.', ' . ', '...', '?', '।']) assert.deepEqual(cleanTranscript(t), { text: '', dropped: 'no_words' }, JSON.stringify(t));
+  for (const t of ['Xylem.', 'पता नहीं।', 'நான்', '7', 'CO2?']) assert.equal(cleanTranscript(t).text, t.trim(), t);
+});
+
 test('transcribe (groq): asks for verbose_json and returns the cleaned transcript', async () => {
   const s = await fresh();
   process.env.GROQ_API_KEY = 'gq';
