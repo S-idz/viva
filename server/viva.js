@@ -199,8 +199,16 @@ function resolveProbe(chapter, state, judgement) {
   const m = state.misconceptions?.[state.probe.id];
   const a = judgement.assessment;
   if (m) {
-    // "pata nahi" or an exhausted read-back says nothing either way: the idea stays suspected.
-    m.status = a === 'solid' ? 'cleared' : a === 'shaky' || a === 'missing' ? 'confirmed' : 'suspected';
+    // Confirmed only when a model judge sees the SAME wrong idea again, in the student's own quoted
+    // words. Cleared only when a model judge finds the probe answered correctly. Anything else
+    // ("pata nahi", an unrelated wrong answer, an exhausted read-back, a keyword fallback, two judges
+    // disagreeing, a low-confidence verdict) leaves it unresolved: suspected, never confirmed or cleared.
+    const reliable = !/mock|fallback|refusal|local/.test(judgement.source || '') && !judgement.uncertain && judgement.confidence !== 'low';
+    const sameError = judgement.misconception_id === state.probe.id && !!judgement.evidence_quote;
+    m.status = !reliable ? 'suspected'
+      : a === 'solid' ? 'cleared'
+      : (a === 'shaky' || a === 'missing') && sameError ? 'confirmed'
+      : 'suspected';
     if (m.status === 'confirmed') m.probe_quote = judgement.evidence_quote || '';
   }
   state.probe = null;
@@ -251,7 +259,10 @@ export function report(chapter, state) {
   const visited = Object.entries(state.status);
   const value = { solid: 1, assumed: 1, shaky: 0.5, missing: 0 };
   const finals = visited.filter(([, s]) => s.final);
-  const concept = finals.length ? (finals.reduce((t, [, s]) => t + value[s.final], 0) / finals.length) * 10 : 0;
+  // Only concepts the student actually answered count. A prerequisite skipped because the answer above
+  // it was strong ("assumed") is not evidence, so it is neither in the score nor shown as Strong.
+  const checked = finals.filter(([, s]) => s.final !== 'assumed');
+  const concept = checked.length ? (checked.reduce((t, [, s]) => t + value[s.final], 0) / checked.length) * 10 : 0;
   const words = visited.flatMap(([, s]) => s.words);
   const wordsScore = words.length ? ((words.reduce((a, b) => a + b, 0) / words.length - 1) / 4) * 10 : 0;
 
@@ -262,6 +273,7 @@ export function report(chapter, state) {
   return {
     concept: Math.round(concept),
     words: Math.round(wordsScore),
+    checked: checked.length, // concepts the score is based on (0 = not enough evidence)
     stuck: stuck ? { id: stuck, name: conceptName(chapter, stuck, state.lang) } : null,
     misconceptions: misconceptionReport(chapter, state),
     novel: state.novel ?? [],

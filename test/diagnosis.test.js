@@ -74,13 +74,22 @@ test('named misconception: probe asked once, then the viva resumes where it was'
   assert.match(m[0].fix, /energy, not current/);
 });
 
-test('a solid probe answer clears the misconception; dont_know leaves it suspected', () => {
-  for (const [answer, status] of [['solid', 'cleared'], ['dont_know', 'suspected'], ['shaky', 'confirmed']]) {
+test('probe outcome: only the same wrong idea confirms; unrelated, unsure or fallback answers stay unresolved', () => {
+  const cases = [
+    ['solid', j('solid'), 'cleared'],
+    ['dont_know', j('dont_know'), 'suspected'],
+    ['wrong for another reason', j('shaky'), 'suspected'],
+    ['same wrong idea, quoted', named('shaky', USED_UP, 'pehle wala zyada dikhayega'), 'confirmed'],
+    ['keyword fallback', { ...named('missing', USED_UP, 'kam'), source: 'fallback' }, 'suspected'],
+    ['judges disagree', { ...named('missing', USED_UP, 'kam'), uncertain: true }, 'suspected'],
+    ['fallback solid', { ...j('solid'), source: 'mock' }, 'suspected'],
+  ];
+  for (const [label, probeAnswer, status] of cases) {
     const chapter = load();
     const state = newState(chapter);
     step(chapter, state, named('shaky', USED_UP));
-    step(chapter, state, j(answer));
-    assert.equal(report(chapter, state).misconceptions[0].status, status, answer);
+    step(chapter, state, probeAnswer);
+    assert.equal(report(chapter, state).misconceptions[0].status, status, label);
   }
 });
 

@@ -52,9 +52,10 @@ const STR = {
     back: '← Back', secondsLeft: (n) => `${n} s left: finish your sentence`,
     offline: 'No internet connection',
     result: 'Your result', understanding: 'Understanding', ownWords: 'In your own words',
-    stuck: (n) => `Hardest topic: ${n}`, noGap: 'No major gaps found.',
+    checkedOn: (n) => `On the ${n} idea${n === 1 ? '' : 's'} checked in this viva`, notEnough: 'Not enough evidence yet',
+    stuck: (n) => `Start revising here: ${n}`, noGap: 'No major gaps found.',
     feedback: 'Examiner’s feedback', map: 'Concept map', badge: 'Hardest',
-    solid: 'Strong', assumed: 'Strong (not asked, follows from above)', shaky: 'Weak', missing: 'Gap', not_reached: 'Not asked',
+    solid: 'Strong', assumed: 'Not checked (skipped after a strong answer above)', shaky: 'Weak', missing: 'Gap', not_reached: 'Not asked',
     again: 'Try again',
     student: 'Student', teacher: 'Teacher or parent',
     codePh: 'Class code (6 letters)', nickPh: 'Nickname', pinPh: '4-digit PIN', join: 'Join class',
@@ -115,9 +116,10 @@ const STR = {
     back: '← वापस', secondsLeft: (n) => `${n} सेकंड बाकी: अपनी बात पूरी कीजिए`,
     offline: 'इंटरनेट कनेक्शन नहीं मिला',
     result: 'आपका नतीजा', understanding: 'समझ', ownWords: 'अपने शब्दों में',
-    stuck: (n) => `सबसे मुश्किल विषय: ${n}`, noGap: 'कोई बड़ी कमी नहीं मिली।',
+    checkedOn: (n) => `इस वाइवा में जाँचे गए ${n} विचारों पर`, notEnough: 'अभी पर्याप्त जानकारी नहीं',
+    stuck: (n) => `यहाँ से दोहराना शुरू कीजिए: ${n}`, noGap: 'कोई बड़ी कमी नहीं मिली।',
     feedback: 'परीक्षक की राय', map: 'विषयों का नक्शा', badge: 'सबसे मुश्किल',
-    solid: 'पक्का', assumed: 'पक्का (पूछा नहीं, ऊपर के जवाब से माना)', shaky: 'कच्चा', missing: 'कमी', not_reached: 'पूछा नहीं',
+    solid: 'पक्का', assumed: 'जाँचा नहीं (ऊपर के अच्छे जवाब के बाद छोड़ा)', shaky: 'कच्चा', missing: 'कमी', not_reached: 'पूछा नहीं',
     again: 'फिर से करें',
     student: 'विद्यार्थी', teacher: 'शिक्षक या अभिभावक',
     codePh: 'क्लास कोड (6 अक्षर)', nickPh: 'उपनाम', pinPh: '4 अंकों का पिन', join: 'क्लास से जुड़ें',
@@ -892,7 +894,10 @@ function showResult(rep, debrief) {
   wakeLock?.release().catch(() => {});
   clearInterval(clockTimer);
   show('result');
-  $('concept').textContent = rep.concept;
+  // The score covers only concepts actually answered; with none, there is no score to show.
+  const none = rep.checked === 0;
+  $('concept').textContent = none ? '–' : rep.concept;
+  $('checkedNote').textContent = rep.checked === undefined ? '' : none ? t('notEnough') : t('checkedOn', rep.checked);
   $('words').textContent = rep.words;
   // Rings fill after first paint so the transition runs.
   requestAnimationFrame(() => requestAnimationFrame(() => {
