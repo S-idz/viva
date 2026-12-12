@@ -22,7 +22,7 @@ const STR = {
     s1: 'Hold the button and speak', s1d: 'Explain the topic in your own words. Let go when you finish.',
     s2: 'Answer the follow-up questions', s2d: 'If an answer is weak, the next questions go back to the basics behind it.',
     s3: 'See your result', s3d: 'Two scores, the topic you found hardest, and what to revise.',
-    chapter: 'Chapter', begin: 'Start viva',
+    chapter: 'Pick a chapter', begin: 'Start viva', concepts: (n) => `${n} concepts`,
     privacy: 'Your voice is used only to understand your answer. It is not saved.',
     examiner: 'Examiner', youSaid: 'You said',
     hold: 'Hold to speak', holding: 'Speaking… let go when you finish',
@@ -85,7 +85,7 @@ const STR = {
     s1: 'बटन दबाकर रखिए और बोलिए', s1d: 'विषय को अपने शब्दों में समझाइए। बात पूरी होने पर बटन छोड़ दीजिए।',
     s2: 'आगे के सवालों के जवाब दीजिए', s2d: 'जवाब कमज़ोर हो, तो अगले सवाल उसकी बुनियादी बातों पर आते हैं।',
     s3: 'अपना नतीजा देखिए', s3d: 'दो स्कोर, सबसे मुश्किल विषय, और क्या दोहराना है।',
-    chapter: 'अध्याय', begin: 'वाइवा शुरू करें',
+    chapter: 'अध्याय चुनिए', begin: 'वाइवा शुरू करें', concepts: (n) => `${n} अवधारणाएँ`,
     privacy: 'आपकी आवाज़ सिर्फ़ जवाब समझने के लिए इस्तेमाल होती है। यह सेव नहीं होती।',
     examiner: 'परीक्षक', youSaid: 'आपने कहा',
     hold: 'दबाकर बोलिए', holding: 'बोलिए… पूरा होने पर छोड़ दीजिए',
@@ -159,6 +159,7 @@ function applyLang(next) {
   $('talk').setAttribute('aria-label', t('hold'));
   if (!$('talk').classList.contains('rec')) $('talkLabel').textContent = t('hold');
   for (const o of $('chapter').options) o.textContent = lang === 'hi' ? o.dataset.hi : o.dataset.en;
+  renderChapters();
   // Account lines are built in code, not data-t: rebuild them. An open heatmap closes (reopen = new language).
   if (me.role) {
     $('heatmap').hidden = true;
@@ -230,6 +231,9 @@ async function init() {
     o.dataset.hi = c.title_hi || c.title;
     $('chapter').append(o);
   }
+  const saved = storage.get('viva.chapter');
+  if (health.chapters.some((c) => c.id === saved)) $('chapter').value = saved;
+  renderChapters();
   $('begin').disabled = false; // enabled only once the chapter list has loaded
   setupAccount();
   const k = health.keys;
@@ -362,6 +366,33 @@ async function renderAccount() {
 // All text goes in via textContent: quotes are students' transcribed words, never markup.
 
 const chapterTitle = (c) => (lang === 'hi' ? c.title_hi : c.title);
+
+// Chapter cards drive the hidden <select>, which stays the one source of the chosen chapter.
+const SUBJECT = { electricity: 'physics', photosynthesis: 'biology', life_processes: 'biology' };
+const ICON = {
+  physics: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  biology: '<path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15zM5 19l8-8"/>',
+};
+function renderChapters() {
+  const box = $('chapterCards');
+  if (!box || !health.chapters.length) return;
+  box.replaceChildren(...health.chapters.map((c) => {
+    const subject = SUBJECT[c.id] || 'biology';
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `chapter-tile ${subject}`;
+    b.setAttribute('aria-pressed', String($('chapter').value === c.id));
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[subject]}</svg><span class="ct"></span><span class="cm"></span>`;
+    b.querySelector('.ct').textContent = chapterTitle(c).replace(/\s*\(.*\)\s*$/, '');
+    b.querySelector('.cm').textContent = [chapterTitle(c).match(/\(([^)]*)\)/)?.[1], c.concepts && t('concepts', c.concepts)].filter(Boolean).join(' · ');
+    b.onclick = () => {
+      $('chapter').value = c.id;
+      storage.set('viva.chapter', c.id);
+      renderChapters();
+    };
+    return b;
+  }));
+}
 
 async function showHeatmap(cls, chapter) {
   const h = await api(`/api/classes/${encodeURIComponent(cls.id)}/heatmap?chapter=${encodeURIComponent(chapter.id)}&lang=${lang}`);

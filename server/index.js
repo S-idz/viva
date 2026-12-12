@@ -129,7 +129,7 @@ const inFlight = new Set();
 app.get('/api/health', { logLevel: 'warn' }, async () => ({
   ok: true,
   keys: { stt: sttProvider(), judge: judgeProvider(), tts: ttsProvider() },
-  chapters: [...CHAPTERS.values()].map((c) => ({ id: c.id, title: c.title, title_hi: c.hi?.title ?? c.title, diagnosis: c.bank.size > 0 })),
+  chapters: [...CHAPTERS.values()].map((c) => ({ id: c.id, title: c.title, title_hi: c.hi?.title ?? c.title, diagnosis: c.bank.size > 0, concepts: c.nodes.length })),
 }));
 
 async function voice(text, lang) {

@@ -36,9 +36,10 @@
     </section>
 
 
-    <div class="card chapter-card">
-      <label class="chapter" for="chapter" data-t="chapter"></label>
-      <select id="chapter"></select>
+    <div class="chapter-pick">
+      <span class="chapter" id="chapterLabel" data-t="chapter"></span>
+      <div id="chapterCards" class="chapter-cards" role="group" aria-labelledby="chapterLabel"></div>
+      <select id="chapter" hidden aria-hidden="true" tabindex="-1"></select>
     </div>
 
     <button id="begin" class="primary" disabled>
