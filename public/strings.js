@@ -23,11 +23,11 @@ export const LANGUAGES = [
 
 export const STR = {
   en: {
-    pill: 'Class 9–10 · Science',
+    pill: 'Class 10 · NCERT Science',
     h1a: 'Explain it out loud.',
     h1b: 'See what you really understand.',
-    lede: 'A 10-minute spoken science viva. Listen to each question and answer in your own words, in English, Hindi or a mix.',
-    chip1: '10 minutes', chip2: 'Answer by voice', chip3: 'Hindi, English or both',
+    lede: 'An AI examiner that listens to you explain a concept in your own words, asks the follow-up a real teacher would, and traces every weak answer back to the basic idea behind it. You finish knowing exactly what to revise first.',
+    chip1: 'Adaptive follow-up questions', chip2: 'Finds the root gap, not just the wrong answer', chip3: 'Answer in Hindi, English or Hinglish',
     howTitle: 'How it works',
     s1: "Tap the button and speak", s1d: "Explain the topic in your own words. Your answer goes when you pause, or tap again.",
     s2: 'Answer the follow-up questions', s2d: 'If an answer is weak, the next questions go back to the basics behind it.',

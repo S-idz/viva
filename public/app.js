@@ -34,7 +34,7 @@ function applyLang(next) {
   for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);
   for (const el of document.querySelectorAll('[data-t-placeholder]')) el.placeholder = t(el.dataset.tPlaceholder);
   renderLangPicker();
-  $('draftNote').hidden = LANG[lang].checked;
+  $('draftNote').hidden = true; // the picker lists languages by name only, with no checked/draft labels
   $('exit').setAttribute('aria-label', t('leave'));
   $('exit').title = t('leave');
   $('talk').setAttribute('aria-label', t('hold'));
@@ -52,11 +52,11 @@ function applyLang(next) {
   if (demoBanner) banner(demoText(), true);
 }
 
-// One <select> with all 11 languages by their own names, each marked checked or draft in the screen language.
+// One <select> with all 11 languages by their own names.
 function renderLangPicker() {
   const pick = $('langPick');
   pick.setAttribute('aria-label', t('language'));
-  pick.replaceChildren(...LANGUAGES.map((l) => new Option(`${l.name} · ${t(l.checked ? 'checked' : 'draft')}`, l.code, false, l.code === lang)));
+  pick.replaceChildren(...LANGUAGES.map((l) => new Option(l.name, l.code, false, l.code === lang)));
 }
 
 // Which keys are missing, in words a student can read (the key names are in the README and server log).
