@@ -159,5 +159,6 @@ describe('teacher heatmap and labels (AI service mocked)', () => {
     assert.equal(byId.electricity, true);
     assert.equal(byId.life_processes, false);
     assert.equal(byId.photosynthesis, false);
+    assert.equal(byId.acids_bases_salts, false);
   });
 });
