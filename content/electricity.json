@@ -10,11 +10,12 @@
   "nodes": [
     {
       "id": "circuit",
+      "overview": true,
       "name": "Electric circuit (overall)",
       "explain_q": "When you switch on a bulb, what makes current flow through the circuit, and what decides how much current flows?",
-      "core": "A cell or battery creates a potential difference across the closed circuit, which pushes charges (electrons) through the wires; the current is the rate of flow of charge. How much current flows depends on the potential difference and the total resistance: I = V / R (Ohm's law). If the circuit is open, no current flows.",
+      "core": "A cell or battery creates a potential difference across the closed circuit, which pushes charges (electrons) through the wires; the current is the rate of flow of charge. How much current flows depends on the potential difference and the total resistance: I = V / R (Ohm's law). If the circuit is open, no current flows. Home appliances are connected in parallel, so every extra heater switched on adds to the total current; a current above the rated value heats the fuse wire until it melts (or trips the MCB) and breaks the circuit.",
       "apply_probe": "In your house, why does a fuse or MCB cut off the supply when too many heaters are switched on together?",
-      "prereqs": ["potential_difference", "ohms_law", "series_parallel", "heating_effect"],
+      "prereqs": ["potential_difference", "ohms_law", "resistance", "series_parallel", "heating_effect"],
       "hi": {
         "name": "विद्युत परिपथ (पूरा)",
         "explain_q": "जब आप बल्ब का स्विच ऑन करते हैं, तो परिपथ में धारा क्यों बहती है, और कितनी धारा बहेगी यह किस पर निर्भर करता है?",
@@ -53,7 +54,7 @@
       "explain_q": "State Ohm's law and explain what it means in your own words.",
       "core": "At constant temperature, the current through a conductor is directly proportional to the potential difference across it: V = I R. Doubling the voltage doubles the current; the V–I graph is a straight line through the origin, and its slope gives the resistance.",
       "apply_probe": "A bulb draws 0.5 A from a 6 V battery. If you connect it to a 12 V battery instead, what current will flow, assuming its resistance stays the same?",
-      "prereqs": ["resistance"],
+      "prereqs": ["potential_difference"],
       "hi": {
         "name": "ओम का नियम",
         "explain_q": "ओम का नियम बताइए और अपने शब्दों में समझाइए कि इसका मतलब क्या है।",

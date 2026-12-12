@@ -10,9 +10,10 @@
   "nodes": [
     {
       "id": "photosynthesis",
+      "overview": true,
       "name": "Photosynthesis (overall)",
       "explain_q": "Explain the three main events that happen during photosynthesis, in your own words.",
-      "core": "Green plants use sunlight, carbon dioxide and water to make glucose and release oxygen, in three events: (1) chlorophyll absorbs light energy; (2) light energy is converted to chemical energy and water splits into hydrogen and oxygen; (3) carbon dioxide is reduced to carbohydrates (glucose). 6CO2 + 12H2O -> C6H12O6 + 6O2 + 6H2O, in the presence of light and chlorophyll.",
+      "core": "Green plants use sunlight, carbon dioxide and water to make glucose and release oxygen, in three events: (1) chlorophyll absorbs light energy; (2) light energy is converted to chemical energy and water splits into hydrogen and oxygen; (3) carbon dioxide is reduced to carbohydrates (glucose). 6CO2 + 12H2O -> C6H12O6 + 6O2 + 6H2O, in the presence of light and chlorophyll. The events need not happen one straight after another: desert plants take in carbon dioxide at night and make an intermediate, which is acted on in the day by the light energy absorbed by chlorophyll.",
       "apply_probe": "Desert plants open their stomata only at night. How can they still do photosynthesis during the day?",
       "prereqs": [
         "light_chlorophyll",
@@ -30,7 +31,7 @@
       "id": "light_chlorophyll",
       "name": "Light energy and chlorophyll",
       "explain_q": "What do sunlight and chlorophyll do in photosynthesis?",
-      "core": "Chlorophyll in chloroplasts absorbs light energy. Light energy is converted to chemical energy and splits water into hydrogen and oxygen.",
+      "core": "Chlorophyll in chloroplasts absorbs light energy. Light energy is converted to chemical energy and splits water into hydrogen and oxygen. Parts of a leaf without chlorophyll, like the white patches of a variegated leaf, cannot photosynthesise, so no starch forms there.",
       "apply_probe": "Why is there no starch in the white parts of a variegated leaf?",
       "prereqs": [
         "energy_conversion"
@@ -100,12 +101,12 @@
       "name": "Glucose to starch, and the iodine test",
       "explain_q": "What happens to the glucose a plant makes? How do we check that photosynthesis happened in a leaf?",
       "core": "Extra glucose is stored as starch. Iodine turns blue-black where starch is present, which is how we test a leaf for photosynthesis.",
-      "apply_probe": "Cover half of a leaf with black paper, then do the iodine test. What result will you get?",
+      "apply_probe": "Cover half of a leaf with black paper and keep the plant in sunlight for a few hours, then do the iodine test. What result will you get?",
       "prereqs": [],
       "hi": {
-        "name": "ग्लूकोज़ से स्टार्च, और आयोडीन टेस्ट",
+        "name": "ग्लूकोज़ से स्टार्च, और आयोडीन परीक्षण",
         "explain_q": "पौधा जो ग्लूकोज़ बनाता है, उसका क्या होता है? हम कैसे जाँचते हैं कि पत्ती में प्रकाश संश्लेषण हुआ?",
-        "apply_probe": "पत्ती के आधे हिस्से को काले कागज़ से ढक दें, फिर आयोडीन टेस्ट करें। क्या नतीजा आएगा?"
+        "apply_probe": "पत्ती के आधे हिस्से को काले कागज़ से ढककर पौधे को कुछ घंटे धूप में रखें, फिर आयोडीन परीक्षण करें। क्या नतीजा आएगा?"
       }
     }
   ]

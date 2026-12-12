@@ -14,7 +14,7 @@
     },
     "potential_difference": {
       "core": "Potential difference (voltage) between two points is the work done to move one unit of charge from one point to the other: V = W / Q, measured in volts. One volt means one joule of work per coulomb. A cell does chemical work to keep this difference across the circuit; without a potential difference, charges do not flow, just as water does not flow along a flat pipe. Voltage is measured with a voltmeter connected in parallel across the part being measured.",
-      "misconception": "Common wrong idea: voltage flows through the circuit. Voltage is a difference between two points, the push; current is what flows. Another mistake is putting the voltmeter in series, which breaks the circuit because a voltmeter has very high resistance.",
+      "misconception": "Common wrong idea: voltage flows through the circuit. Voltage is a difference between two points, the push; current is what flows. Another mistake is putting the voltmeter in series, which almost stops the current because a voltmeter has very high resistance.",
       "example": "Worked example: moving 2 C of charge across a bulb takes 12 J of work. V = W / Q = 12 / 2 = 6 V. Water analogy: a tank kept higher than a tap gives pressure, and water flows; level the two and the flow stops."
     },
     "ohms_law": {
